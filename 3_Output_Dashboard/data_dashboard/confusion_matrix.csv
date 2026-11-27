@@ -1,0 +1,26 @@
+aktual,prediksi,jumlah
+Air,Air,2643
+Air,Sawah,56
+Air,Tegalan/ladang,0
+Air,Vegetasi pohon,1
+Air,Lahan terbangun,0
+Sawah,Air,25
+Sawah,Sawah,2603
+Sawah,Tegalan/ladang,38
+Sawah,Vegetasi pohon,27
+Sawah,Lahan terbangun,7
+Tegalan/ladang,Air,19
+Tegalan/ladang,Sawah,117
+Tegalan/ladang,Tegalan/ladang,2345
+Tegalan/ladang,Vegetasi pohon,161
+Tegalan/ladang,Lahan terbangun,58
+Vegetasi pohon,Air,0
+Vegetasi pohon,Sawah,26
+Vegetasi pohon,Tegalan/ladang,158
+Vegetasi pohon,Vegetasi pohon,2488
+Vegetasi pohon,Lahan terbangun,28
+Lahan terbangun,Air,3
+Lahan terbangun,Sawah,6
+Lahan terbangun,Tegalan/ladang,8
+Lahan terbangun,Vegetasi pohon,11
+Lahan terbangun,Lahan terbangun,2672

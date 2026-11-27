@@ -1,0 +1,6 @@
+kelas_id,kelas,precision,recall,f1,jumlah_sampel
+0,Air,0.9825,0.9789,0.9807,2700
+1,Sawah,0.927,0.9641,0.9452,2700
+2,Tegalan/ladang,0.92,0.8685,0.8935,2700
+3,Vegetasi pohon,0.9256,0.9215,0.9235,2700
+4,Lahan terbangun,0.9664,0.9896,0.9779,2700

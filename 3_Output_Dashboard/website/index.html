@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sawah Soloraya</title>
+<meta name="description" content="Luas sawah Kabupaten Boyolali, Klaten, dan Sukoharjo 2023-2025 dari citra Sentinel-2: per kabupaten, per kecamatan, dan per titik koordinat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <h1>Sawah Soloraya</h1>
+      <p>Boyolali, Klaten, Sukoharjo · Sentinel-2, piksel 20 m</p>
+    </div>
+    <form class="filters" id="filters" aria-label="Pilih tahun dan wilayah">
+      <label for="f-tahun">Tahun tanam
+        <select id="f-tahun"></select>
+      </label>
+      <label for="f-kab">Kabupaten
+        <select id="f-kab"></select>
+      </label>
+      <label for="f-kec">Kecamatan
+        <select id="f-kec"></select>
+      </label>
+    </form>
+  </div>
+</header>
+
+<div class="sheet">
+  <!-- Panel peta: menempel di kiri pada layar lebar -->
+  <section class="map-pane" id="peta" aria-label="Peta">
+    <div class="map-tools" role="radiogroup" aria-label="Lapisan peta">
+      <label><input type="radio" name="layer" value="kec" checked><span>% sawah per kecamatan</span></label>
+      <label><input type="radio" name="layer" value="kls"><span>Klasifikasi 20 m</span></label>
+      <label><input type="radio" name="layer" value="none"><span>Peta dasar</span></label>
+    </div>
+    <div id="map" aria-label="Peta wilayah studi. Klik kecamatan untuk memilihnya."></div>
+    <div class="map-foot">
+      <div class="map-legend" id="map-legend"></div>
+      <output class="readout" id="readout" aria-live="off">Arahkan kursor ke peta</output>
+    </div>
+  </section>
+
+  <!-- Laporan: bergulir di kanan -->
+  <main class="report">
+    <nav class="tabs" aria-label="Bagian laporan">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#lokasi">Cari titik</a>
+      <a href="#kecamatan">Kecamatan</a>
+      <a href="#validasi">Validasi BPS</a>
+      <a href="#perubahan">Perubahan</a>
+      <a href="#model">Model</a>
+    </nav>
+
+    <section id="ringkasan" class="sec">
+      <p class="kicker" id="judul-wilayah">Boyolali, Klaten, dan Sukoharjo</p>
+      <p class="big"><span id="big-ha">0</span><small>ha sawah</small></p>
+      <p class="lead" id="kalimat"></p>
+      <dl class="facts" id="facts"></dl>
+
+      <h3 class="sub">Tutupan lahan <span class="dim" id="note-komposisi"></span></h3>
+      <div class="stackbar" id="stackbar" role="img" aria-label="Komposisi tutupan lahan"></div>
+      <table class="tbl kelas-tbl" id="tbl-komposisi"></table>
+
+      <h3 class="sub">Sawah per tahun tanam</h3>
+      <div class="years" id="years"></div>
+      <p class="note">Peta akhir dibuat konsisten antar tahun, jadi angka hanya berubah bila sawah menjadi lahan terbangun.</p>
+    </section>
+
+    <section id="lokasi" class="sec">
+      <h2>Cari titik</h2>
+      <p class="lead">Ketik koordinat desimal atau klik langsung di peta.</p>
+      <form id="f-lokasi" class="lokasi-form">
+        <label for="in-lat">Latitude
+          <input id="in-lat" type="text" inputmode="decimal" placeholder="-7.5500" autocomplete="off">
+        </label>
+        <label for="in-lon">Longitude
+          <input id="in-lon" type="text" inputmode="decimal" placeholder="110.6900" autocomplete="off">
+        </label>
+        <button type="submit" class="btn">Cari</button>
+      </form>
+      <p class="note">Contoh: <button type="button" class="link" id="contoh">-7.5500, 110.6900</button> (sawah di Banyudono, Boyolali).</p>
+      <p class="error" id="lokasi-error" hidden></p>
+      <div id="hasil-lokasi" class="hasil" hidden></div>
+    </section>
+
+    <section id="kecamatan" class="sec">
+      <h2>Per kecamatan</h2>
+      <p class="lead" id="lead-kec"></p>
+      <h3 class="sub" id="judul-rank">Luas sawah per kecamatan</h3>
+      <div class="chart tall"><canvas id="c-rank"></canvas></div>
+      <h3 class="sub">Tabel kecamatan</h3>
+      <p class="note">Klik baris untuk memilih kecamatan, klik judul kolom untuk mengurutkan.</p>
+      <div class="tbl-wrap"><table class="tbl" id="tbl-kec"></table></div>
+    </section>
+
+    <section id="validasi" class="sec">
+      <h2>Validasi dengan BPS</h2>
+      <p class="lead">Luas sawah model dibandingkan dengan luas lahan sawah BPS terbaru (2019–2022). IP implisit adalah luas panen padi BPS dibagi luas sawah model; nilai wajar 1,5 sampai 3.</p>
+      <div class="tbl-wrap"><table class="tbl" id="tbl-bps"></table></div>
+      <h3 class="sub">Luas sawah: model dan BPS</h3>
+      <div class="chart"><canvas id="c-bps"></canvas></div>
+      <h3 class="sub">Produksi padi BPS dan indeks pertanaman</h3>
+      <div class="chart"><canvas id="c-produksi"></canvas></div>
+    </section>
+
+    <section id="perubahan" class="sec">
+      <h2>Perubahan lahan 2023 ke 2025</h2>
+      <p class="lead">Hanya alih fungsi ke lahan terbangun yang bertahan sampai 2025 yang dihitung, jadi angkanya konservatif.</p>
+      <h3 class="sub">Lahan yang menjadi terbangun</h3>
+      <div class="chart short"><canvas id="c-alih"></canvas></div>
+      <h3 class="sub" id="judul-matriks">Matriks perubahan (ha)</h3>
+      <div class="tbl-wrap"><table class="tbl matrix" id="tbl-matriks"></table></div>
+    </section>
+
+    <section id="model" class="sec">
+      <h2>Model dan metode</h2>
+      <p class="lead">Random Forest 300 pohon dengan 38 fitur citra, diuji dengan validasi silang blok spasial 5 km.</p>
+      <h3 class="sub">Akurasi keseluruhan (OA) per skema uji</h3>
+      <div class="chart tall"><canvas id="c-akurasi"></canvas></div>
+      <h3 class="sub">F1 per kelas, spatial CV</h3>
+      <div class="chart short"><canvas id="c-f1"></canvas></div>
+      <h3 class="sub">Confusion matrix (jumlah titik)</h3>
+      <div class="tbl-wrap"><table class="tbl matrix" id="tbl-cm"></table></div>
+
+      <h3 class="sub">Alur pengolahan</h3>
+      <ol class="steps">
+        <li><b>Google Earth Engine.</b> Citra Sentinel-2 Level-2A, awan dimasking Cloud Score+. Komposit median tiga musim tanam (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, dan label WorldCover: 42 band per kabupaten per tahun.</li>
+        <li><b>Preprocessing.</b> Pembersihan nodata dan outlier, label sawah dari fenologi padi tiga tahun (lahan datar, puncak NDVI tinggi, ada fase terbuka atau tergenang) yang dikalibrasi ke luas sawah BPS, lalu 13.500 titik latih.</li>
+        <li><b>Model.</b> Random Forest, CV acak, spatial block CV, uji antar kabupaten dan antar tahun, pembanding kNN dan kriging berbasis koordinat.</li>
+        <li><b>Peta akhir.</b> Rata-rata probabilitas tiga tahun; perubahan hanya ke lahan terbangun. Validasi BPS dan quality gate sebelum data dipakai di sini.</li>
+      </ol>
+      <h3 class="sub">Keterbatasan</h3>
+      <ul class="plain">
+        <li>Akurasi diukur terhadap label aturan, belum uji lapangan.</li>
+        <li>Luas lahan sawah BPS per kabupaten terakhir tersedia 2019–2022; Klaten konsisten sekitar 12% di bawah angka BPS.</li>
+        <li>Batas kecamatan dari OCHA/BPS 2019 (Boyolali masih 19 kecamatan, sebelum pemekaran 2020).</li>
+        <li>Pencarian titik memakai sel 200 m (kelas terbanyak dari 100 piksel 20 m), bukan satu piksel.</li>
+      </ul>
+      <p class="note" id="sumber"></p>
+    </section>
+
+    <footer class="foot">
+      <p>Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</p>
+    </footer>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
+<script src="data/data.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

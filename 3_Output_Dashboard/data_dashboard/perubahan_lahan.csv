@@ -1,0 +1,76 @@
+kabupaten,tahun_awal,tahun_akhir,dari_kelas,ke_kelas,luas_ha,berubah
+Boyolali,2023,2025,Air,Air,881.4,False
+Boyolali,2023,2025,Air,Sawah,0.0,True
+Boyolali,2023,2025,Air,Tegalan/ladang,0.0,True
+Boyolali,2023,2025,Air,Vegetasi pohon,0.0,True
+Boyolali,2023,2025,Air,Lahan terbangun,0.0,True
+Boyolali,2023,2025,Sawah,Air,0.0,True
+Boyolali,2023,2025,Sawah,Sawah,22351.56,False
+Boyolali,2023,2025,Sawah,Tegalan/ladang,0.0,True
+Boyolali,2023,2025,Sawah,Vegetasi pohon,0.0,True
+Boyolali,2023,2025,Sawah,Lahan terbangun,6.6,True
+Boyolali,2023,2025,Tegalan/ladang,Air,0.0,True
+Boyolali,2023,2025,Tegalan/ladang,Sawah,0.0,True
+Boyolali,2023,2025,Tegalan/ladang,Tegalan/ladang,25379.28,False
+Boyolali,2023,2025,Tegalan/ladang,Vegetasi pohon,0.0,True
+Boyolali,2023,2025,Tegalan/ladang,Lahan terbangun,6.16,True
+Boyolali,2023,2025,Vegetasi pohon,Air,0.0,True
+Boyolali,2023,2025,Vegetasi pohon,Sawah,0.0,True
+Boyolali,2023,2025,Vegetasi pohon,Tegalan/ladang,0.0,True
+Boyolali,2023,2025,Vegetasi pohon,Vegetasi pohon,48864.28,False
+Boyolali,2023,2025,Vegetasi pohon,Lahan terbangun,27.08,True
+Boyolali,2023,2025,Lahan terbangun,Air,0.0,True
+Boyolali,2023,2025,Lahan terbangun,Sawah,0.0,True
+Boyolali,2023,2025,Lahan terbangun,Tegalan/ladang,0.0,True
+Boyolali,2023,2025,Lahan terbangun,Vegetasi pohon,0.0,True
+Boyolali,2023,2025,Lahan terbangun,Lahan terbangun,11202.32,False
+Klaten,2023,2025,Air,Air,198.8,False
+Klaten,2023,2025,Air,Sawah,0.0,True
+Klaten,2023,2025,Air,Tegalan/ladang,0.0,True
+Klaten,2023,2025,Air,Vegetasi pohon,0.0,True
+Klaten,2023,2025,Air,Lahan terbangun,0.0,True
+Klaten,2023,2025,Sawah,Air,0.0,True
+Klaten,2023,2025,Sawah,Sawah,27945.96,False
+Klaten,2023,2025,Sawah,Tegalan/ladang,0.0,True
+Klaten,2023,2025,Sawah,Vegetasi pohon,0.0,True
+Klaten,2023,2025,Sawah,Lahan terbangun,11.64,True
+Klaten,2023,2025,Tegalan/ladang,Air,0.0,True
+Klaten,2023,2025,Tegalan/ladang,Sawah,0.0,True
+Klaten,2023,2025,Tegalan/ladang,Tegalan/ladang,5871.64,False
+Klaten,2023,2025,Tegalan/ladang,Vegetasi pohon,0.0,True
+Klaten,2023,2025,Tegalan/ladang,Lahan terbangun,6.04,True
+Klaten,2023,2025,Vegetasi pohon,Air,0.0,True
+Klaten,2023,2025,Vegetasi pohon,Sawah,0.0,True
+Klaten,2023,2025,Vegetasi pohon,Tegalan/ladang,0.0,True
+Klaten,2023,2025,Vegetasi pohon,Vegetasi pohon,20770.76,False
+Klaten,2023,2025,Vegetasi pohon,Lahan terbangun,20.44,True
+Klaten,2023,2025,Lahan terbangun,Air,0.0,True
+Klaten,2023,2025,Lahan terbangun,Sawah,0.0,True
+Klaten,2023,2025,Lahan terbangun,Tegalan/ladang,0.0,True
+Klaten,2023,2025,Lahan terbangun,Vegetasi pohon,0.0,True
+Klaten,2023,2025,Lahan terbangun,Lahan terbangun,15241.92,False
+Sukoharjo,2023,2025,Air,Air,235.36,False
+Sukoharjo,2023,2025,Air,Sawah,0.0,True
+Sukoharjo,2023,2025,Air,Tegalan/ladang,0.0,True
+Sukoharjo,2023,2025,Air,Vegetasi pohon,0.0,True
+Sukoharjo,2023,2025,Air,Lahan terbangun,0.0,True
+Sukoharjo,2023,2025,Sawah,Air,0.0,True
+Sukoharjo,2023,2025,Sawah,Sawah,21104.96,False
+Sukoharjo,2023,2025,Sawah,Tegalan/ladang,0.0,True
+Sukoharjo,2023,2025,Sawah,Vegetasi pohon,0.0,True
+Sukoharjo,2023,2025,Sawah,Lahan terbangun,15.72,True
+Sukoharjo,2023,2025,Tegalan/ladang,Air,0.0,True
+Sukoharjo,2023,2025,Tegalan/ladang,Sawah,0.0,True
+Sukoharjo,2023,2025,Tegalan/ladang,Tegalan/ladang,4642.16,False
+Sukoharjo,2023,2025,Tegalan/ladang,Vegetasi pohon,0.0,True
+Sukoharjo,2023,2025,Tegalan/ladang,Lahan terbangun,3.88,True
+Sukoharjo,2023,2025,Vegetasi pohon,Air,0.0,True
+Sukoharjo,2023,2025,Vegetasi pohon,Sawah,0.0,True
+Sukoharjo,2023,2025,Vegetasi pohon,Tegalan/ladang,0.0,True
+Sukoharjo,2023,2025,Vegetasi pohon,Vegetasi pohon,10549.2,False
+Sukoharjo,2023,2025,Vegetasi pohon,Lahan terbangun,12.04,True
+Sukoharjo,2023,2025,Lahan terbangun,Air,0.0,True
+Sukoharjo,2023,2025,Lahan terbangun,Sawah,0.0,True
+Sukoharjo,2023,2025,Lahan terbangun,Tegalan/ladang,0.04,True
+Sukoharjo,2023,2025,Lahan terbangun,Vegetasi pohon,0.0,True
+Sukoharjo,2023,2025,Lahan terbangun,Lahan terbangun,12734.44,False

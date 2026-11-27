@@ -1,0 +1,856 @@
+Kabupaten,Kecamatan,Tahun,Kelas ID,Kelas,Luas (ha),Persen (%),Warna
+Boyolali,Ampel,2023,0,Air,0.24,0.0,#1f78b4
+Boyolali,Ampel,2023,1,Sawah,238.12,2.44,#ffd700
+Boyolali,Ampel,2023,2,Tegalan/ladang,1401.24,14.37,#c7a252
+Boyolali,Ampel,2023,3,Vegetasi pohon,7317.28,75.02,#1b7837
+Boyolali,Ampel,2023,4,Lahan terbangun,796.36,8.17,#e31a1c
+Boyolali,Andong,2023,0,Air,1.04,0.02,#1f78b4
+Boyolali,Andong,2023,1,Sawah,2099.88,36.05,#ffd700
+Boyolali,Andong,2023,2,Tegalan/ladang,735.92,12.63,#c7a252
+Boyolali,Andong,2023,3,Vegetasi pohon,2472.16,42.44,#1b7837
+Boyolali,Andong,2023,4,Lahan terbangun,515.64,8.85,#e31a1c
+Boyolali,Banyudono,2023,0,Air,0.2,0.01,#1f78b4
+Boyolali,Banyudono,2023,1,Sawah,1058.08,40.4,#ffd700
+Boyolali,Banyudono,2023,2,Tegalan/ladang,282.28,10.78,#c7a252
+Boyolali,Banyudono,2023,3,Vegetasi pohon,651.24,24.86,#1b7837
+Boyolali,Banyudono,2023,4,Lahan terbangun,627.4,23.95,#e31a1c
+Boyolali,Boyolali,2023,0,Air,0.16,0.01,#1f78b4
+Boyolali,Boyolali,2023,1,Sawah,284.72,9.54,#ffd700
+Boyolali,Boyolali,2023,2,Tegalan/ladang,111.76,3.74,#c7a252
+Boyolali,Boyolali,2023,3,Vegetasi pohon,1620.72,54.3,#1b7837
+Boyolali,Boyolali,2023,4,Lahan terbangun,967.48,32.41,#e31a1c
+Boyolali,Cepogo,2023,0,Air,2.48,0.04,#1f78b4
+Boyolali,Cepogo,2023,1,Sawah,110.32,1.98,#ffd700
+Boyolali,Cepogo,2023,2,Tegalan/ladang,1094.96,19.65,#c7a252
+Boyolali,Cepogo,2023,3,Vegetasi pohon,3649.4,65.5,#1b7837
+Boyolali,Cepogo,2023,4,Lahan terbangun,714.24,12.82,#e31a1c
+Boyolali,Juwangi,2023,0,Air,2.56,0.03,#1f78b4
+Boyolali,Juwangi,2023,1,Sawah,1524.84,15.93,#ffd700
+Boyolali,Juwangi,2023,2,Tegalan/ladang,5080.84,53.08,#c7a252
+Boyolali,Juwangi,2023,3,Vegetasi pohon,2671.08,27.9,#1b7837
+Boyolali,Juwangi,2023,4,Lahan terbangun,293.6,3.07,#e31a1c
+Boyolali,Karanggede,2023,0,Air,0.12,0.0,#1f78b4
+Boyolali,Karanggede,2023,1,Sawah,1150.2,25.61,#ffd700
+Boyolali,Karanggede,2023,2,Tegalan/ladang,624.2,13.9,#c7a252
+Boyolali,Karanggede,2023,3,Vegetasi pohon,2469.48,54.99,#1b7837
+Boyolali,Karanggede,2023,4,Lahan terbangun,246.52,5.49,#e31a1c
+Boyolali,Kemusu,2023,0,Air,438.56,4.77,#1f78b4
+Boyolali,Kemusu,2023,1,Sawah,1830.72,19.92,#ffd700
+Boyolali,Kemusu,2023,2,Tegalan/ladang,4335.76,47.18,#c7a252
+Boyolali,Kemusu,2023,3,Vegetasi pohon,2227.8,24.24,#1b7837
+Boyolali,Kemusu,2023,4,Lahan terbangun,356.68,3.88,#e31a1c
+Boyolali,Klego,2023,0,Air,68.92,1.26,#1f78b4
+Boyolali,Klego,2023,1,Sawah,1393.84,25.53,#ffd700
+Boyolali,Klego,2023,2,Tegalan/ladang,1159.88,21.25,#c7a252
+Boyolali,Klego,2023,3,Vegetasi pohon,2492.16,45.65,#1b7837
+Boyolali,Klego,2023,4,Lahan terbangun,344.24,6.31,#e31a1c
+Boyolali,Mojosongo,2023,0,Air,0.04,0.0,#1f78b4
+Boyolali,Mojosongo,2023,1,Sawah,830.28,18.78,#ffd700
+Boyolali,Mojosongo,2023,2,Tegalan/ladang,298.88,6.76,#c7a252
+Boyolali,Mojosongo,2023,3,Vegetasi pohon,2452.44,55.46,#1b7837
+Boyolali,Mojosongo,2023,4,Lahan terbangun,840.0,19.0,#e31a1c
+Boyolali,Musuk,2023,0,Air,11.52,0.15,#1f78b4
+Boyolali,Musuk,2023,1,Sawah,156.08,1.97,#ffd700
+Boyolali,Musuk,2023,2,Tegalan/ladang,655.36,8.26,#c7a252
+Boyolali,Musuk,2023,3,Vegetasi pohon,6480.56,81.67,#1b7837
+Boyolali,Musuk,2023,4,Lahan terbangun,631.32,7.96,#e31a1c
+Boyolali,Ngemplak,2023,0,Air,218.44,5.37,#1f78b4
+Boyolali,Ngemplak,2023,1,Sawah,1756.84,43.16,#ffd700
+Boyolali,Ngemplak,2023,2,Tegalan/ladang,163.08,4.01,#c7a252
+Boyolali,Ngemplak,2023,3,Vegetasi pohon,631.2,15.5,#1b7837
+Boyolali,Ngemplak,2023,4,Lahan terbangun,1301.4,31.97,#e31a1c
+Boyolali,Nogosari,2023,0,Air,1.08,0.02,#1f78b4
+Boyolali,Nogosari,2023,1,Sawah,2419.8,43.44,#ffd700
+Boyolali,Nogosari,2023,2,Tegalan/ladang,534.64,9.6,#c7a252
+Boyolali,Nogosari,2023,3,Vegetasi pohon,1752.16,31.45,#1b7837
+Boyolali,Nogosari,2023,4,Lahan terbangun,862.88,15.49,#e31a1c
+Boyolali,Sambi,2023,0,Air,8.04,0.16,#1f78b4
+Boyolali,Sambi,2023,1,Sawah,1595.64,32.13,#ffd700
+Boyolali,Sambi,2023,2,Tegalan/ladang,633.56,12.76,#c7a252
+Boyolali,Sambi,2023,3,Vegetasi pohon,2373.16,47.79,#1b7837
+Boyolali,Sambi,2023,4,Lahan terbangun,355.24,7.15,#e31a1c
+Boyolali,Sawit,2023,0,Air,0.76,0.04,#1f78b4
+Boyolali,Sawit,2023,1,Sawah,959.84,50.18,#ffd700
+Boyolali,Sawit,2023,2,Tegalan/ladang,256.32,13.4,#c7a252
+Boyolali,Sawit,2023,3,Vegetasi pohon,320.52,16.76,#1b7837
+Boyolali,Sawit,2023,4,Lahan terbangun,375.24,19.62,#e31a1c
+Boyolali,Selo,2023,0,Air,0.44,0.01,#1f78b4
+Boyolali,Selo,2023,1,Sawah,33.28,0.56,#ffd700
+Boyolali,Selo,2023,2,Tegalan/ladang,2373.6,39.66,#c7a252
+Boyolali,Selo,2023,3,Vegetasi pohon,3065.6,51.22,#1b7837
+Boyolali,Selo,2023,4,Lahan terbangun,512.08,8.56,#e31a1c
+Boyolali,Simo,2023,0,Air,0.28,0.01,#1f78b4
+Boyolali,Simo,2023,1,Sawah,1781.52,34.94,#ffd700
+Boyolali,Simo,2023,2,Tegalan/ladang,470.68,9.23,#c7a252
+Boyolali,Simo,2023,3,Vegetasi pohon,2482.48,48.68,#1b7837
+Boyolali,Simo,2023,4,Lahan terbangun,364.56,7.15,#e31a1c
+Boyolali,Teras,2023,0,Air,0.12,0.0,#1f78b4
+Boyolali,Teras,2023,1,Sawah,932.72,29.48,#ffd700
+Boyolali,Teras,2023,2,Tegalan/ladang,320.56,10.13,#c7a252
+Boyolali,Teras,2023,3,Vegetasi pohon,1225.92,38.75,#1b7837
+Boyolali,Teras,2023,4,Lahan terbangun,684.36,21.63,#e31a1c
+Boyolali,Wonosegoro,2023,0,Air,6.92,0.07,#1f78b4
+Boyolali,Wonosegoro,2023,1,Sawah,2165.96,22.04,#ffd700
+Boyolali,Wonosegoro,2023,2,Tegalan/ladang,4824.56,49.1,#c7a252
+Boyolali,Wonosegoro,2023,3,Vegetasi pohon,2430.32,24.73,#1b7837
+Boyolali,Wonosegoro,2023,4,Lahan terbangun,398.2,4.05,#e31a1c
+Boyolali,Ampel,2024,0,Air,0.24,0.0,#1f78b4
+Boyolali,Ampel,2024,1,Sawah,238.12,2.44,#ffd700
+Boyolali,Ampel,2024,2,Tegalan/ladang,1400.84,14.36,#c7a252
+Boyolali,Ampel,2024,3,Vegetasi pohon,7316.2,75.01,#1b7837
+Boyolali,Ampel,2024,4,Lahan terbangun,797.84,8.18,#e31a1c
+Boyolali,Andong,2024,0,Air,1.04,0.02,#1f78b4
+Boyolali,Andong,2024,1,Sawah,2099.84,36.05,#ffd700
+Boyolali,Andong,2024,2,Tegalan/ladang,735.92,12.63,#c7a252
+Boyolali,Andong,2024,3,Vegetasi pohon,2471.76,42.44,#1b7837
+Boyolali,Andong,2024,4,Lahan terbangun,516.08,8.86,#e31a1c
+Boyolali,Banyudono,2024,0,Air,0.2,0.01,#1f78b4
+Boyolali,Banyudono,2024,1,Sawah,1058.08,40.4,#ffd700
+Boyolali,Banyudono,2024,2,Tegalan/ladang,282.08,10.77,#c7a252
+Boyolali,Banyudono,2024,3,Vegetasi pohon,650.76,24.85,#1b7837
+Boyolali,Banyudono,2024,4,Lahan terbangun,628.08,23.98,#e31a1c
+Boyolali,Boyolali,2024,0,Air,0.16,0.01,#1f78b4
+Boyolali,Boyolali,2024,1,Sawah,284.72,9.54,#ffd700
+Boyolali,Boyolali,2024,2,Tegalan/ladang,111.68,3.74,#c7a252
+Boyolali,Boyolali,2024,3,Vegetasi pohon,1619.88,54.27,#1b7837
+Boyolali,Boyolali,2024,4,Lahan terbangun,968.4,32.44,#e31a1c
+Boyolali,Cepogo,2024,0,Air,2.48,0.04,#1f78b4
+Boyolali,Cepogo,2024,1,Sawah,110.28,1.98,#ffd700
+Boyolali,Cepogo,2024,2,Tegalan/ladang,1094.88,19.65,#c7a252
+Boyolali,Cepogo,2024,3,Vegetasi pohon,3648.24,65.48,#1b7837
+Boyolali,Cepogo,2024,4,Lahan terbangun,715.52,12.84,#e31a1c
+Boyolali,Juwangi,2024,0,Air,2.56,0.03,#1f78b4
+Boyolali,Juwangi,2024,1,Sawah,1524.84,15.93,#ffd700
+Boyolali,Juwangi,2024,2,Tegalan/ladang,5080.8,53.07,#c7a252
+Boyolali,Juwangi,2024,3,Vegetasi pohon,2670.88,27.9,#1b7837
+Boyolali,Juwangi,2024,4,Lahan terbangun,293.84,3.07,#e31a1c
+Boyolali,Karanggede,2024,0,Air,0.12,0.0,#1f78b4
+Boyolali,Karanggede,2024,1,Sawah,1150.2,25.61,#ffd700
+Boyolali,Karanggede,2024,2,Tegalan/ladang,624.2,13.9,#c7a252
+Boyolali,Karanggede,2024,3,Vegetasi pohon,2469.2,54.99,#1b7837
+Boyolali,Karanggede,2024,4,Lahan terbangun,246.8,5.5,#e31a1c
+Boyolali,Kemusu,2024,0,Air,438.56,4.77,#1f78b4
+Boyolali,Kemusu,2024,1,Sawah,1830.72,19.92,#ffd700
+Boyolali,Kemusu,2024,2,Tegalan/ladang,4335.76,47.18,#c7a252
+Boyolali,Kemusu,2024,3,Vegetasi pohon,2227.72,24.24,#1b7837
+Boyolali,Kemusu,2024,4,Lahan terbangun,356.76,3.88,#e31a1c
+Boyolali,Klego,2024,0,Air,68.92,1.26,#1f78b4
+Boyolali,Klego,2024,1,Sawah,1393.84,25.53,#ffd700
+Boyolali,Klego,2024,2,Tegalan/ladang,1159.68,21.24,#c7a252
+Boyolali,Klego,2024,3,Vegetasi pohon,2491.84,45.65,#1b7837
+Boyolali,Klego,2024,4,Lahan terbangun,344.76,6.32,#e31a1c
+Boyolali,Mojosongo,2024,0,Air,0.04,0.0,#1f78b4
+Boyolali,Mojosongo,2024,1,Sawah,830.28,18.78,#ffd700
+Boyolali,Mojosongo,2024,2,Tegalan/ladang,298.64,6.75,#c7a252
+Boyolali,Mojosongo,2024,3,Vegetasi pohon,2452.04,55.46,#1b7837
+Boyolali,Mojosongo,2024,4,Lahan terbangun,840.64,19.01,#e31a1c
+Boyolali,Musuk,2024,0,Air,11.52,0.15,#1f78b4
+Boyolali,Musuk,2024,1,Sawah,156.08,1.97,#ffd700
+Boyolali,Musuk,2024,2,Tegalan/ladang,655.16,8.26,#c7a252
+Boyolali,Musuk,2024,3,Vegetasi pohon,6479.52,81.66,#1b7837
+Boyolali,Musuk,2024,4,Lahan terbangun,632.56,7.97,#e31a1c
+Boyolali,Ngemplak,2024,0,Air,218.44,5.37,#1f78b4
+Boyolali,Ngemplak,2024,1,Sawah,1756.68,43.15,#ffd700
+Boyolali,Ngemplak,2024,2,Tegalan/ladang,162.92,4.0,#c7a252
+Boyolali,Ngemplak,2024,3,Vegetasi pohon,630.84,15.5,#1b7837
+Boyolali,Ngemplak,2024,4,Lahan terbangun,1302.08,31.98,#e31a1c
+Boyolali,Nogosari,2024,0,Air,1.08,0.02,#1f78b4
+Boyolali,Nogosari,2024,1,Sawah,2419.76,43.44,#ffd700
+Boyolali,Nogosari,2024,2,Tegalan/ladang,534.44,9.59,#c7a252
+Boyolali,Nogosari,2024,3,Vegetasi pohon,1751.6,31.44,#1b7837
+Boyolali,Nogosari,2024,4,Lahan terbangun,863.68,15.5,#e31a1c
+Boyolali,Sambi,2024,0,Air,8.04,0.16,#1f78b4
+Boyolali,Sambi,2024,1,Sawah,1595.64,32.13,#ffd700
+Boyolali,Sambi,2024,2,Tegalan/ladang,633.44,12.76,#c7a252
+Boyolali,Sambi,2024,3,Vegetasi pohon,2372.52,47.78,#1b7837
+Boyolali,Sambi,2024,4,Lahan terbangun,356.0,7.17,#e31a1c
+Boyolali,Sawit,2024,0,Air,0.76,0.04,#1f78b4
+Boyolali,Sawit,2024,1,Sawah,959.84,50.18,#ffd700
+Boyolali,Sawit,2024,2,Tegalan/ladang,256.32,13.4,#c7a252
+Boyolali,Sawit,2024,3,Vegetasi pohon,320.48,16.76,#1b7837
+Boyolali,Sawit,2024,4,Lahan terbangun,375.28,19.62,#e31a1c
+Boyolali,Selo,2024,0,Air,0.44,0.01,#1f78b4
+Boyolali,Selo,2024,1,Sawah,33.28,0.56,#ffd700
+Boyolali,Selo,2024,2,Tegalan/ladang,2373.6,39.66,#c7a252
+Boyolali,Selo,2024,3,Vegetasi pohon,3065.6,51.22,#1b7837
+Boyolali,Selo,2024,4,Lahan terbangun,512.08,8.56,#e31a1c
+Boyolali,Simo,2024,0,Air,0.28,0.01,#1f78b4
+Boyolali,Simo,2024,1,Sawah,1781.52,34.94,#ffd700
+Boyolali,Simo,2024,2,Tegalan/ladang,470.64,9.23,#c7a252
+Boyolali,Simo,2024,3,Vegetasi pohon,2482.16,48.67,#1b7837
+Boyolali,Simo,2024,4,Lahan terbangun,364.92,7.16,#e31a1c
+Boyolali,Teras,2024,0,Air,0.12,0.0,#1f78b4
+Boyolali,Teras,2024,1,Sawah,932.68,29.48,#ffd700
+Boyolali,Teras,2024,2,Tegalan/ladang,320.44,10.13,#c7a252
+Boyolali,Teras,2024,3,Vegetasi pohon,1225.72,38.74,#1b7837
+Boyolali,Teras,2024,4,Lahan terbangun,684.72,21.64,#e31a1c
+Boyolali,Wonosegoro,2024,0,Air,6.92,0.07,#1f78b4
+Boyolali,Wonosegoro,2024,1,Sawah,2165.96,22.04,#ffd700
+Boyolali,Wonosegoro,2024,2,Tegalan/ladang,4824.48,49.1,#c7a252
+Boyolali,Wonosegoro,2024,3,Vegetasi pohon,2430.24,24.73,#1b7837
+Boyolali,Wonosegoro,2024,4,Lahan terbangun,398.36,4.05,#e31a1c
+Boyolali,Ampel,2025,0,Air,0.24,0.0,#1f78b4
+Boyolali,Ampel,2025,1,Sawah,238.04,2.44,#ffd700
+Boyolali,Ampel,2025,2,Tegalan/ladang,1399.16,14.35,#c7a252
+Boyolali,Ampel,2025,3,Vegetasi pohon,7314.68,75.0,#1b7837
+Boyolali,Ampel,2025,4,Lahan terbangun,801.12,8.21,#e31a1c
+Boyolali,Andong,2025,0,Air,1.04,0.02,#1f78b4
+Boyolali,Andong,2025,1,Sawah,2099.88,36.05,#ffd700
+Boyolali,Andong,2025,2,Tegalan/ladang,735.8,12.63,#c7a252
+Boyolali,Andong,2025,3,Vegetasi pohon,2470.72,42.42,#1b7837
+Boyolali,Andong,2025,4,Lahan terbangun,517.2,8.88,#e31a1c
+Boyolali,Banyudono,2025,0,Air,0.2,0.01,#1f78b4
+Boyolali,Banyudono,2025,1,Sawah,1057.4,40.37,#ffd700
+Boyolali,Banyudono,2025,2,Tegalan/ladang,282.16,10.77,#c7a252
+Boyolali,Banyudono,2025,3,Vegetasi pohon,650.44,24.83,#1b7837
+Boyolali,Banyudono,2025,4,Lahan terbangun,629.0,24.01,#e31a1c
+Boyolali,Boyolali,2025,0,Air,0.16,0.01,#1f78b4
+Boyolali,Boyolali,2025,1,Sawah,284.32,9.53,#ffd700
+Boyolali,Boyolali,2025,2,Tegalan/ladang,111.72,3.74,#c7a252
+Boyolali,Boyolali,2025,3,Vegetasi pohon,1617.32,54.18,#1b7837
+Boyolali,Boyolali,2025,4,Lahan terbangun,971.32,32.54,#e31a1c
+Boyolali,Cepogo,2025,0,Air,2.48,0.04,#1f78b4
+Boyolali,Cepogo,2025,1,Sawah,110.32,1.98,#ffd700
+Boyolali,Cepogo,2025,2,Tegalan/ladang,1094.32,19.64,#c7a252
+Boyolali,Cepogo,2025,3,Vegetasi pohon,3647.36,65.47,#1b7837
+Boyolali,Cepogo,2025,4,Lahan terbangun,716.92,12.87,#e31a1c
+Boyolali,Juwangi,2025,0,Air,2.56,0.03,#1f78b4
+Boyolali,Juwangi,2025,1,Sawah,1524.84,15.93,#ffd700
+Boyolali,Juwangi,2025,2,Tegalan/ladang,5080.72,53.07,#c7a252
+Boyolali,Juwangi,2025,3,Vegetasi pohon,2671.04,27.9,#1b7837
+Boyolali,Juwangi,2025,4,Lahan terbangun,293.76,3.07,#e31a1c
+Boyolali,Karanggede,2025,0,Air,0.12,0.0,#1f78b4
+Boyolali,Karanggede,2025,1,Sawah,1150.04,25.61,#ffd700
+Boyolali,Karanggede,2025,2,Tegalan/ladang,623.56,13.89,#c7a252
+Boyolali,Karanggede,2025,3,Vegetasi pohon,2467.2,54.94,#1b7837
+Boyolali,Karanggede,2025,4,Lahan terbangun,249.6,5.56,#e31a1c
+Boyolali,Kemusu,2025,0,Air,438.56,4.77,#1f78b4
+Boyolali,Kemusu,2025,1,Sawah,1830.64,19.92,#ffd700
+Boyolali,Kemusu,2025,2,Tegalan/ladang,4335.6,47.18,#c7a252
+Boyolali,Kemusu,2025,3,Vegetasi pohon,2227.36,24.24,#1b7837
+Boyolali,Kemusu,2025,4,Lahan terbangun,357.36,3.89,#e31a1c
+Boyolali,Klego,2025,0,Air,68.92,1.26,#1f78b4
+Boyolali,Klego,2025,1,Sawah,1393.64,25.53,#ffd700
+Boyolali,Klego,2025,2,Tegalan/ladang,1159.76,21.24,#c7a252
+Boyolali,Klego,2025,3,Vegetasi pohon,2490.56,45.62,#1b7837
+Boyolali,Klego,2025,4,Lahan terbangun,346.16,6.34,#e31a1c
+Boyolali,Mojosongo,2025,0,Air,0.04,0.0,#1f78b4
+Boyolali,Mojosongo,2025,1,Sawah,829.52,18.76,#ffd700
+Boyolali,Mojosongo,2025,2,Tegalan/ladang,298.56,6.75,#c7a252
+Boyolali,Mojosongo,2025,3,Vegetasi pohon,2450.84,55.43,#1b7837
+Boyolali,Mojosongo,2025,4,Lahan terbangun,842.68,19.06,#e31a1c
+Boyolali,Musuk,2025,0,Air,11.52,0.15,#1f78b4
+Boyolali,Musuk,2025,1,Sawah,156.04,1.97,#ffd700
+Boyolali,Musuk,2025,2,Tegalan/ladang,655.32,8.26,#c7a252
+Boyolali,Musuk,2025,3,Vegetasi pohon,6478.4,81.64,#1b7837
+Boyolali,Musuk,2025,4,Lahan terbangun,633.56,7.98,#e31a1c
+Boyolali,Ngemplak,2025,0,Air,218.44,5.37,#1f78b4
+Boyolali,Ngemplak,2025,1,Sawah,1754.48,43.1,#ffd700
+Boyolali,Ngemplak,2025,2,Tegalan/ladang,162.76,4.0,#c7a252
+Boyolali,Ngemplak,2025,3,Vegetasi pohon,630.32,15.48,#1b7837
+Boyolali,Ngemplak,2025,4,Lahan terbangun,1304.96,32.06,#e31a1c
+Boyolali,Nogosari,2025,0,Air,1.08,0.02,#1f78b4
+Boyolali,Nogosari,2025,1,Sawah,2419.36,43.43,#ffd700
+Boyolali,Nogosari,2025,2,Tegalan/ladang,534.36,9.59,#c7a252
+Boyolali,Nogosari,2025,3,Vegetasi pohon,1750.64,31.43,#1b7837
+Boyolali,Nogosari,2025,4,Lahan terbangun,865.12,15.53,#e31a1c
+Boyolali,Sambi,2025,0,Air,8.04,0.16,#1f78b4
+Boyolali,Sambi,2025,1,Sawah,1595.56,32.13,#ffd700
+Boyolali,Sambi,2025,2,Tegalan/ladang,633.44,12.76,#c7a252
+Boyolali,Sambi,2025,3,Vegetasi pohon,2372.6,47.78,#1b7837
+Boyolali,Sambi,2025,4,Lahan terbangun,356.0,7.17,#e31a1c
+Boyolali,Sawit,2025,0,Air,0.76,0.04,#1f78b4
+Boyolali,Sawit,2025,1,Sawah,959.32,50.16,#ffd700
+Boyolali,Sawit,2025,2,Tegalan/ladang,256.16,13.39,#c7a252
+Boyolali,Sawit,2025,3,Vegetasi pohon,320.12,16.74,#1b7837
+Boyolali,Sawit,2025,4,Lahan terbangun,376.32,19.68,#e31a1c
+Boyolali,Selo,2025,0,Air,0.44,0.01,#1f78b4
+Boyolali,Selo,2025,1,Sawah,33.28,0.56,#ffd700
+Boyolali,Selo,2025,2,Tegalan/ladang,2373.52,39.66,#c7a252
+Boyolali,Selo,2025,3,Vegetasi pohon,3065.56,51.22,#1b7837
+Boyolali,Selo,2025,4,Lahan terbangun,512.2,8.56,#e31a1c
+Boyolali,Simo,2025,0,Air,0.28,0.01,#1f78b4
+Boyolali,Simo,2025,1,Sawah,1781.32,34.93,#ffd700
+Boyolali,Simo,2025,2,Tegalan/ladang,470.64,9.23,#c7a252
+Boyolali,Simo,2025,3,Vegetasi pohon,2480.92,48.65,#1b7837
+Boyolali,Simo,2025,4,Lahan terbangun,366.36,7.18,#e31a1c
+Boyolali,Teras,2025,0,Air,0.12,0.0,#1f78b4
+Boyolali,Teras,2025,1,Sawah,932.24,29.47,#ffd700
+Boyolali,Teras,2025,2,Tegalan/ladang,320.24,10.12,#c7a252
+Boyolali,Teras,2025,3,Vegetasi pohon,1224.08,38.69,#1b7837
+Boyolali,Teras,2025,4,Lahan terbangun,687.0,21.72,#e31a1c
+Boyolali,Wonosegoro,2025,0,Air,6.92,0.07,#1f78b4
+Boyolali,Wonosegoro,2025,1,Sawah,2165.84,22.04,#ffd700
+Boyolali,Wonosegoro,2025,2,Tegalan/ladang,4824.12,49.1,#c7a252
+Boyolali,Wonosegoro,2025,3,Vegetasi pohon,2428.44,24.71,#1b7837
+Boyolali,Wonosegoro,2025,4,Lahan terbangun,400.64,4.08,#e31a1c
+Klaten,Bayat,2023,0,Air,162.92,3.77,#1f78b4
+Klaten,Bayat,2023,1,Sawah,1005.88,23.25,#ffd700
+Klaten,Bayat,2023,2,Tegalan/ladang,903.72,20.89,#c7a252
+Klaten,Bayat,2023,3,Vegetasi pohon,1720.08,39.76,#1b7837
+Klaten,Bayat,2023,4,Lahan terbangun,533.04,12.32,#e31a1c
+Klaten,Cawas,2023,0,Air,2.24,0.06,#1f78b4
+Klaten,Cawas,2023,1,Sawah,2382.8,66.44,#ffd700
+Klaten,Cawas,2023,2,Tegalan/ladang,36.88,1.03,#c7a252
+Klaten,Cawas,2023,3,Vegetasi pohon,320.44,8.93,#1b7837
+Klaten,Cawas,2023,4,Lahan terbangun,844.08,23.54,#e31a1c
+Klaten,Ceper,2023,0,Air,0.4,0.02,#1f78b4
+Klaten,Ceper,2023,1,Sawah,1114.72,46.0,#ffd700
+Klaten,Ceper,2023,2,Tegalan/ladang,152.12,6.28,#c7a252
+Klaten,Ceper,2023,3,Vegetasi pohon,330.28,13.63,#1b7837
+Klaten,Ceper,2023,4,Lahan terbangun,825.6,34.07,#e31a1c
+Klaten,Delanggu,2023,0,Air,0.0,0.0,#1f78b4
+Klaten,Delanggu,2023,1,Sawah,979.4,47.74,#ffd700
+Klaten,Delanggu,2023,2,Tegalan/ladang,185.56,9.04,#c7a252
+Klaten,Delanggu,2023,3,Vegetasi pohon,355.08,17.31,#1b7837
+Klaten,Delanggu,2023,4,Lahan terbangun,531.64,25.91,#e31a1c
+Klaten,Gantiwarno,2023,0,Air,1.48,0.06,#1f78b4
+Klaten,Gantiwarno,2023,1,Sawah,1541.92,59.39,#ffd700
+Klaten,Gantiwarno,2023,2,Tegalan/ladang,214.4,8.26,#c7a252
+Klaten,Gantiwarno,2023,3,Vegetasi pohon,430.8,16.59,#1b7837
+Klaten,Gantiwarno,2023,4,Lahan terbangun,407.48,15.7,#e31a1c
+Klaten,Jatinom,2023,0,Air,0.2,0.01,#1f78b4
+Klaten,Jatinom,2023,1,Sawah,403.68,11.03,#ffd700
+Klaten,Jatinom,2023,2,Tegalan/ladang,271.28,7.41,#c7a252
+Klaten,Jatinom,2023,3,Vegetasi pohon,2319.4,63.35,#1b7837
+Klaten,Jatinom,2023,4,Lahan terbangun,666.84,18.21,#e31a1c
+Klaten,Jogonalan,2023,0,Air,0.28,0.01,#1f78b4
+Klaten,Jogonalan,2023,1,Sawah,1067.48,38.65,#ffd700
+Klaten,Jogonalan,2023,2,Tegalan/ladang,420.28,15.22,#c7a252
+Klaten,Jogonalan,2023,3,Vegetasi pohon,520.68,18.85,#1b7837
+Klaten,Jogonalan,2023,4,Lahan terbangun,753.24,27.27,#e31a1c
+Klaten,Juwiring,2023,0,Air,5.48,0.18,#1f78b4
+Klaten,Juwiring,2023,1,Sawah,1866.12,59.82,#ffd700
+Klaten,Juwiring,2023,2,Tegalan/ladang,94.68,3.04,#c7a252
+Klaten,Juwiring,2023,3,Vegetasi pohon,473.08,15.17,#1b7837
+Klaten,Juwiring,2023,4,Lahan terbangun,679.96,21.8,#e31a1c
+Klaten,Kalikotes,2023,0,Air,1.04,0.07,#1f78b4
+Klaten,Kalikotes,2023,1,Sawah,650.8,45.89,#ffd700
+Klaten,Kalikotes,2023,2,Tegalan/ladang,81.2,5.73,#c7a252
+Klaten,Kalikotes,2023,3,Vegetasi pohon,298.28,21.03,#1b7837
+Klaten,Kalikotes,2023,4,Lahan terbangun,386.72,27.27,#e31a1c
+Klaten,Karanganom,2023,0,Air,0.2,0.01,#1f78b4
+Klaten,Karanganom,2023,1,Sawah,1257.44,48.26,#ffd700
+Klaten,Karanganom,2023,2,Tegalan/ladang,245.32,9.42,#c7a252
+Klaten,Karanganom,2023,3,Vegetasi pohon,543.64,20.87,#1b7837
+Klaten,Karanganom,2023,4,Lahan terbangun,558.72,21.45,#e31a1c
+Klaten,Karangdowo,2023,0,Air,2.8,0.09,#1f78b4
+Klaten,Karangdowo,2023,1,Sawah,2067.4,68.39,#ffd700
+Klaten,Karangdowo,2023,2,Tegalan/ladang,55.08,1.82,#c7a252
+Klaten,Karangdowo,2023,3,Vegetasi pohon,296.56,9.81,#1b7837
+Klaten,Karangdowo,2023,4,Lahan terbangun,601.0,19.88,#e31a1c
+Klaten,Karangnongko,2023,0,Air,0.04,0.0,#1f78b4
+Klaten,Karangnongko,2023,1,Sawah,687.8,23.05,#ffd700
+Klaten,Karangnongko,2023,2,Tegalan/ladang,171.32,5.74,#c7a252
+Klaten,Karangnongko,2023,3,Vegetasi pohon,1798.32,60.27,#1b7837
+Klaten,Karangnongko,2023,4,Lahan terbangun,326.52,10.94,#e31a1c
+Klaten,Kebonarum,2023,0,Air,0.0,0.0,#1f78b4
+Klaten,Kebonarum,2023,1,Sawah,616.96,58.14,#ffd700
+Klaten,Kebonarum,2023,2,Tegalan/ladang,69.6,6.56,#c7a252
+Klaten,Kebonarum,2023,3,Vegetasi pohon,143.8,13.55,#1b7837
+Klaten,Kebonarum,2023,4,Lahan terbangun,230.76,21.75,#e31a1c
+Klaten,Kemalang,2023,0,Air,2.16,0.04,#1f78b4
+Klaten,Kemalang,2023,1,Sawah,85.64,1.47,#ffd700
+Klaten,Kemalang,2023,2,Tegalan/ladang,377.88,6.48,#c7a252
+Klaten,Kemalang,2023,3,Vegetasi pohon,5075.68,86.98,#1b7837
+Klaten,Kemalang,2023,4,Lahan terbangun,293.92,5.04,#e31a1c
+Klaten,Klaten Selatan,2023,0,Air,0.0,0.0,#1f78b4
+Klaten,Klaten Selatan,2023,1,Sawah,602.2,39.55,#ffd700
+Klaten,Klaten Selatan,2023,2,Tegalan/ladang,116.12,7.63,#c7a252
+Klaten,Klaten Selatan,2023,3,Vegetasi pohon,236.4,15.53,#1b7837
+Klaten,Klaten Selatan,2023,4,Lahan terbangun,567.92,37.3,#e31a1c
+Klaten,Klaten Tengah,2023,0,Air,0.0,0.0,#1f78b4
+Klaten,Klaten Tengah,2023,1,Sawah,250.84,26.25,#ffd700
+Klaten,Klaten Tengah,2023,2,Tegalan/ladang,27.68,2.9,#c7a252
+Klaten,Klaten Tengah,2023,3,Vegetasi pohon,148.8,15.57,#1b7837
+Klaten,Klaten Tengah,2023,4,Lahan terbangun,528.12,55.28,#e31a1c
+Klaten,Klaten Utara,2023,0,Air,0.08,0.01,#1f78b4
+Klaten,Klaten Utara,2023,1,Sawah,224.0,19.79,#ffd700
+Klaten,Klaten Utara,2023,2,Tegalan/ladang,38.84,3.43,#c7a252
+Klaten,Klaten Utara,2023,3,Vegetasi pohon,158.4,13.99,#1b7837
+Klaten,Klaten Utara,2023,4,Lahan terbangun,710.56,62.78,#e31a1c
+Klaten,Manisrenggo,2023,0,Air,0.12,0.0,#1f78b4
+Klaten,Manisrenggo,2023,1,Sawah,1076.48,34.93,#ffd700
+Klaten,Manisrenggo,2023,2,Tegalan/ladang,307.36,9.97,#c7a252
+Klaten,Manisrenggo,2023,3,Vegetasi pohon,1235.0,40.07,#1b7837
+Klaten,Manisrenggo,2023,4,Lahan terbangun,463.04,15.02,#e31a1c
+Klaten,Ngawen,2023,0,Air,0.0,0.0,#1f78b4
+Klaten,Ngawen,2023,1,Sawah,736.12,40.46,#ffd700
+Klaten,Ngawen,2023,2,Tegalan/ladang,238.04,13.09,#c7a252
+Klaten,Ngawen,2023,3,Vegetasi pohon,300.88,16.54,#1b7837
+Klaten,Ngawen,2023,4,Lahan terbangun,544.12,29.91,#e31a1c
+Klaten,Pedan,2023,0,Air,0.44,0.02,#1f78b4
+Klaten,Pedan,2023,1,Sawah,1103.68,51.28,#ffd700
+Klaten,Pedan,2023,2,Tegalan/ladang,64.64,3.0,#c7a252
+Klaten,Pedan,2023,3,Vegetasi pohon,302.68,14.06,#1b7837
+Klaten,Pedan,2023,4,Lahan terbangun,680.72,31.63,#e31a1c
+Klaten,Polanharjo,2023,0,Air,3.88,0.15,#1f78b4
+Klaten,Polanharjo,2023,1,Sawah,1241.56,47.87,#ffd700
+Klaten,Polanharjo,2023,2,Tegalan/ladang,349.96,13.49,#c7a252
+Klaten,Polanharjo,2023,3,Vegetasi pohon,493.04,19.01,#1b7837
+Klaten,Polanharjo,2023,4,Lahan terbangun,505.16,19.48,#e31a1c
+Klaten,Prambanan,2023,0,Air,0.24,0.01,#1f78b4
+Klaten,Prambanan,2023,1,Sawah,958.28,36.91,#ffd700
+Klaten,Prambanan,2023,2,Tegalan/ladang,396.92,15.29,#c7a252
+Klaten,Prambanan,2023,3,Vegetasi pohon,483.04,18.61,#1b7837
+Klaten,Prambanan,2023,4,Lahan terbangun,757.6,29.18,#e31a1c
+Klaten,Trucuk,2023,0,Air,0.12,0.0,#1f78b4
+Klaten,Trucuk,2023,1,Sawah,1914.84,56.26,#ffd700
+Klaten,Trucuk,2023,2,Tegalan/ladang,56.16,1.65,#c7a252
+Klaten,Trucuk,2023,3,Vegetasi pohon,495.28,14.55,#1b7837
+Klaten,Trucuk,2023,4,Lahan terbangun,936.92,27.53,#e31a1c
+Klaten,Tulung,2023,0,Air,0.8,0.02,#1f78b4
+Klaten,Tulung,2023,1,Sawah,888.04,26.38,#ffd700
+Klaten,Tulung,2023,2,Tegalan/ladang,563.72,16.74,#c7a252
+Klaten,Tulung,2023,3,Vegetasi pohon,1289.2,38.29,#1b7837
+Klaten,Tulung,2023,4,Lahan terbangun,625.16,18.57,#e31a1c
+Klaten,Wedi,2023,0,Air,0.0,0.0,#1f78b4
+Klaten,Wedi,2023,1,Sawah,1427.24,55.33,#ffd700
+Klaten,Wedi,2023,2,Tegalan/ladang,173.48,6.72,#c7a252
+Klaten,Wedi,2023,3,Vegetasi pohon,449.8,17.44,#1b7837
+Klaten,Wedi,2023,4,Lahan terbangun,529.12,20.51,#e31a1c
+Klaten,Wonosari,2023,0,Air,12.56,0.38,#1f78b4
+Klaten,Wonosari,2023,1,Sawah,1791.12,54.29,#ffd700
+Klaten,Wonosari,2023,2,Tegalan/ladang,250.08,7.58,#c7a252
+Klaten,Wonosari,2023,3,Vegetasi pohon,510.96,15.49,#1b7837
+Klaten,Wonosari,2023,4,Lahan terbangun,734.36,22.26,#e31a1c
+Klaten,Bayat,2024,0,Air,162.92,3.77,#1f78b4
+Klaten,Bayat,2024,1,Sawah,1005.84,23.25,#ffd700
+Klaten,Bayat,2024,2,Tegalan/ladang,902.52,20.86,#c7a252
+Klaten,Bayat,2024,3,Vegetasi pohon,1719.8,39.76,#1b7837
+Klaten,Bayat,2024,4,Lahan terbangun,534.56,12.36,#e31a1c
+Klaten,Cawas,2024,0,Air,2.24,0.06,#1f78b4
+Klaten,Cawas,2024,1,Sawah,2382.76,66.44,#ffd700
+Klaten,Cawas,2024,2,Tegalan/ladang,36.88,1.03,#c7a252
+Klaten,Cawas,2024,3,Vegetasi pohon,320.32,8.93,#1b7837
+Klaten,Cawas,2024,4,Lahan terbangun,844.24,23.54,#e31a1c
+Klaten,Ceper,2024,0,Air,0.4,0.02,#1f78b4
+Klaten,Ceper,2024,1,Sawah,1114.56,46.0,#ffd700
+Klaten,Ceper,2024,2,Tegalan/ladang,152.0,6.27,#c7a252
+Klaten,Ceper,2024,3,Vegetasi pohon,330.24,13.63,#1b7837
+Klaten,Ceper,2024,4,Lahan terbangun,825.92,34.08,#e31a1c
+Klaten,Delanggu,2024,0,Air,0.0,0.0,#1f78b4
+Klaten,Delanggu,2024,1,Sawah,979.4,47.74,#ffd700
+Klaten,Delanggu,2024,2,Tegalan/ladang,185.56,9.04,#c7a252
+Klaten,Delanggu,2024,3,Vegetasi pohon,355.0,17.3,#1b7837
+Klaten,Delanggu,2024,4,Lahan terbangun,531.72,25.92,#e31a1c
+Klaten,Gantiwarno,2024,0,Air,1.48,0.06,#1f78b4
+Klaten,Gantiwarno,2024,1,Sawah,1541.92,59.39,#ffd700
+Klaten,Gantiwarno,2024,2,Tegalan/ladang,214.24,8.25,#c7a252
+Klaten,Gantiwarno,2024,3,Vegetasi pohon,430.68,16.59,#1b7837
+Klaten,Gantiwarno,2024,4,Lahan terbangun,407.76,15.71,#e31a1c
+Klaten,Jatinom,2024,0,Air,0.2,0.01,#1f78b4
+Klaten,Jatinom,2024,1,Sawah,403.68,11.03,#ffd700
+Klaten,Jatinom,2024,2,Tegalan/ladang,271.2,7.41,#c7a252
+Klaten,Jatinom,2024,3,Vegetasi pohon,2318.0,63.31,#1b7837
+Klaten,Jatinom,2024,4,Lahan terbangun,668.32,18.25,#e31a1c
+Klaten,Jogonalan,2024,0,Air,0.28,0.01,#1f78b4
+Klaten,Jogonalan,2024,1,Sawah,1067.16,38.64,#ffd700
+Klaten,Jogonalan,2024,2,Tegalan/ladang,420.12,15.21,#c7a252
+Klaten,Jogonalan,2024,3,Vegetasi pohon,520.36,18.84,#1b7837
+Klaten,Jogonalan,2024,4,Lahan terbangun,754.04,27.3,#e31a1c
+Klaten,Juwiring,2024,0,Air,5.48,0.18,#1f78b4
+Klaten,Juwiring,2024,1,Sawah,1865.84,59.82,#ffd700
+Klaten,Juwiring,2024,2,Tegalan/ladang,94.64,3.03,#c7a252
+Klaten,Juwiring,2024,3,Vegetasi pohon,472.92,15.16,#1b7837
+Klaten,Juwiring,2024,4,Lahan terbangun,680.44,21.81,#e31a1c
+Klaten,Kalikotes,2024,0,Air,1.04,0.07,#1f78b4
+Klaten,Kalikotes,2024,1,Sawah,650.8,45.89,#ffd700
+Klaten,Kalikotes,2024,2,Tegalan/ladang,81.2,5.73,#c7a252
+Klaten,Kalikotes,2024,3,Vegetasi pohon,297.96,21.01,#1b7837
+Klaten,Kalikotes,2024,4,Lahan terbangun,387.04,27.29,#e31a1c
+Klaten,Karanganom,2024,0,Air,0.2,0.01,#1f78b4
+Klaten,Karanganom,2024,1,Sawah,1257.44,48.26,#ffd700
+Klaten,Karanganom,2024,2,Tegalan/ladang,245.12,9.41,#c7a252
+Klaten,Karanganom,2024,3,Vegetasi pohon,543.36,20.86,#1b7837
+Klaten,Karanganom,2024,4,Lahan terbangun,559.2,21.46,#e31a1c
+Klaten,Karangdowo,2024,0,Air,2.8,0.09,#1f78b4
+Klaten,Karangdowo,2024,1,Sawah,2067.32,68.39,#ffd700
+Klaten,Karangdowo,2024,2,Tegalan/ladang,55.0,1.82,#c7a252
+Klaten,Karangdowo,2024,3,Vegetasi pohon,296.36,9.8,#1b7837
+Klaten,Karangdowo,2024,4,Lahan terbangun,601.36,19.89,#e31a1c
+Klaten,Karangnongko,2024,0,Air,0.04,0.0,#1f78b4
+Klaten,Karangnongko,2024,1,Sawah,687.76,23.05,#ffd700
+Klaten,Karangnongko,2024,2,Tegalan/ladang,171.2,5.74,#c7a252
+Klaten,Karangnongko,2024,3,Vegetasi pohon,1798.08,60.26,#1b7837
+Klaten,Karangnongko,2024,4,Lahan terbangun,326.92,10.96,#e31a1c
+Klaten,Kebonarum,2024,0,Air,0.0,0.0,#1f78b4
+Klaten,Kebonarum,2024,1,Sawah,616.96,58.14,#ffd700
+Klaten,Kebonarum,2024,2,Tegalan/ladang,69.44,6.54,#c7a252
+Klaten,Kebonarum,2024,3,Vegetasi pohon,143.76,13.55,#1b7837
+Klaten,Kebonarum,2024,4,Lahan terbangun,230.96,21.77,#e31a1c
+Klaten,Kemalang,2024,0,Air,2.16,0.04,#1f78b4
+Klaten,Kemalang,2024,1,Sawah,85.64,1.47,#ffd700
+Klaten,Kemalang,2024,2,Tegalan/ladang,377.56,6.47,#c7a252
+Klaten,Kemalang,2024,3,Vegetasi pohon,5075.08,86.97,#1b7837
+Klaten,Kemalang,2024,4,Lahan terbangun,294.84,5.05,#e31a1c
+Klaten,Klaten Selatan,2024,0,Air,0.0,0.0,#1f78b4
+Klaten,Klaten Selatan,2024,1,Sawah,602.12,39.54,#ffd700
+Klaten,Klaten Selatan,2024,2,Tegalan/ladang,116.12,7.63,#c7a252
+Klaten,Klaten Selatan,2024,3,Vegetasi pohon,236.32,15.52,#1b7837
+Klaten,Klaten Selatan,2024,4,Lahan terbangun,568.08,37.31,#e31a1c
+Klaten,Klaten Tengah,2024,0,Air,0.0,0.0,#1f78b4
+Klaten,Klaten Tengah,2024,1,Sawah,250.84,26.25,#ffd700
+Klaten,Klaten Tengah,2024,2,Tegalan/ladang,27.68,2.9,#c7a252
+Klaten,Klaten Tengah,2024,3,Vegetasi pohon,148.68,15.56,#1b7837
+Klaten,Klaten Tengah,2024,4,Lahan terbangun,528.24,55.29,#e31a1c
+Klaten,Klaten Utara,2024,0,Air,0.08,0.01,#1f78b4
+Klaten,Klaten Utara,2024,1,Sawah,224.0,19.79,#ffd700
+Klaten,Klaten Utara,2024,2,Tegalan/ladang,38.84,3.43,#c7a252
+Klaten,Klaten Utara,2024,3,Vegetasi pohon,158.36,13.99,#1b7837
+Klaten,Klaten Utara,2024,4,Lahan terbangun,710.6,62.78,#e31a1c
+Klaten,Manisrenggo,2024,0,Air,0.12,0.0,#1f78b4
+Klaten,Manisrenggo,2024,1,Sawah,1076.44,34.93,#ffd700
+Klaten,Manisrenggo,2024,2,Tegalan/ladang,307.16,9.97,#c7a252
+Klaten,Manisrenggo,2024,3,Vegetasi pohon,1234.76,40.06,#1b7837
+Klaten,Manisrenggo,2024,4,Lahan terbangun,463.52,15.04,#e31a1c
+Klaten,Ngawen,2024,0,Air,0.0,0.0,#1f78b4
+Klaten,Ngawen,2024,1,Sawah,736.0,40.46,#ffd700
+Klaten,Ngawen,2024,2,Tegalan/ladang,237.96,13.08,#c7a252
+Klaten,Ngawen,2024,3,Vegetasi pohon,300.8,16.54,#1b7837
+Klaten,Ngawen,2024,4,Lahan terbangun,544.4,29.93,#e31a1c
+Klaten,Pedan,2024,0,Air,0.44,0.02,#1f78b4
+Klaten,Pedan,2024,1,Sawah,1103.64,51.28,#ffd700
+Klaten,Pedan,2024,2,Tegalan/ladang,64.32,2.99,#c7a252
+Klaten,Pedan,2024,3,Vegetasi pohon,302.56,14.06,#1b7837
+Klaten,Pedan,2024,4,Lahan terbangun,681.2,31.65,#e31a1c
+Klaten,Polanharjo,2024,0,Air,3.88,0.15,#1f78b4
+Klaten,Polanharjo,2024,1,Sawah,1241.48,47.87,#ffd700
+Klaten,Polanharjo,2024,2,Tegalan/ladang,349.8,13.49,#c7a252
+Klaten,Polanharjo,2024,3,Vegetasi pohon,492.64,18.99,#1b7837
+Klaten,Polanharjo,2024,4,Lahan terbangun,505.8,19.5,#e31a1c
+Klaten,Prambanan,2024,0,Air,0.24,0.01,#1f78b4
+Klaten,Prambanan,2024,1,Sawah,958.24,36.91,#ffd700
+Klaten,Prambanan,2024,2,Tegalan/ladang,396.68,15.28,#c7a252
+Klaten,Prambanan,2024,3,Vegetasi pohon,482.88,18.6,#1b7837
+Klaten,Prambanan,2024,4,Lahan terbangun,758.04,29.2,#e31a1c
+Klaten,Trucuk,2024,0,Air,0.12,0.0,#1f78b4
+Klaten,Trucuk,2024,1,Sawah,1914.84,56.26,#ffd700
+Klaten,Trucuk,2024,2,Tegalan/ladang,56.0,1.65,#c7a252
+Klaten,Trucuk,2024,3,Vegetasi pohon,495.12,14.55,#1b7837
+Klaten,Trucuk,2024,4,Lahan terbangun,937.24,27.54,#e31a1c
+Klaten,Tulung,2024,0,Air,0.8,0.02,#1f78b4
+Klaten,Tulung,2024,1,Sawah,888.04,26.38,#ffd700
+Klaten,Tulung,2024,2,Tegalan/ladang,563.72,16.74,#c7a252
+Klaten,Tulung,2024,3,Vegetasi pohon,1288.2,38.26,#1b7837
+Klaten,Tulung,2024,4,Lahan terbangun,626.16,18.6,#e31a1c
+Klaten,Wedi,2024,0,Air,0.0,0.0,#1f78b4
+Klaten,Wedi,2024,1,Sawah,1427.2,55.33,#ffd700
+Klaten,Wedi,2024,2,Tegalan/ladang,173.44,6.72,#c7a252
+Klaten,Wedi,2024,3,Vegetasi pohon,449.68,17.43,#1b7837
+Klaten,Wedi,2024,4,Lahan terbangun,529.32,20.52,#e31a1c
+Klaten,Wonosari,2024,0,Air,12.56,0.38,#1f78b4
+Klaten,Wonosari,2024,1,Sawah,1791.04,54.29,#ffd700
+Klaten,Wonosari,2024,2,Tegalan/ladang,249.96,7.58,#c7a252
+Klaten,Wonosari,2024,3,Vegetasi pohon,510.84,15.48,#1b7837
+Klaten,Wonosari,2024,4,Lahan terbangun,734.68,22.27,#e31a1c
+Klaten,Bayat,2025,0,Air,162.92,3.77,#1f78b4
+Klaten,Bayat,2025,1,Sawah,1005.84,23.25,#ffd700
+Klaten,Bayat,2025,2,Tegalan/ladang,903.12,20.88,#c7a252
+Klaten,Bayat,2025,3,Vegetasi pohon,1719.28,39.75,#1b7837
+Klaten,Bayat,2025,4,Lahan terbangun,534.48,12.36,#e31a1c
+Klaten,Cawas,2025,0,Air,2.24,0.06,#1f78b4
+Klaten,Cawas,2025,1,Sawah,2382.4,66.43,#ffd700
+Klaten,Cawas,2025,2,Tegalan/ladang,36.88,1.03,#c7a252
+Klaten,Cawas,2025,3,Vegetasi pohon,320.04,8.92,#1b7837
+Klaten,Cawas,2025,4,Lahan terbangun,844.88,23.56,#e31a1c
+Klaten,Ceper,2025,0,Air,0.4,0.02,#1f78b4
+Klaten,Ceper,2025,1,Sawah,1113.8,45.97,#ffd700
+Klaten,Ceper,2025,2,Tegalan/ladang,152.0,6.27,#c7a252
+Klaten,Ceper,2025,3,Vegetasi pohon,329.88,13.61,#1b7837
+Klaten,Ceper,2025,4,Lahan terbangun,827.04,34.13,#e31a1c
+Klaten,Delanggu,2025,0,Air,0.0,0.0,#1f78b4
+Klaten,Delanggu,2025,1,Sawah,978.88,47.71,#ffd700
+Klaten,Delanggu,2025,2,Tegalan/ladang,185.56,9.04,#c7a252
+Klaten,Delanggu,2025,3,Vegetasi pohon,354.88,17.3,#1b7837
+Klaten,Delanggu,2025,4,Lahan terbangun,532.36,25.95,#e31a1c
+Klaten,Gantiwarno,2025,0,Air,1.48,0.06,#1f78b4
+Klaten,Gantiwarno,2025,1,Sawah,1541.4,59.37,#ffd700
+Klaten,Gantiwarno,2025,2,Tegalan/ladang,214.2,8.25,#c7a252
+Klaten,Gantiwarno,2025,3,Vegetasi pohon,430.36,16.58,#1b7837
+Klaten,Gantiwarno,2025,4,Lahan terbangun,408.64,15.74,#e31a1c
+Klaten,Jatinom,2025,0,Air,0.2,0.01,#1f78b4
+Klaten,Jatinom,2025,1,Sawah,403.56,11.02,#ffd700
+Klaten,Jatinom,2025,2,Tegalan/ladang,270.96,7.4,#c7a252
+Klaten,Jatinom,2025,3,Vegetasi pohon,2317.56,63.3,#1b7837
+Klaten,Jatinom,2025,4,Lahan terbangun,669.12,18.27,#e31a1c
+Klaten,Jogonalan,2025,0,Air,0.28,0.01,#1f78b4
+Klaten,Jogonalan,2025,1,Sawah,1067.16,38.64,#ffd700
+Klaten,Jogonalan,2025,2,Tegalan/ladang,419.64,15.19,#c7a252
+Klaten,Jogonalan,2025,3,Vegetasi pohon,519.76,18.82,#1b7837
+Klaten,Jogonalan,2025,4,Lahan terbangun,755.12,27.34,#e31a1c
+Klaten,Juwiring,2025,0,Air,5.48,0.18,#1f78b4
+Klaten,Juwiring,2025,1,Sawah,1865.52,59.81,#ffd700
+Klaten,Juwiring,2025,2,Tegalan/ladang,94.56,3.03,#c7a252
+Klaten,Juwiring,2025,3,Vegetasi pohon,472.52,15.15,#1b7837
+Klaten,Juwiring,2025,4,Lahan terbangun,681.24,21.84,#e31a1c
+Klaten,Kalikotes,2025,0,Air,1.04,0.07,#1f78b4
+Klaten,Kalikotes,2025,1,Sawah,650.52,45.87,#ffd700
+Klaten,Kalikotes,2025,2,Tegalan/ladang,81.2,5.73,#c7a252
+Klaten,Kalikotes,2025,3,Vegetasi pohon,297.68,20.99,#1b7837
+Klaten,Kalikotes,2025,4,Lahan terbangun,387.6,27.33,#e31a1c
+Klaten,Karanganom,2025,0,Air,0.2,0.01,#1f78b4
+Klaten,Karanganom,2025,1,Sawah,1256.88,48.24,#ffd700
+Klaten,Karanganom,2025,2,Tegalan/ladang,245.28,9.41,#c7a252
+Klaten,Karanganom,2025,3,Vegetasi pohon,543.08,20.85,#1b7837
+Klaten,Karanganom,2025,4,Lahan terbangun,559.88,21.49,#e31a1c
+Klaten,Karangdowo,2025,0,Air,2.8,0.09,#1f78b4
+Klaten,Karangdowo,2025,1,Sawah,2067.24,68.39,#ffd700
+Klaten,Karangdowo,2025,2,Tegalan/ladang,55.08,1.82,#c7a252
+Klaten,Karangdowo,2025,3,Vegetasi pohon,296.28,9.8,#1b7837
+Klaten,Karangdowo,2025,4,Lahan terbangun,601.44,19.9,#e31a1c
+Klaten,Karangnongko,2025,0,Air,0.04,0.0,#1f78b4
+Klaten,Karangnongko,2025,1,Sawah,687.36,23.03,#ffd700
+Klaten,Karangnongko,2025,2,Tegalan/ladang,170.92,5.73,#c7a252
+Klaten,Karangnongko,2025,3,Vegetasi pohon,1796.8,60.21,#1b7837
+Klaten,Karangnongko,2025,4,Lahan terbangun,328.88,11.02,#e31a1c
+Klaten,Kebonarum,2025,0,Air,0.0,0.0,#1f78b4
+Klaten,Kebonarum,2025,1,Sawah,616.36,58.09,#ffd700
+Klaten,Kebonarum,2025,2,Tegalan/ladang,69.52,6.55,#c7a252
+Klaten,Kebonarum,2025,3,Vegetasi pohon,143.6,13.53,#1b7837
+Klaten,Kebonarum,2025,4,Lahan terbangun,231.64,21.83,#e31a1c
+Klaten,Kemalang,2025,0,Air,2.16,0.04,#1f78b4
+Klaten,Kemalang,2025,1,Sawah,84.84,1.45,#ffd700
+Klaten,Kemalang,2025,2,Tegalan/ladang,376.08,6.44,#c7a252
+Klaten,Kemalang,2025,3,Vegetasi pohon,5073.12,86.94,#1b7837
+Klaten,Kemalang,2025,4,Lahan terbangun,299.08,5.13,#e31a1c
+Klaten,Klaten Selatan,2025,0,Air,0.0,0.0,#1f78b4
+Klaten,Klaten Selatan,2025,1,Sawah,601.64,39.51,#ffd700
+Klaten,Klaten Selatan,2025,2,Tegalan/ladang,116.08,7.62,#c7a252
+Klaten,Klaten Selatan,2025,3,Vegetasi pohon,236.0,15.5,#1b7837
+Klaten,Klaten Selatan,2025,4,Lahan terbangun,568.92,37.36,#e31a1c
+Klaten,Klaten Tengah,2025,0,Air,0.0,0.0,#1f78b4
+Klaten,Klaten Tengah,2025,1,Sawah,250.08,26.17,#ffd700
+Klaten,Klaten Tengah,2025,2,Tegalan/ladang,27.6,2.89,#c7a252
+Klaten,Klaten Tengah,2025,3,Vegetasi pohon,148.52,15.54,#1b7837
+Klaten,Klaten Tengah,2025,4,Lahan terbangun,529.24,55.39,#e31a1c
+Klaten,Klaten Utara,2025,0,Air,0.08,0.01,#1f78b4
+Klaten,Klaten Utara,2025,1,Sawah,223.96,19.79,#ffd700
+Klaten,Klaten Utara,2025,2,Tegalan/ladang,38.8,3.43,#c7a252
+Klaten,Klaten Utara,2025,3,Vegetasi pohon,158.2,13.98,#1b7837
+Klaten,Klaten Utara,2025,4,Lahan terbangun,710.84,62.8,#e31a1c
+Klaten,Manisrenggo,2025,0,Air,0.12,0.0,#1f78b4
+Klaten,Manisrenggo,2025,1,Sawah,1076.04,34.91,#ffd700
+Klaten,Manisrenggo,2025,2,Tegalan/ladang,307.16,9.97,#c7a252
+Klaten,Manisrenggo,2025,3,Vegetasi pohon,1232.96,40.01,#1b7837
+Klaten,Manisrenggo,2025,4,Lahan terbangun,465.72,15.11,#e31a1c
+Klaten,Ngawen,2025,0,Air,0.0,0.0,#1f78b4
+Klaten,Ngawen,2025,1,Sawah,735.76,40.45,#ffd700
+Klaten,Ngawen,2025,2,Tegalan/ladang,237.76,13.07,#c7a252
+Klaten,Ngawen,2025,3,Vegetasi pohon,300.24,16.5,#1b7837
+Klaten,Ngawen,2025,4,Lahan terbangun,545.4,29.98,#e31a1c
+Klaten,Pedan,2025,0,Air,0.44,0.02,#1f78b4
+Klaten,Pedan,2025,1,Sawah,1103.16,51.26,#ffd700
+Klaten,Pedan,2025,2,Tegalan/ladang,64.64,3.0,#c7a252
+Klaten,Pedan,2025,3,Vegetasi pohon,301.76,14.02,#1b7837
+Klaten,Pedan,2025,4,Lahan terbangun,682.16,31.7,#e31a1c
+Klaten,Polanharjo,2025,0,Air,3.88,0.15,#1f78b4
+Klaten,Polanharjo,2025,1,Sawah,1240.76,47.84,#ffd700
+Klaten,Polanharjo,2025,2,Tegalan/ladang,349.48,13.47,#c7a252
+Klaten,Polanharjo,2025,3,Vegetasi pohon,492.16,18.98,#1b7837
+Klaten,Polanharjo,2025,4,Lahan terbangun,507.32,19.56,#e31a1c
+Klaten,Prambanan,2025,0,Air,0.24,0.01,#1f78b4
+Klaten,Prambanan,2025,1,Sawah,957.72,36.89,#ffd700
+Klaten,Prambanan,2025,2,Tegalan/ladang,396.56,15.28,#c7a252
+Klaten,Prambanan,2025,3,Vegetasi pohon,482.6,18.59,#1b7837
+Klaten,Prambanan,2025,4,Lahan terbangun,758.96,29.23,#e31a1c
+Klaten,Trucuk,2025,0,Air,0.12,0.0,#1f78b4
+Klaten,Trucuk,2025,1,Sawah,1914.24,56.25,#ffd700
+Klaten,Trucuk,2025,2,Tegalan/ladang,56.16,1.65,#c7a252
+Klaten,Trucuk,2025,3,Vegetasi pohon,494.36,14.53,#1b7837
+Klaten,Trucuk,2025,4,Lahan terbangun,938.44,27.57,#e31a1c
+Klaten,Tulung,2025,0,Air,0.8,0.02,#1f78b4
+Klaten,Tulung,2025,1,Sawah,887.88,26.37,#ffd700
+Klaten,Tulung,2025,2,Tegalan/ladang,563.56,16.74,#c7a252
+Klaten,Tulung,2025,3,Vegetasi pohon,1288.04,38.26,#1b7837
+Klaten,Tulung,2025,4,Lahan terbangun,626.64,18.61,#e31a1c
+Klaten,Wedi,2025,0,Air,0.0,0.0,#1f78b4
+Klaten,Wedi,2025,1,Sawah,1427.04,55.32,#ffd700
+Klaten,Wedi,2025,2,Tegalan/ladang,173.4,6.72,#c7a252
+Klaten,Wedi,2025,3,Vegetasi pohon,448.92,17.4,#1b7837
+Klaten,Wedi,2025,4,Lahan terbangun,530.28,20.56,#e31a1c
+Klaten,Wonosari,2025,0,Air,12.56,0.38,#1f78b4
+Klaten,Wonosari,2025,1,Sawah,1790.76,54.28,#ffd700
+Klaten,Wonosari,2025,2,Tegalan/ladang,250.08,7.58,#c7a252
+Klaten,Wonosari,2025,3,Vegetasi pohon,510.56,15.48,#1b7837
+Klaten,Wonosari,2025,4,Lahan terbangun,735.12,22.28,#e31a1c
+Sukoharjo,Baki,2023,0,Air,3.04,0.13,#1f78b4
+Sukoharjo,Baki,2023,1,Sawah,1063.72,46.46,#ffd700
+Sukoharjo,Baki,2023,2,Tegalan/ladang,57.68,2.52,#c7a252
+Sukoharjo,Baki,2023,3,Vegetasi pohon,221.04,9.65,#1b7837
+Sukoharjo,Baki,2023,4,Lahan terbangun,944.04,41.23,#e31a1c
+Sukoharjo,Bendosari,2023,0,Air,85.52,1.53,#1f78b4
+Sukoharjo,Bendosari,2023,1,Sawah,2645.24,47.42,#ffd700
+Sukoharjo,Bendosari,2023,2,Tegalan/ladang,660.68,11.84,#c7a252
+Sukoharjo,Bendosari,2023,3,Vegetasi pohon,1225.08,21.96,#1b7837
+Sukoharjo,Bendosari,2023,4,Lahan terbangun,961.76,17.24,#e31a1c
+Sukoharjo,Bulu,2023,0,Air,9.52,0.21,#1f78b4
+Sukoharjo,Bulu,2023,1,Sawah,1280.68,27.75,#ffd700
+Sukoharjo,Bulu,2023,2,Tegalan/ladang,1256.0,27.21,#c7a252
+Sukoharjo,Bulu,2023,3,Vegetasi pohon,1621.44,35.13,#1b7837
+Sukoharjo,Bulu,2023,4,Lahan terbangun,447.52,9.7,#e31a1c
+Sukoharjo,Gatak,2023,0,Air,0.08,0.0,#1f78b4
+Sukoharjo,Gatak,2023,1,Sawah,972.48,47.76,#ffd700
+Sukoharjo,Gatak,2023,2,Tegalan/ladang,127.92,6.28,#c7a252
+Sukoharjo,Gatak,2023,3,Vegetasi pohon,246.28,12.1,#1b7837
+Sukoharjo,Gatak,2023,4,Lahan terbangun,689.44,33.86,#e31a1c
+Sukoharjo,Grogol,2023,0,Air,30.0,0.96,#1f78b4
+Sukoharjo,Grogol,2023,1,Sawah,913.44,29.19,#ffd700
+Sukoharjo,Grogol,2023,2,Tegalan/ladang,63.88,2.04,#c7a252
+Sukoharjo,Grogol,2023,3,Vegetasi pohon,409.28,13.08,#1b7837
+Sukoharjo,Grogol,2023,4,Lahan terbangun,1713.2,54.74,#e31a1c
+Sukoharjo,Kartasura,2023,0,Air,1.8,0.08,#1f78b4
+Sukoharjo,Kartasura,2023,1,Sawah,322.08,14.94,#ffd700
+Sukoharjo,Kartasura,2023,2,Tegalan/ladang,56.08,2.6,#c7a252
+Sukoharjo,Kartasura,2023,3,Vegetasi pohon,217.96,10.11,#1b7837
+Sukoharjo,Kartasura,2023,4,Lahan terbangun,1557.32,72.26,#e31a1c
+Sukoharjo,Mojolaban,2023,0,Air,17.36,0.46,#1f78b4
+Sukoharjo,Mojolaban,2023,1,Sawah,2091.12,55.68,#ffd700
+Sukoharjo,Mojolaban,2023,2,Tegalan/ladang,71.4,1.9,#c7a252
+Sukoharjo,Mojolaban,2023,3,Vegetasi pohon,345.32,9.19,#1b7837
+Sukoharjo,Mojolaban,2023,4,Lahan terbangun,1230.44,32.76,#e31a1c
+Sukoharjo,Nguter,2023,0,Air,36.24,0.63,#1f78b4
+Sukoharjo,Nguter,2023,1,Sawah,2568.92,44.42,#ffd700
+Sukoharjo,Nguter,2023,2,Tegalan/ladang,574.8,9.94,#c7a252
+Sukoharjo,Nguter,2023,3,Vegetasi pohon,1704.84,29.48,#1b7837
+Sukoharjo,Nguter,2023,4,Lahan terbangun,898.92,15.54,#e31a1c
+Sukoharjo,Polokarto,2023,0,Air,0.84,0.01,#1f78b4
+Sukoharjo,Polokarto,2023,1,Sawah,2652.76,39.34,#ffd700
+Sukoharjo,Polokarto,2023,2,Tegalan/ladang,906.08,13.44,#c7a252
+Sukoharjo,Polokarto,2023,3,Vegetasi pohon,2070.8,30.71,#1b7837
+Sukoharjo,Polokarto,2023,4,Lahan terbangun,1113.2,16.51,#e31a1c
+Sukoharjo,Sukoharjo,2023,0,Air,15.2,0.33,#1f78b4
+Sukoharjo,Sukoharjo,2023,1,Sawah,2665.68,57.23,#ffd700
+Sukoharjo,Sukoharjo,2023,2,Tegalan/ladang,35.64,0.77,#c7a252
+Sukoharjo,Sukoharjo,2023,3,Vegetasi pohon,443.28,9.52,#1b7837
+Sukoharjo,Sukoharjo,2023,4,Lahan terbangun,1498.2,32.16,#e31a1c
+Sukoharjo,Tawangsari,2023,0,Air,28.72,0.73,#1f78b4
+Sukoharjo,Tawangsari,2023,1,Sawah,1931.2,49.15,#ffd700
+Sukoharjo,Tawangsari,2023,2,Tegalan/ladang,359.44,9.15,#c7a252
+Sukoharjo,Tawangsari,2023,3,Vegetasi pohon,742.24,18.89,#1b7837
+Sukoharjo,Tawangsari,2023,4,Lahan terbangun,867.84,22.09,#e31a1c
+Sukoharjo,Weru,2023,0,Air,1.8,0.04,#1f78b4
+Sukoharjo,Weru,2023,1,Sawah,1996.72,44.21,#ffd700
+Sukoharjo,Weru,2023,2,Tegalan/ladang,466.88,10.34,#c7a252
+Sukoharjo,Weru,2023,3,Vegetasi pohon,1260.92,27.92,#1b7837
+Sukoharjo,Weru,2023,4,Lahan terbangun,790.36,17.5,#e31a1c
+Sukoharjo,Baki,2024,0,Air,3.04,0.13,#1f78b4
+Sukoharjo,Baki,2024,1,Sawah,1063.36,46.44,#ffd700
+Sukoharjo,Baki,2024,2,Tegalan/ladang,57.64,2.52,#c7a252
+Sukoharjo,Baki,2024,3,Vegetasi pohon,220.96,9.65,#1b7837
+Sukoharjo,Baki,2024,4,Lahan terbangun,944.52,41.25,#e31a1c
+Sukoharjo,Bendosari,2024,0,Air,85.52,1.53,#1f78b4
+Sukoharjo,Bendosari,2024,1,Sawah,2645.12,47.42,#ffd700
+Sukoharjo,Bendosari,2024,2,Tegalan/ladang,660.48,11.84,#c7a252
+Sukoharjo,Bendosari,2024,3,Vegetasi pohon,1224.24,21.95,#1b7837
+Sukoharjo,Bendosari,2024,4,Lahan terbangun,962.92,17.26,#e31a1c
+Sukoharjo,Bulu,2024,0,Air,9.52,0.21,#1f78b4
+Sukoharjo,Bulu,2024,1,Sawah,1280.68,27.75,#ffd700
+Sukoharjo,Bulu,2024,2,Tegalan/ladang,1255.76,27.21,#c7a252
+Sukoharjo,Bulu,2024,3,Vegetasi pohon,1621.16,35.13,#1b7837
+Sukoharjo,Bulu,2024,4,Lahan terbangun,448.04,9.71,#e31a1c
+Sukoharjo,Gatak,2024,0,Air,0.08,0.0,#1f78b4
+Sukoharjo,Gatak,2024,1,Sawah,972.36,47.75,#ffd700
+Sukoharjo,Gatak,2024,2,Tegalan/ladang,127.84,6.28,#c7a252
+Sukoharjo,Gatak,2024,3,Vegetasi pohon,246.16,12.09,#1b7837
+Sukoharjo,Gatak,2024,4,Lahan terbangun,689.76,33.87,#e31a1c
+Sukoharjo,Grogol,2024,0,Air,30.0,0.96,#1f78b4
+Sukoharjo,Grogol,2024,1,Sawah,913.36,29.18,#ffd700
+Sukoharjo,Grogol,2024,2,Tegalan/ladang,63.56,2.03,#c7a252
+Sukoharjo,Grogol,2024,3,Vegetasi pohon,409.16,13.07,#1b7837
+Sukoharjo,Grogol,2024,4,Lahan terbangun,1713.72,54.75,#e31a1c
+Sukoharjo,Kartasura,2024,0,Air,1.8,0.08,#1f78b4
+Sukoharjo,Kartasura,2024,1,Sawah,322.08,14.94,#ffd700
+Sukoharjo,Kartasura,2024,2,Tegalan/ladang,55.96,2.6,#c7a252
+Sukoharjo,Kartasura,2024,3,Vegetasi pohon,217.84,10.11,#1b7837
+Sukoharjo,Kartasura,2024,4,Lahan terbangun,1557.56,72.27,#e31a1c
+Sukoharjo,Mojolaban,2024,0,Air,17.36,0.46,#1f78b4
+Sukoharjo,Mojolaban,2024,1,Sawah,2090.76,55.67,#ffd700
+Sukoharjo,Mojolaban,2024,2,Tegalan/ladang,71.32,1.9,#c7a252
+Sukoharjo,Mojolaban,2024,3,Vegetasi pohon,345.28,9.19,#1b7837
+Sukoharjo,Mojolaban,2024,4,Lahan terbangun,1230.92,32.78,#e31a1c
+Sukoharjo,Nguter,2024,0,Air,36.24,0.63,#1f78b4
+Sukoharjo,Nguter,2024,1,Sawah,2568.8,44.41,#ffd700
+Sukoharjo,Nguter,2024,2,Tegalan/ladang,574.6,9.93,#c7a252
+Sukoharjo,Nguter,2024,3,Vegetasi pohon,1704.24,29.47,#1b7837
+Sukoharjo,Nguter,2024,4,Lahan terbangun,899.84,15.56,#e31a1c
+Sukoharjo,Polokarto,2024,0,Air,0.84,0.01,#1f78b4
+Sukoharjo,Polokarto,2024,1,Sawah,2652.68,39.34,#ffd700
+Sukoharjo,Polokarto,2024,2,Tegalan/ladang,905.92,13.43,#c7a252
+Sukoharjo,Polokarto,2024,3,Vegetasi pohon,2070.12,30.7,#1b7837
+Sukoharjo,Polokarto,2024,4,Lahan terbangun,1114.12,16.52,#e31a1c
+Sukoharjo,Sukoharjo,2024,0,Air,15.2,0.33,#1f78b4
+Sukoharjo,Sukoharjo,2024,1,Sawah,2665.36,57.22,#ffd700
+Sukoharjo,Sukoharjo,2024,2,Tegalan/ladang,35.64,0.77,#c7a252
+Sukoharjo,Sukoharjo,2024,3,Vegetasi pohon,443.12,9.51,#1b7837
+Sukoharjo,Sukoharjo,2024,4,Lahan terbangun,1498.68,32.17,#e31a1c
+Sukoharjo,Tawangsari,2024,0,Air,28.72,0.73,#1f78b4
+Sukoharjo,Tawangsari,2024,1,Sawah,1931.16,49.15,#ffd700
+Sukoharjo,Tawangsari,2024,2,Tegalan/ladang,359.32,9.14,#c7a252
+Sukoharjo,Tawangsari,2024,3,Vegetasi pohon,741.84,18.88,#1b7837
+Sukoharjo,Tawangsari,2024,4,Lahan terbangun,868.4,22.1,#e31a1c
+Sukoharjo,Weru,2024,0,Air,1.8,0.04,#1f78b4
+Sukoharjo,Weru,2024,1,Sawah,1996.64,44.21,#ffd700
+Sukoharjo,Weru,2024,2,Tegalan/ladang,466.72,10.33,#c7a252
+Sukoharjo,Weru,2024,3,Vegetasi pohon,1260.48,27.91,#1b7837
+Sukoharjo,Weru,2024,4,Lahan terbangun,791.04,17.51,#e31a1c
+Sukoharjo,Baki,2025,0,Air,3.04,0.13,#1f78b4
+Sukoharjo,Baki,2025,1,Sawah,1061.8,46.38,#ffd700
+Sukoharjo,Baki,2025,2,Tegalan/ladang,57.56,2.51,#c7a252
+Sukoharjo,Baki,2025,3,Vegetasi pohon,220.4,9.63,#1b7837
+Sukoharjo,Baki,2025,4,Lahan terbangun,946.72,41.35,#e31a1c
+Sukoharjo,Bendosari,2025,0,Air,85.52,1.53,#1f78b4
+Sukoharjo,Bendosari,2025,1,Sawah,2644.72,47.41,#ffd700
+Sukoharjo,Bendosari,2025,2,Tegalan/ladang,660.56,11.84,#c7a252
+Sukoharjo,Bendosari,2025,3,Vegetasi pohon,1222.92,21.92,#1b7837
+Sukoharjo,Bendosari,2025,4,Lahan terbangun,964.56,17.29,#e31a1c
+Sukoharjo,Bulu,2025,0,Air,9.52,0.21,#1f78b4
+Sukoharjo,Bulu,2025,1,Sawah,1280.32,27.74,#ffd700
+Sukoharjo,Bulu,2025,2,Tegalan/ladang,1255.24,27.2,#c7a252
+Sukoharjo,Bulu,2025,3,Vegetasi pohon,1620.76,35.12,#1b7837
+Sukoharjo,Bulu,2025,4,Lahan terbangun,449.32,9.74,#e31a1c
+Sukoharjo,Gatak,2025,0,Air,0.08,0.0,#1f78b4
+Sukoharjo,Gatak,2025,1,Sawah,971.28,47.7,#ffd700
+Sukoharjo,Gatak,2025,2,Tegalan/ladang,127.6,6.27,#c7a252
+Sukoharjo,Gatak,2025,3,Vegetasi pohon,245.72,12.07,#1b7837
+Sukoharjo,Gatak,2025,4,Lahan terbangun,691.52,33.96,#e31a1c
+Sukoharjo,Grogol,2025,0,Air,30.0,0.96,#1f78b4
+Sukoharjo,Grogol,2025,1,Sawah,910.88,29.1,#ffd700
+Sukoharjo,Grogol,2025,2,Tegalan/ladang,63.76,2.04,#c7a252
+Sukoharjo,Grogol,2025,3,Vegetasi pohon,408.84,13.06,#1b7837
+Sukoharjo,Grogol,2025,4,Lahan terbangun,1716.32,54.84,#e31a1c
+Sukoharjo,Kartasura,2025,0,Air,1.8,0.08,#1f78b4
+Sukoharjo,Kartasura,2025,1,Sawah,320.48,14.87,#ffd700
+Sukoharjo,Kartasura,2025,2,Tegalan/ladang,55.88,2.59,#c7a252
+Sukoharjo,Kartasura,2025,3,Vegetasi pohon,216.92,10.06,#1b7837
+Sukoharjo,Kartasura,2025,4,Lahan terbangun,1560.16,72.39,#e31a1c
+Sukoharjo,Mojolaban,2025,0,Air,17.36,0.46,#1f78b4
+Sukoharjo,Mojolaban,2025,1,Sawah,2087.92,55.59,#ffd700
+Sukoharjo,Mojolaban,2025,2,Tegalan/ladang,71.28,1.9,#c7a252
+Sukoharjo,Mojolaban,2025,3,Vegetasi pohon,344.88,9.18,#1b7837
+Sukoharjo,Mojolaban,2025,4,Lahan terbangun,1234.2,32.86,#e31a1c
+Sukoharjo,Nguter,2025,0,Air,36.24,0.63,#1f78b4
+Sukoharjo,Nguter,2025,1,Sawah,2568.2,44.4,#ffd700
+Sukoharjo,Nguter,2025,2,Tegalan/ladang,574.52,9.93,#c7a252
+Sukoharjo,Nguter,2025,3,Vegetasi pohon,1703.32,29.45,#1b7837
+Sukoharjo,Nguter,2025,4,Lahan terbangun,901.44,15.59,#e31a1c
+Sukoharjo,Polokarto,2025,0,Air,0.84,0.01,#1f78b4
+Sukoharjo,Polokarto,2025,1,Sawah,2651.88,39.32,#ffd700
+Sukoharjo,Polokarto,2025,2,Tegalan/ladang,905.76,13.43,#c7a252
+Sukoharjo,Polokarto,2025,3,Vegetasi pohon,2069.12,30.68,#1b7837
+Sukoharjo,Polokarto,2025,4,Lahan terbangun,1116.08,16.55,#e31a1c
+Sukoharjo,Sukoharjo,2025,0,Air,15.2,0.33,#1f78b4
+Sukoharjo,Sukoharjo,2025,1,Sawah,2663.64,57.18,#ffd700
+Sukoharjo,Sukoharjo,2025,2,Tegalan/ladang,35.64,0.77,#c7a252
+Sukoharjo,Sukoharjo,2025,3,Vegetasi pohon,441.72,9.48,#1b7837
+Sukoharjo,Sukoharjo,2025,4,Lahan terbangun,1501.8,32.24,#e31a1c
+Sukoharjo,Tawangsari,2025,0,Air,28.72,0.73,#1f78b4
+Sukoharjo,Tawangsari,2025,1,Sawah,1930.68,49.13,#ffd700
+Sukoharjo,Tawangsari,2025,2,Tegalan/ladang,358.12,9.11,#c7a252
+Sukoharjo,Tawangsari,2025,3,Vegetasi pohon,741.56,18.87,#1b7837
+Sukoharjo,Tawangsari,2025,4,Lahan terbangun,870.36,22.15,#e31a1c
+Sukoharjo,Weru,2025,0,Air,1.8,0.04,#1f78b4
+Sukoharjo,Weru,2025,1,Sawah,1996.56,44.2,#ffd700
+Sukoharjo,Weru,2025,2,Tegalan/ladang,466.72,10.33,#c7a252
+Sukoharjo,Weru,2025,3,Vegetasi pohon,1260.28,27.9,#1b7837
+Sukoharjo,Weru,2025,4,Lahan terbangun,791.32,17.52,#e31a1c

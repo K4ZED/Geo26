@@ -1,0 +1,96 @@
+{
+  "dibuat": "2026-11-13T15:43:44",
+  "kabupaten": [
+    "Boyolali",
+    "Klaten",
+    "Sukoharjo"
+  ],
+  "tahun": [
+    2023,
+    2024,
+    2025
+  ],
+  "kelas": [
+    "Air",
+    "Sawah",
+    "Tegalan/ladang",
+    "Vegetasi pohon",
+    "Lahan terbangun"
+  ],
+  "warna": [
+    "#1f78b4",
+    "#ffd700",
+    "#c7a252",
+    "#1b7837",
+    "#e31a1c"
+  ],
+  "metode": {
+    "label": {
+      "versi": "v2-fenologi-multitahun",
+      "POOL_TAHUN": true,
+      "SLOPE_MAX": 5,
+      "NDVI_PUNCAK": 0.6,
+      "P10_MAX": 0.35,
+      "AMP_CROP": 0.2,
+      "AMP_VEG": 0.45,
+      "FLOOD_MIN": 2,
+      "TEG_AMP": 0.4,
+      "TEG_P10": 0.4
+    },
+    "peta_akhir": "probabilitas rata-rata multi-tahun; perubahan hanya ke lahan terbangun",
+    "P_BANGUN": 0.5,
+    "P_BANGUN_AKHIR": 0.7
+  },
+  "jumlah_sampel": 13500,
+  "jumlah_fitur": 38,
+  "akurasi_spatial_cv": {
+    "OA": 0.9445,
+    "Kappa": 0.9306,
+    "F1_makro": 0.9442
+  },
+  "sawah_total_ha": {
+    "2023": 71437.0,
+    "2024": 71433.0,
+    "2025": 71403.0
+  },
+  "sawah_per_kabupaten_ha": {
+    "Boyolali": {
+      "2023": 22358.0,
+      "2024": 22358.0,
+      "2025": 22352.0
+    },
+    "Klaten": {
+      "2023": 27958.0,
+      "2024": 27956.0,
+      "2025": 27946.0
+    },
+    "Sukoharjo": {
+      "2023": 21121.0,
+      "2024": 21119.0,
+      "2025": 21105.0
+    }
+  },
+  "validasi_bps": {
+    "rata_selisih_abs_sawah_pct": 5.43,
+    "status": {
+      "Baik": 6,
+      "Cukup": 3
+    }
+  },
+  "keyakinan_rata_rata": {
+    "Boyolali": 0.763,
+    "Klaten": 0.776,
+    "Sukoharjo": 0.802
+  },
+  "moran_i": {
+    "2023": 0.6942,
+    "2024": 0.6942,
+    "2025": 0.694
+  },
+  "catatan_data": [],
+  "quality_gate": {
+    "lolos": 9,
+    "total": 9,
+    "dikecualikan": []
+  }
+}

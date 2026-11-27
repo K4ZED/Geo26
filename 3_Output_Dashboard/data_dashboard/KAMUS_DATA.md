@@ -1,0 +1,25 @@
+# Kamus data dashboard
+
+Semua file di folder ini adalah produk akhir yang lolos quality gate (notebook 02 bagian 13).
+Luas dalam hektare, koordinat dalam EPSG:4326, kode kelas: 0 Air, 1 Sawah, 2 Tegalan/ladang, 3 Vegetasi pohon, 4 Lahan terbangun (255 = nodata di GeoTIFF).
+
+| File | Isi | Kolom |
+|---|---|---|
+| ringkasan.json | KPI untuk kartu angka dan metadata metode | sawah_total_ha, sawah_per_kabupaten_ha, akurasi_spatial_cv, validasi_bps, keyakinan_rata_rata, moran_i, catatan_data, quality_gate |
+| luas_kelas.csv | Luas tiap kelas per kabupaten-tahun | kabupaten, tahun, kelas_id, kelas, luas_ha, persen, warna |
+| validasi_bps.csv | Sawah model vs BPS, tegalan vs tegal/kebun BPS, IP implisit, tren | sawah_model_ha, sawah_bps_ha, tahun_data_bps, selisih_sawah_pct, tegalan_model_ha, tegal_kebun_bps_ha, luas_panen_bps_ha, produksi_padi_bps_ton, ip_implisit_model, ip_implisit_bps, status_validasi, perubahan_sawah_vs_awal_pct |
+| perubahan_lahan.csv | Matriks transisi tahun awal ke akhir (long) | kabupaten, tahun_awal, tahun_akhir, dari_kelas, ke_kelas, luas_ha, berubah |
+| akurasi_model.csv | OA/Kappa/F1 per skema evaluasi | kelompok, skema, oa, kappa, f1_makro |
+| akurasi_per_kelas.csv | Precision/recall/F1 per kelas (spatial CV) | kelas_id, kelas, precision, recall, f1, jumlah_sampel |
+| confusion_matrix.csv | Confusion matrix spatial CV (long) | aktual, prediksi, jumlah |
+| moran_lisa.csv | Moran's I global dan jumlah sel klaster HH per kabupaten | tahun, kabupaten, moran_i_global, p_value, jumlah_sel_global, sel_hh, sel_hh_perbatasan |
+| grid_sawah_1km.geojson | Grid 1 km: % sawah dan klaster LISA | tahun, kabupaten, gx, gy, pct_sawah, lisa, lintas_kab |
+| batas_kabupaten.geojson | Batas kabupaten | kabupaten |
+| peta_index.csv + peta/ | Peta akhir: PNG transparan + GeoTIFF (EPSG:32749, 20 m) dengan batas lat/lon untuk overlay | kabupaten, tahun, png, tif, lon_min, lat_min, lon_max, lat_max |
+| referensi_bps.csv | Data rujukan BPS/Kementan beserta sumber dan URL | kabupaten, tahun, variabel, nilai, satuan, sumber, url, catatan |
+| tableau/ | Paket Tableau Public: data_sawah_tableau.xlsx (semua tabel), grid_tutupan_1km.geojson, batas_kabupaten.geojson, PANDUAN_TABLEAU.md | lihat PANDUAN_TABLEAU.md |
+
+Catatan:
+- Peta akhir konsisten antar tahun: kelas dasar dari probabilitas rata-rata semua tahun, dan perubahan hanya dihitung ke lahan terbangun yang menetap. Fluktuasi tahunan karena cuaca tidak ditampilkan sebagai perubahan lahan.
+- Batas kabupaten dari geoBoundaries ADM2 (ekspor GEE November 2026). Luas poligon 5-7% di atas luas wilayah resmi BPS; batas GAUL 2015 memberi selisih serupa, jadi perbedaan itu berasal dari angka luas resmi, bukan dari batas. Lubang batas di atas 50 ha dicatat di catatan_data pada ringkasan.json.
+- Luas lahan sawah BPS per kabupaten terakhir tersedia 2019-2022 (kolom tahun_data_bps). Ambang label dikalibrasi terhadap angka itu, jadi IP implisit (memakai luas panen tahun berjalan) adalah cek yang lebih independen.

@@ -1,0 +1,46 @@
+kabupaten,tahun,kelas_id,kelas,luas_ha,persen,warna
+Boyolali,2023,0,Air,881.0,0.8104,#1f78b4
+Boyolali,2023,1,Sawah,22358.0,20.5653,#ffd700
+Boyolali,2023,2,Tegalan/ladang,25385.0,23.3496,#c7a252
+Boyolali,2023,3,Vegetasi pohon,48891.0,44.9709,#1b7837
+Boyolali,2023,4,Lahan terbangun,11202.0,10.3038,#e31a1c
+Boyolali,2024,0,Air,881.0,0.8104,#1f78b4
+Boyolali,2024,1,Sawah,22358.0,20.5651,#ffd700
+Boyolali,2024,2,Tegalan/ladang,25383.0,23.3476,#c7a252
+Boyolali,2024,3,Vegetasi pohon,48883.0,44.9631,#1b7837
+Boyolali,2024,4,Lahan terbangun,11213.0,10.3138,#e31a1c
+Boyolali,2025,0,Air,881.0,0.8104,#1f78b4
+Boyolali,2025,1,Sawah,22352.0,20.5596,#ffd700
+Boyolali,2025,2,Tegalan/ladang,25379.0,23.3439,#c7a252
+Boyolali,2025,3,Vegetasi pohon,48864.0,44.9456,#1b7837
+Boyolali,2025,4,Lahan terbangun,11242.0,10.3405,#e31a1c
+Klaten,2023,0,Air,199.0,0.284,#1f78b4
+Klaten,2023,1,Sawah,27958.0,39.9012,#ffd700
+Klaten,2023,2,Tegalan/ladang,5878.0,8.389,#c7a252
+Klaten,2023,3,Vegetasi pohon,20791.0,29.6726,#1b7837
+Klaten,2023,4,Lahan terbangun,15242.0,21.7532,#e31a1c
+Klaten,2024,0,Air,199.0,0.284,#1f78b4
+Klaten,2024,1,Sawah,27956.0,39.899,#ffd700
+Klaten,2024,2,Tegalan/ladang,5874.0,8.3834,#c7a252
+Klaten,2024,3,Vegetasi pohon,20784.0,29.663,#1b7837
+Klaten,2024,4,Lahan terbangun,15254.0,21.7706,#e31a1c
+Klaten,2025,0,Air,199.0,0.284,#1f78b4
+Klaten,2025,1,Sawah,27946.0,39.8841,#ffd700
+Klaten,2025,2,Tegalan/ladang,5872.0,8.3804,#c7a252
+Klaten,2025,3,Vegetasi pohon,20771.0,29.6441,#1b7837
+Klaten,2025,4,Lahan terbangun,15280.0,21.8074,#e31a1c
+Sukoharjo,2023,0,Air,235.0,0.4767,#1f78b4
+Sukoharjo,2023,1,Sawah,21121.0,42.8444,#ffd700
+Sukoharjo,2023,2,Tegalan/ladang,4646.0,9.4245,#c7a252
+Sukoharjo,2023,3,Vegetasi pohon,10561.0,21.4232,#1b7837
+Sukoharjo,2023,4,Lahan terbangun,12734.0,25.8312,#e31a1c
+Sukoharjo,2024,0,Air,235.0,0.4767,#1f78b4
+Sukoharjo,2024,1,Sawah,21119.0,42.8403,#ffd700
+Sukoharjo,2024,2,Tegalan/ladang,4644.0,9.4205,#c7a252
+Sukoharjo,2024,3,Vegetasi pohon,10557.0,21.4151,#1b7837
+Sukoharjo,2024,4,Lahan terbangun,12742.0,25.8474,#e31a1c
+Sukoharjo,2025,0,Air,235.0,0.4767,#1f78b4
+Sukoharjo,2025,1,Sawah,21105.0,42.8119,#ffd700
+Sukoharjo,2025,2,Tegalan/ladang,4642.0,9.4164,#c7a252
+Sukoharjo,2025,3,Vegetasi pohon,10549.0,21.3989,#1b7837
+Sukoharjo,2025,4,Lahan terbangun,12766.0,25.8961,#e31a1c

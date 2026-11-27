@@ -1,0 +1,10 @@
+kabupaten,tahun,sawah_model_ha,sawah_bps_ha,tahun_data_bps,selisih_sawah_ha,selisih_sawah_pct,tegalan_model_ha,tegal_kebun_bps_ha,selisih_tegalan_pct,luas_panen_bps_ha,produksi_padi_bps_ton,ip_implisit_model,ip_implisit_bps,sumber_bps,status_validasi,perubahan_sawah_vs_awal_pct
+Boyolali,2023,22358.0,22703.65,2020,-345.65,-1.5224,25385.0,29325.0,-13.4356,49819.29,277037.84,2.2283,2.1943,"BPS Kab. Boyolali, Luas Lahan Sawah menurut Kecamatan dan Jenis Pengairan",Baik,0.0
+Boyolali,2024,22358.0,22703.65,2020,-345.65,-1.5224,25383.0,29325.0,-13.4425,50261.49,279953.51,2.248,2.2138,"BPS Kab. Boyolali, Luas Lahan Sawah menurut Kecamatan dan Jenis Pengairan",Baik,0.0
+Boyolali,2025,22352.0,22703.65,2020,-351.65,-1.5489,25379.0,29325.0,-13.4561,44501.0,245267.0,1.9909,1.9601,"BPS Kab. Boyolali, Luas Lahan Sawah menurut Kecamatan dan Jenis Pengairan",Baik,-0.0268
+Klaten,2023,27958.0,31705.0,2019,-3747.0,-11.8183,5878.0,8476.0,-30.6513,64377.47,353911.22,2.3026,2.0305,"Kementan, Statistik Lahan Pertanian 2015-2019, Tabel 2.13 (data BPS)",Cukup,0.0
+Klaten,2024,27956.0,31705.0,2019,-3749.0,-11.8246,5874.0,8476.0,-30.6984,54219.39,304870.91,1.9395,1.7101,"Kementan, Statistik Lahan Pertanian 2015-2019, Tabel 2.13 (data BPS)",Cukup,-0.0072
+Klaten,2025,27946.0,31705.0,2019,-3759.0,-11.8562,5872.0,8476.0,-30.722,61841.0,329137.0,2.2129,1.9505,"Kementan, Statistik Lahan Pertanian 2015-2019, Tabel 2.13 (data BPS)",Cukup,-0.0429
+Sukoharjo,2023,21121.0,20514.0,2022,607.0,2.959,4646.0,4025.0,15.4286,49628.07,348736.08,2.3497,2.4192,IKPLHD Kab. Sukoharjo 2022 (sekunder),Baik,0.0
+Sukoharjo,2024,21119.0,20514.0,2022,605.0,2.9492,4644.0,4025.0,15.3789,42440.52,319661.43,2.0096,2.0689,IKPLHD Kab. Sukoharjo 2022 (sekunder),Baik,-0.0095
+Sukoharjo,2025,21105.0,20514.0,2022,591.0,2.881,4642.0,4025.0,15.3292,43504.0,290643.0,2.0613,2.1207,IKPLHD Kab. Sukoharjo 2022 (sekunder),Baik,-0.0758
