@@ -1,0 +1,457 @@
+kabupaten,kecamatan,tahun,status,proyeksi_sawah_ha,proyeksi_terbangun_ha,proyeksi_kepadatan_km2,penyusutan_tahunan_ha
+Boyolali,Ampel,2023,Historis (Observasi),238.12,796.36,1380.39,0.0
+Boyolali,Ampel,2024,Historis (Observasi),238.12,797.84,1392.23,-0.0
+Boyolali,Ampel,2025,Historis (Observasi),238.04,801.12,1404.08,0.08
+Boyolali,Andong,2023,Historis (Observasi),2099.88,515.64,1143.22,0.0
+Boyolali,Andong,2024,Historis (Observasi),2099.84,516.08,1153.13,0.04
+Boyolali,Andong,2025,Historis (Observasi),2099.88,517.2,1163.03,-0.04
+Boyolali,Banyudono,2023,Historis (Observasi),1058.08,627.4,2125.3,0.0
+Boyolali,Banyudono,2024,Historis (Observasi),1058.08,628.08,2147.75,-0.0
+Boyolali,Banyudono,2025,Historis (Observasi),1057.4,629.0,2170.61,0.68
+Boyolali,Boyolali,2023,Historis (Observasi),284.72,967.48,2829.71,0.0
+Boyolali,Boyolali,2024,Historis (Observasi),284.72,968.4,2856.38,-0.0
+Boyolali,Boyolali,2025,Historis (Observasi),284.32,971.32,2883.43,0.4
+Boyolali,Cepogo,2023,Historis (Observasi),110.32,714.24,1171.89,0.0
+Boyolali,Cepogo,2024,Historis (Observasi),110.28,715.52,1181.7,0.04
+Boyolali,Cepogo,2025,Historis (Observasi),110.32,716.92,1191.51,-0.04
+Boyolali,Juwangi,2023,Historis (Observasi),1524.84,293.6,461.18,0.0
+Boyolali,Juwangi,2024,Historis (Observasi),1524.84,293.84,464.43,-0.0
+Boyolali,Juwangi,2025,Historis (Observasi),1524.84,293.76,467.68,-0.0
+Boyolali,Karanggede,2023,Historis (Observasi),1150.2,246.52,1123.56,0.0
+Boyolali,Karanggede,2024,Historis (Observasi),1150.2,246.8,1132.9,-0.0
+Boyolali,Karanggede,2025,Historis (Observasi),1150.04,249.6,1142.24,0.16
+Boyolali,Kemusu,2023,Historis (Observasi),1830.72,356.68,435.71,0.0
+Boyolali,Kemusu,2024,Historis (Observasi),1830.72,356.76,438.9,-0.0
+Boyolali,Kemusu,2025,Historis (Observasi),1830.64,357.36,442.1,0.08
+Boyolali,Klego,2023,Historis (Observasi),1393.84,344.24,939.67,0.0
+Boyolali,Klego,2024,Historis (Observasi),1393.84,344.76,947.57,-0.0
+Boyolali,Klego,2025,Historis (Observasi),1393.64,346.16,955.47,0.2
+Boyolali,Mojosongo,2023,Historis (Observasi),830.28,840.0,1391.85,0.0
+Boyolali,Mojosongo,2024,Historis (Observasi),830.28,840.64,1405.67,-0.0
+Boyolali,Mojosongo,2025,Historis (Observasi),829.52,842.68,1419.72,0.76
+Boyolali,Musuk,2023,Historis (Observasi),156.08,631.32,906.89,0.0
+Boyolali,Musuk,2024,Historis (Observasi),156.08,632.56,914.22,-0.0
+Boyolali,Musuk,2025,Historis (Observasi),156.04,633.56,921.55,0.04
+Boyolali,Ngemplak,2023,Historis (Observasi),1756.84,1301.4,2555.15,0.0
+Boyolali,Ngemplak,2024,Historis (Observasi),1756.68,1302.08,2590.71,0.16
+Boyolali,Ngemplak,2025,Historis (Observasi),1754.48,1304.96,2626.78,2.2
+Boyolali,Nogosari,2023,Historis (Observasi),2419.8,862.88,1354.58,0.0
+Boyolali,Nogosari,2024,Historis (Observasi),2419.76,863.68,1367.83,0.04
+Boyolali,Nogosari,2025,Historis (Observasi),2419.36,865.12,1381.26,0.4
+Boyolali,Sambi,2023,Historis (Observasi),1595.64,355.24,1035.06,0.0
+Boyolali,Sambi,2024,Historis (Observasi),1595.64,356.0,1044.31,-0.0
+Boyolali,Sambi,2025,Historis (Observasi),1595.56,356.0,1053.56,0.08
+Boyolali,Sawit,2023,Historis (Observasi),959.84,375.24,1952.99,0.0
+Boyolali,Sawit,2024,Historis (Observasi),959.84,375.28,1970.98,-0.0
+Boyolali,Sawit,2025,Historis (Observasi),959.32,376.32,1988.97,0.52
+Boyolali,Selo,2023,Historis (Observasi),33.28,512.08,549.93,0.0
+Boyolali,Selo,2024,Historis (Observasi),33.28,512.08,554.21,-0.0
+Boyolali,Selo,2025,Historis (Observasi),33.28,512.2,558.49,-0.0
+Boyolali,Simo,2023,Historis (Observasi),1781.52,364.56,1069.53,0.0
+Boyolali,Simo,2024,Historis (Observasi),1781.52,364.92,1079.1,-0.0
+Boyolali,Simo,2025,Historis (Observasi),1781.32,366.36,1088.68,0.2
+Boyolali,Teras,2023,Historis (Observasi),932.72,684.36,1733.13,0.0
+Boyolali,Teras,2024,Historis (Observasi),932.68,684.72,1750.5,0.04
+Boyolali,Teras,2025,Historis (Observasi),932.24,687.0,1768.2,0.44
+Boyolali,Wonosegoro,2023,Historis (Observasi),2165.96,398.2,763.47,0.0
+Boyolali,Wonosegoro,2024,Historis (Observasi),2165.96,398.36,769.26,-0.0
+Boyolali,Wonosegoro,2025,Historis (Observasi),2165.84,400.64,775.05,0.12
+Klaten,Bayat,2023,Historis (Observasi),1005.88,533.04,1609.18,0.0
+Klaten,Bayat,2024,Historis (Observasi),1005.84,534.56,1619.58,0.04
+Klaten,Bayat,2025,Historis (Observasi),1005.84,534.48,1629.98,-0.0
+Klaten,Cawas,2023,Historis (Observasi),2382.8,844.08,1709.02,0.0
+Klaten,Cawas,2024,Historis (Observasi),2382.76,844.24,1719.18,0.04
+Klaten,Cawas,2025,Historis (Observasi),2382.4,844.88,1729.33,0.36
+Klaten,Ceper,2023,Historis (Observasi),1114.72,825.6,2734.86,0.0
+Klaten,Ceper,2024,Historis (Observasi),1114.56,825.92,2754.5,0.16
+Klaten,Ceper,2025,Historis (Observasi),1113.8,827.04,2774.14,0.76
+Klaten,Delanggu,2023,Historis (Observasi),979.4,531.64,2304.58,0.0
+Klaten,Delanggu,2024,Historis (Observasi),979.4,531.72,2321.09,-0.0
+Klaten,Delanggu,2025,Historis (Observasi),978.88,532.36,2337.59,0.52
+Klaten,Gantiwarno,2023,Historis (Observasi),1541.92,407.48,1570.98,0.0
+Klaten,Gantiwarno,2024,Historis (Observasi),1541.92,407.76,1579.95,-0.0
+Klaten,Gantiwarno,2025,Historis (Observasi),1541.4,408.64,1588.92,0.52
+Klaten,Jatinom,2023,Historis (Observasi),403.68,666.84,1743.32,0.0
+Klaten,Jatinom,2024,Historis (Observasi),403.68,668.32,1755.14,-0.0
+Klaten,Jatinom,2025,Historis (Observasi),403.56,669.12,1766.96,0.12
+Klaten,Jogonalan,2023,Historis (Observasi),1067.48,753.24,2295.13,0.0
+Klaten,Jogonalan,2024,Historis (Observasi),1067.16,754.04,2311.61,0.32
+Klaten,Jogonalan,2025,Historis (Observasi),1067.16,755.12,2328.09,-0.0
+Klaten,Juwiring,2023,Historis (Observasi),1866.12,679.96,2008.73,0.0
+Klaten,Juwiring,2024,Historis (Observasi),1865.84,680.44,2021.48,0.28
+Klaten,Juwiring,2025,Historis (Observasi),1865.52,681.24,2034.24,0.32
+Klaten,Kalikotes,2023,Historis (Observasi),650.8,386.72,3000.0,0.0
+Klaten,Kalikotes,2024,Historis (Observasi),650.8,387.04,3022.34,-0.0
+Klaten,Kalikotes,2025,Historis (Observasi),650.52,387.6,3044.68,0.28
+Klaten,Karanganom,2023,Historis (Observasi),1257.44,558.72,1987.14,0.0
+Klaten,Karanganom,2024,Historis (Observasi),1257.44,559.2,2000.41,-0.0
+Klaten,Karanganom,2025,Historis (Observasi),1256.88,559.88,2013.69,0.56
+Klaten,Karangdowo,2023,Historis (Observasi),2067.4,601.0,1515.91,0.0
+Klaten,Karangdowo,2024,Historis (Observasi),2067.32,601.36,1524.8,0.08
+Klaten,Karangdowo,2025,Historis (Observasi),2067.24,601.44,1533.7,0.08
+Klaten,Karangnongko,2023,Historis (Observasi),687.8,326.52,1418.1,0.0
+Klaten,Karangnongko,2024,Historis (Observasi),687.76,326.92,1427.08,0.04
+Klaten,Karangnongko,2025,Historis (Observasi),687.36,328.88,1436.05,0.4
+Klaten,Kebonarum,2023,Historis (Observasi),616.96,230.76,2117.89,0.0
+Klaten,Kebonarum,2024,Historis (Observasi),616.96,230.96,2131.33,-0.0
+Klaten,Kebonarum,2025,Historis (Observasi),616.36,231.64,2144.78,0.6
+Klaten,Kemalang,2023,Historis (Observasi),85.64,293.92,776.62,0.0
+Klaten,Kemalang,2024,Historis (Observasi),85.64,294.84,781.65,-0.0
+Klaten,Kemalang,2025,Historis (Observasi),84.84,299.08,786.68,0.8
+Klaten,Klaten Selatan,2023,Historis (Observasi),602.2,567.92,3246.71,0.0
+Klaten,Klaten Selatan,2024,Historis (Observasi),602.12,568.08,3272.35,0.08
+Klaten,Klaten Selatan,2025,Historis (Observasi),601.64,568.92,3297.99,0.48
+Klaten,Klaten Tengah,2023,Historis (Observasi),250.84,528.12,4776.91,0.0
+Klaten,Klaten Tengah,2024,Historis (Observasi),250.84,528.24,4808.3,-0.0
+Klaten,Klaten Tengah,2025,Historis (Observasi),250.08,529.24,4839.69,0.76
+Klaten,Klaten Utara,2023,Historis (Observasi),224.0,710.56,4857.42,0.0
+Klaten,Klaten Utara,2024,Historis (Observasi),224.0,710.6,4894.99,-0.0
+Klaten,Klaten Utara,2025,Historis (Observasi),223.96,710.84,4932.56,0.04
+Klaten,Manisrenggo,2023,Historis (Observasi),1076.48,463.04,1665.06,0.0
+Klaten,Manisrenggo,2024,Historis (Observasi),1076.44,463.52,1676.19,0.04
+Klaten,Manisrenggo,2025,Historis (Observasi),1076.04,465.72,1687.31,0.4
+Klaten,Ngawen,2023,Historis (Observasi),736.12,544.12,2804.59,0.0
+Klaten,Ngawen,2024,Historis (Observasi),736.0,544.4,2825.78,0.12
+Klaten,Ngawen,2025,Historis (Observasi),735.76,545.4,2846.97,0.24
+Klaten,Pedan,2023,Historis (Observasi),1103.68,680.72,2551.9,0.0
+Klaten,Pedan,2024,Historis (Observasi),1103.64,681.2,2569.64,0.04
+Klaten,Pedan,2025,Historis (Observasi),1103.16,682.16,2587.38,0.48
+Klaten,Polanharjo,2023,Historis (Observasi),1241.56,505.16,1768.04,0.0
+Klaten,Polanharjo,2024,Historis (Observasi),1241.48,505.8,1779.78,0.08
+Klaten,Polanharjo,2025,Historis (Observasi),1240.76,507.32,1791.53,0.72
+Klaten,Prambanan,2023,Historis (Observasi),958.28,757.6,2215.31,0.0
+Klaten,Prambanan,2024,Historis (Observasi),958.24,758.04,2232.09,0.04
+Klaten,Prambanan,2025,Historis (Observasi),957.72,758.96,2248.87,0.52
+Klaten,Trucuk,2023,Historis (Observasi),1914.84,936.92,2349.01,0.0
+Klaten,Trucuk,2024,Historis (Observasi),1914.84,937.24,2365.57,-0.0
+Klaten,Trucuk,2025,Historis (Observasi),1914.24,938.44,2382.14,0.6
+Klaten,Tulung,2023,Historis (Observasi),888.04,625.16,1670.62,0.0
+Klaten,Tulung,2024,Historis (Observasi),888.04,626.16,1681.56,-0.0
+Klaten,Tulung,2025,Historis (Observasi),887.88,626.64,1692.5,0.16
+Klaten,Wedi,2023,Historis (Observasi),1427.24,529.12,2210.42,0.0
+Klaten,Wedi,2024,Historis (Observasi),1427.2,529.32,2224.77,0.04
+Klaten,Wedi,2025,Historis (Observasi),1427.04,530.28,2239.13,0.16
+Klaten,Wonosari,2023,Historis (Observasi),1791.12,734.36,2052.67,0.0
+Klaten,Wonosari,2024,Historis (Observasi),1791.04,734.68,2067.44,0.08
+Klaten,Wonosari,2025,Historis (Observasi),1790.76,735.12,2082.21,0.28
+Sukoharjo,Baki,2023,Historis (Observasi),1063.72,944.04,3499.77,0.0
+Sukoharjo,Baki,2024,Historis (Observasi),1063.36,944.52,3548.02,0.36
+Sukoharjo,Baki,2025,Historis (Observasi),1061.8,946.72,3596.72,1.56
+Sukoharjo,Bendosari,2023,Historis (Observasi),2645.24,961.76,1234.38,0.0
+Sukoharjo,Bendosari,2024,Historis (Observasi),2645.12,962.92,1245.9,0.12
+Sukoharjo,Bendosari,2025,Historis (Observasi),2644.72,964.56,1257.6,0.4
+Sukoharjo,Bulu,2023,Historis (Observasi),1280.68,447.52,846.33,0.0
+Sukoharjo,Bulu,2024,Historis (Observasi),1280.68,448.04,852.26,-0.0
+Sukoharjo,Bulu,2025,Historis (Observasi),1280.32,449.32,858.19,0.36
+Sukoharjo,Gatak,2023,Historis (Observasi),972.48,689.44,2897.79,0.0
+Sukoharjo,Gatak,2024,Historis (Observasi),972.36,689.76,2931.69,0.12
+Sukoharjo,Gatak,2025,Historis (Observasi),971.28,691.52,2966.1,1.08
+Sukoharjo,Grogol,2023,Historis (Observasi),913.44,1713.2,4380.67,0.0
+Sukoharjo,Grogol,2024,Historis (Observasi),913.36,1713.72,4439.33,0.08
+Sukoharjo,Grogol,2025,Historis (Observasi),910.88,1716.32,4498.67,2.48
+Sukoharjo,Kartasura,2023,Historis (Observasi),322.08,1557.32,6023.92,0.0
+Sukoharjo,Kartasura,2024,Historis (Observasi),322.08,1557.56,6104.52,-0.0
+Sukoharjo,Kartasura,2025,Historis (Observasi),320.48,1560.16,6186.17,1.6
+Sukoharjo,Mojolaban,2023,Historis (Observasi),2091.12,1230.44,2696.68,0.0
+Sukoharjo,Mojolaban,2024,Historis (Observasi),2090.76,1230.92,2727.91,0.36
+Sukoharjo,Mojolaban,2025,Historis (Observasi),2087.92,1234.2,2759.43,2.84
+Sukoharjo,Nguter,2023,Historis (Observasi),2568.92,898.92,1035.35,0.0
+Sukoharjo,Nguter,2024,Historis (Observasi),2568.8,899.84,1044.83,0.12
+Sukoharjo,Nguter,2025,Historis (Observasi),2568.2,901.44,1054.3,0.6
+Sukoharjo,Polokarto,2023,Historis (Observasi),2652.76,1113.2,1389.84,0.0
+Sukoharjo,Polokarto,2024,Historis (Observasi),2652.68,1114.12,1403.83,0.08
+Sukoharjo,Polokarto,2025,Historis (Observasi),2651.88,1116.08,1417.98,0.8
+Sukoharjo,Sukoharjo,2023,Historis (Observasi),2665.68,1498.2,2275.68,0.0
+Sukoharjo,Sukoharjo,2024,Historis (Observasi),2665.36,1498.68,2298.79,0.32
+Sukoharjo,Sukoharjo,2025,Historis (Observasi),2663.64,1501.8,2322.12,1.72
+Sukoharjo,Tawangsari,2023,Historis (Observasi),1931.2,867.84,1424.21,0.0
+Sukoharjo,Tawangsari,2024,Historis (Observasi),1931.16,868.4,1435.47,0.04
+Sukoharjo,Tawangsari,2025,Historis (Observasi),1930.68,870.36,1446.72,0.48
+Sukoharjo,Weru,2023,Historis (Observasi),1996.72,790.36,1377.8,0.0
+Sukoharjo,Weru,2024,Historis (Observasi),1996.64,791.04,1387.57,0.08
+Sukoharjo,Weru,2025,Historis (Observasi),1996.56,791.32,1397.33,0.08
+Boyolali,Ampel,2026,Proyeksi Model Spasial,237.06,801.95,1415.92,0.98
+Boyolali,Andong,2026,Proyeksi Model Spasial,2099.29,517.7,1172.93,0.59
+Boyolali,Banyudono,2026,Proyeksi Model Spasial,1056.81,629.5,2193.27,0.59
+Boyolali,Boyolali,2026,Proyeksi Model Spasial,283.48,972.03,2910.29,0.84
+Boyolali,Cepogo,2026,Proyeksi Model Spasial,109.59,717.54,1201.32,0.73
+Boyolali,Juwangi,2026,Proyeksi Model Spasial,1524.26,294.25,472.68,0.58
+Boyolali,Karanggede,2026,Proyeksi Model Spasial,1149.26,250.26,1151.58,0.78
+Boyolali,Kemusu,2026,Proyeksi Model Spasial,1830.05,357.86,447.1,0.59
+Boyolali,Klego,2026,Proyeksi Model Spasial,1392.99,346.71,963.37,0.65
+Boyolali,Mojosongo,2026,Proyeksi Model Spasial,828.8,843.29,1433.66,0.72
+Boyolali,Musuk,2026,Proyeksi Model Spasial,155.35,634.15,928.88,0.69
+Boyolali,Ngemplak,2026,Proyeksi Model Spasial,1753.15,1306.09,2662.6,1.33
+Boyolali,Nogosari,2026,Proyeksi Model Spasial,2418.7,865.68,1394.6,0.66
+Boyolali,Sambi,2026,Proyeksi Model Spasial,1595.06,356.42,1062.81,0.5
+Boyolali,Sawit,2026,Proyeksi Model Spasial,958.81,376.75,2006.96,0.51
+Boyolali,Selo,2026,Proyeksi Model Spasial,32.72,512.67,563.49,0.56
+Boyolali,Simo,2026,Proyeksi Model Spasial,1780.7,366.89,1098.26,0.62
+Boyolali,Teras,2026,Proyeksi Model Spasial,931.54,687.6,1785.74,0.7
+Boyolali,Wonosegoro,2026,Proyeksi Model Spasial,2165.11,401.26,780.84,0.73
+Klaten,Bayat,2026,Proyeksi Model Spasial,1005.26,534.98,1640.38,0.58
+Klaten,Cawas,2026,Proyeksi Model Spasial,2381.91,845.3,1739.48,0.49
+Klaten,Ceper,2026,Proyeksi Model Spasial,1113.25,827.51,2793.78,0.55
+Klaten,Delanggu,2026,Proyeksi Model Spasial,978.4,532.77,2354.1,0.48
+Klaten,Gantiwarno,2026,Proyeksi Model Spasial,1540.85,409.11,1597.89,0.55
+Klaten,Jatinom,2026,Proyeksi Model Spasial,402.87,669.7,1778.78,0.69
+Klaten,Jogonalan,2026,Proyeksi Model Spasial,1066.54,755.65,2344.57,0.62
+Klaten,Juwiring,2026,Proyeksi Model Spasial,1864.96,681.72,2046.99,0.56
+Klaten,Kalikotes,2026,Proyeksi Model Spasial,650.04,388.01,3067.02,0.48
+Klaten,Karanganom,2026,Proyeksi Model Spasial,1256.34,560.33,2026.97,0.54
+Klaten,Karangdowo,2026,Proyeksi Model Spasial,2066.73,601.87,1542.6,0.51
+Klaten,Karangnongko,2026,Proyeksi Model Spasial,686.65,329.49,1445.03,0.71
+Klaten,Kebonarum,2026,Proyeksi Model Spasial,615.86,232.06,2158.23,0.5
+Klaten,Kemalang,2026,Proyeksi Model Spasial,83.7,300.05,791.71,1.14
+Klaten,Klaten Selatan,2026,Proyeksi Model Spasial,601.15,569.34,3323.63,0.49
+Klaten,Klaten Tengah,2026,Proyeksi Model Spasial,249.58,529.66,4871.08,0.5
+Klaten,Klaten Utara,2026,Proyeksi Model Spasial,223.51,711.23,4970.13,0.45
+Klaten,Manisrenggo,2026,Proyeksi Model Spasial,1075.3,466.35,1698.43,0.74
+Klaten,Ngawen,2026,Proyeksi Model Spasial,735.23,545.85,2868.16,0.53
+Klaten,Pedan,2026,Proyeksi Model Spasial,1102.6,682.63,2605.12,0.56
+Klaten,Polanharjo,2026,Proyeksi Model Spasial,1240.09,507.89,1803.28,0.67
+Klaten,Prambanan,2026,Proyeksi Model Spasial,957.17,759.43,2265.65,0.55
+Klaten,Trucuk,2026,Proyeksi Model Spasial,1913.67,938.93,2398.7,0.57
+Klaten,Tulung,2026,Proyeksi Model Spasial,887.29,627.14,1703.44,0.59
+Klaten,Wedi,2026,Proyeksi Model Spasial,1426.51,530.73,2253.49,0.53
+Klaten,Wonosari,2026,Proyeksi Model Spasial,1790.27,735.54,2096.98,0.49
+Sukoharjo,Baki,2026,Proyeksi Model Spasial,1060.76,947.61,3645.19,1.04
+Sukoharjo,Bendosari,2026,Proyeksi Model Spasial,2643.93,965.23,1269.21,0.79
+Sukoharjo,Bulu,2026,Proyeksi Model Spasial,1279.61,449.93,864.12,0.71
+Sukoharjo,Gatak,2026,Proyeksi Model Spasial,970.57,692.13,3000.26,0.71
+Sukoharjo,Grogol,2026,Proyeksi Model Spasial,909.58,1717.43,4557.67,1.3
+Sukoharjo,Kartasura,2026,Proyeksi Model Spasial,319.56,1560.94,6267.3,0.92
+Sukoharjo,Mojolaban,2026,Proyeksi Model Spasial,2086.24,1235.63,2790.8,1.68
+Sukoharjo,Nguter,2026,Proyeksi Model Spasial,2567.42,902.1,1063.78,0.78
+Sukoharjo,Polokarto,2026,Proyeksi Model Spasial,2651.09,1116.75,1432.05,0.79
+Sukoharjo,Sukoharjo,2026,Proyeksi Model Spasial,2662.4,1502.85,2345.34,1.24
+Sukoharjo,Tawangsari,2026,Proyeksi Model Spasial,1929.95,870.98,1457.97,0.73
+Sukoharjo,Weru,2026,Proyeksi Model Spasial,1996.03,791.77,1407.09,0.53
+Boyolali,Ampel,2027,Proyeksi Model Spasial,236.06,802.8,1427.77,1.0
+Boyolali,Andong,2027,Proyeksi Model Spasial,2098.7,518.2,1182.84,0.59
+Boyolali,Banyudono,2027,Proyeksi Model Spasial,1056.22,630.0,2215.92,0.59
+Boyolali,Boyolali,2027,Proyeksi Model Spasial,282.63,972.76,2937.15,0.85
+Boyolali,Cepogo,2027,Proyeksi Model Spasial,108.86,718.16,1211.13,0.74
+Boyolali,Juwangi,2027,Proyeksi Model Spasial,1523.67,294.75,477.68,0.59
+Boyolali,Karanggede,2027,Proyeksi Model Spasial,1148.47,250.94,1160.92,0.79
+Boyolali,Kemusu,2027,Proyeksi Model Spasial,1829.45,358.37,452.1,0.6
+Boyolali,Klego,2027,Proyeksi Model Spasial,1392.34,347.27,971.27,0.65
+Boyolali,Mojosongo,2027,Proyeksi Model Spasial,828.07,843.91,1447.59,0.73
+Boyolali,Musuk,2027,Proyeksi Model Spasial,154.65,634.74,936.21,0.7
+Boyolali,Ngemplak,2027,Proyeksi Model Spasial,1751.8,1307.23,2698.41,1.35
+Boyolali,Nogosari,2027,Proyeksi Model Spasial,2418.02,866.26,1407.94,0.67
+Boyolali,Sambi,2027,Proyeksi Model Spasial,1594.56,356.85,1072.06,0.5
+Boyolali,Sawit,2027,Proyeksi Model Spasial,958.29,377.19,2024.95,0.52
+Boyolali,Selo,2027,Proyeksi Model Spasial,32.16,513.15,568.49,0.56
+Boyolali,Simo,2027,Proyeksi Model Spasial,1780.07,367.42,1107.83,0.63
+Boyolali,Teras,2027,Proyeksi Model Spasial,930.82,688.2,1803.27,0.71
+Boyolali,Wonosegoro,2027,Proyeksi Model Spasial,2164.37,401.89,786.63,0.74
+Klaten,Bayat,2027,Proyeksi Model Spasial,1004.66,535.48,1650.78,0.59
+Klaten,Cawas,2027,Proyeksi Model Spasial,2381.41,845.72,1749.64,0.5
+Klaten,Ceper,2027,Proyeksi Model Spasial,1112.68,827.99,2813.42,0.56
+Klaten,Delanggu,2027,Proyeksi Model Spasial,977.91,533.18,2370.6,0.49
+Klaten,Gantiwarno,2027,Proyeksi Model Spasial,1540.29,409.58,1606.86,0.56
+Klaten,Jatinom,2027,Proyeksi Model Spasial,402.18,670.29,1790.6,0.7
+Klaten,Jogonalan,2027,Proyeksi Model Spasial,1065.91,756.18,2361.05,0.63
+Klaten,Juwiring,2027,Proyeksi Model Spasial,1864.39,682.2,2059.75,0.57
+Klaten,Kalikotes,2027,Proyeksi Model Spasial,649.55,388.42,3089.36,0.49
+Klaten,Karanganom,2027,Proyeksi Model Spasial,1255.8,560.8,2040.24,0.54
+Klaten,Karangdowo,2027,Proyeksi Model Spasial,2066.22,602.31,1551.49,0.52
+Klaten,Karangnongko,2027,Proyeksi Model Spasial,685.93,330.1,1454.0,0.72
+Klaten,Kebonarum,2027,Proyeksi Model Spasial,615.36,232.49,2171.67,0.5
+Klaten,Kemalang,2027,Proyeksi Model Spasial,82.55,301.03,796.74,1.15
+Klaten,Klaten Selatan,2027,Proyeksi Model Spasial,600.65,569.76,3349.27,0.5
+Klaten,Klaten Tengah,2027,Proyeksi Model Spasial,249.08,530.09,4902.47,0.5
+Klaten,Klaten Utara,2027,Proyeksi Model Spasial,223.05,711.62,5007.7,0.46
+Klaten,Manisrenggo,2027,Proyeksi Model Spasial,1074.55,466.99,1709.56,0.75
+Klaten,Ngawen,2027,Proyeksi Model Spasial,734.69,546.31,2889.35,0.54
+Klaten,Pedan,2027,Proyeksi Model Spasial,1102.04,683.11,2622.86,0.57
+Klaten,Polanharjo,2027,Proyeksi Model Spasial,1239.41,508.46,1815.02,0.68
+Klaten,Prambanan,2027,Proyeksi Model Spasial,956.6,759.91,2282.43,0.56
+Klaten,Trucuk,2027,Proyeksi Model Spasial,1913.09,939.42,2415.27,0.58
+Klaten,Tulung,2027,Proyeksi Model Spasial,886.7,627.65,1714.38,0.6
+Klaten,Wedi,2027,Proyeksi Model Spasial,1425.97,531.19,2267.84,0.54
+Klaten,Wonosari,2027,Proyeksi Model Spasial,1789.77,735.96,2111.75,0.5
+Sukoharjo,Baki,2027,Proyeksi Model Spasial,1059.7,948.5,3693.67,1.06
+Sukoharjo,Bendosari,2027,Proyeksi Model Spasial,2643.13,965.91,1280.82,0.8
+Sukoharjo,Bulu,2027,Proyeksi Model Spasial,1278.88,450.54,870.05,0.72
+Sukoharjo,Gatak,2027,Proyeksi Model Spasial,969.84,692.74,3034.41,0.72
+Sukoharjo,Grogol,2027,Proyeksi Model Spasial,908.25,1718.55,4616.67,1.32
+Sukoharjo,Kartasura,2027,Proyeksi Model Spasial,318.63,1561.73,6348.42,0.93
+Sukoharjo,Mojolaban,2027,Proyeksi Model Spasial,2084.54,1237.07,2822.18,1.7
+Sukoharjo,Nguter,2027,Proyeksi Model Spasial,2566.64,902.77,1073.25,0.79
+Sukoharjo,Polokarto,2027,Proyeksi Model Spasial,2650.29,1117.43,1446.12,0.8
+Sukoharjo,Sukoharjo,2027,Proyeksi Model Spasial,2661.14,1503.92,2368.56,1.26
+Sukoharjo,Tawangsari,2027,Proyeksi Model Spasial,1929.22,871.6,1469.23,0.74
+Sukoharjo,Weru,2027,Proyeksi Model Spasial,1995.49,792.23,1416.86,0.54
+Boyolali,Ampel,2028,Proyeksi Model Spasial,235.05,803.66,1439.61,1.01
+Boyolali,Andong,2028,Proyeksi Model Spasial,2098.1,518.72,1192.74,0.6
+Boyolali,Banyudono,2028,Proyeksi Model Spasial,1055.62,630.52,2238.57,0.6
+Boyolali,Boyolali,2028,Proyeksi Model Spasial,281.77,973.49,2964.01,0.86
+Boyolali,Cepogo,2028,Proyeksi Model Spasial,108.11,718.8,1220.94,0.75
+Boyolali,Juwangi,2028,Proyeksi Model Spasial,1523.07,295.26,482.68,0.6
+Boyolali,Karanggede,2028,Proyeksi Model Spasial,1147.67,251.62,1170.26,0.8
+Boyolali,Kemusu,2028,Proyeksi Model Spasial,1828.85,358.88,457.1,0.6
+Boyolali,Klego,2028,Proyeksi Model Spasial,1391.68,347.83,979.17,0.66
+Boyolali,Mojosongo,2028,Proyeksi Model Spasial,827.34,844.54,1461.53,0.74
+Boyolali,Musuk,2028,Proyeksi Model Spasial,153.94,635.34,943.54,0.71
+Boyolali,Ngemplak,2028,Proyeksi Model Spasial,1750.44,1308.39,2734.23,1.37
+Boyolali,Nogosari,2028,Proyeksi Model Spasial,2417.34,866.83,1421.28,0.68
+Boyolali,Sambi,2028,Proyeksi Model Spasial,1594.05,357.28,1081.31,0.51
+Boyolali,Sawit,2028,Proyeksi Model Spasial,957.77,377.64,2042.94,0.53
+Boyolali,Selo,2028,Proyeksi Model Spasial,31.59,513.64,573.49,0.57
+Boyolali,Simo,2028,Proyeksi Model Spasial,1779.43,367.97,1117.41,0.64
+Boyolali,Teras,2028,Proyeksi Model Spasial,930.1,688.82,1820.8,0.72
+Boyolali,Wonosegoro,2028,Proyeksi Model Spasial,2163.62,402.52,792.42,0.75
+Klaten,Bayat,2028,Proyeksi Model Spasial,1004.06,535.99,1661.18,0.6
+Klaten,Cawas,2028,Proyeksi Model Spasial,2380.9,846.16,1759.79,0.51
+Klaten,Ceper,2028,Proyeksi Model Spasial,1112.11,828.47,2833.06,0.57
+Klaten,Delanggu,2028,Proyeksi Model Spasial,977.41,533.61,2387.11,0.5
+Klaten,Gantiwarno,2028,Proyeksi Model Spasial,1539.72,410.07,1615.83,0.57
+Klaten,Jatinom,2028,Proyeksi Model Spasial,401.47,670.89,1802.42,0.71
+Klaten,Jogonalan,2028,Proyeksi Model Spasial,1065.28,756.72,2377.53,0.64
+Klaten,Juwiring,2028,Proyeksi Model Spasial,1863.82,682.69,2072.51,0.57
+Klaten,Kalikotes,2028,Proyeksi Model Spasial,649.06,388.84,3111.7,0.49
+Klaten,Karanganom,2028,Proyeksi Model Spasial,1255.25,561.26,2053.52,0.55
+Klaten,Karangdowo,2028,Proyeksi Model Spasial,2065.69,602.75,1560.38,0.52
+Klaten,Karangnongko,2028,Proyeksi Model Spasial,685.19,330.72,1462.97,0.73
+Klaten,Kebonarum,2028,Proyeksi Model Spasial,614.85,232.92,2185.12,0.51
+Klaten,Kemalang,2028,Proyeksi Model Spasial,81.38,302.02,801.77,1.17
+Klaten,Klaten Selatan,2028,Proyeksi Model Spasial,600.14,570.19,3374.91,0.51
+Klaten,Klaten Tengah,2028,Proyeksi Model Spasial,248.57,530.52,4933.86,0.51
+Klaten,Klaten Utara,2028,Proyeksi Model Spasial,222.58,712.01,5045.27,0.47
+Klaten,Manisrenggo,2028,Proyeksi Model Spasial,1073.79,467.63,1720.68,0.76
+Klaten,Ngawen,2028,Proyeksi Model Spasial,734.14,546.78,2910.54,0.55
+Klaten,Pedan,2028,Proyeksi Model Spasial,1101.46,683.6,2640.6,0.57
+Klaten,Polanharjo,2028,Proyeksi Model Spasial,1238.73,509.05,1826.76,0.69
+Klaten,Prambanan,2028,Proyeksi Model Spasial,956.03,760.39,2299.21,0.57
+Klaten,Trucuk,2028,Proyeksi Model Spasial,1912.5,939.92,2431.83,0.59
+Klaten,Tulung,2028,Proyeksi Model Spasial,886.09,628.16,1725.32,0.6
+Klaten,Wedi,2028,Proyeksi Model Spasial,1425.43,531.65,2282.2,0.54
+Klaten,Wonosari,2028,Proyeksi Model Spasial,1789.26,736.39,2126.52,0.51
+Sukoharjo,Baki,2028,Proyeksi Model Spasial,1058.63,949.42,3742.14,1.07
+Sukoharjo,Bendosari,2028,Proyeksi Model Spasial,2642.32,966.6,1292.43,0.81
+Sukoharjo,Bulu,2028,Proyeksi Model Spasial,1278.15,451.16,875.98,0.73
+Sukoharjo,Gatak,2028,Proyeksi Model Spasial,969.11,693.37,3068.56,0.73
+Sukoharjo,Grogol,2028,Proyeksi Model Spasial,906.91,1719.69,4675.67,1.34
+Sukoharjo,Kartasura,2028,Proyeksi Model Spasial,317.68,1562.54,6429.55,0.95
+Sukoharjo,Mojolaban,2028,Proyeksi Model Spasial,2082.82,1238.54,2853.55,1.72
+Sukoharjo,Nguter,2028,Proyeksi Model Spasial,2565.84,903.44,1082.72,0.8
+Sukoharjo,Polokarto,2028,Proyeksi Model Spasial,2649.49,1118.12,1460.19,0.81
+Sukoharjo,Sukoharjo,2028,Proyeksi Model Spasial,2659.87,1505.01,2391.78,1.28
+Sukoharjo,Tawangsari,2028,Proyeksi Model Spasial,1928.47,872.24,1480.49,0.75
+Sukoharjo,Weru,2028,Proyeksi Model Spasial,1994.94,792.69,1426.62,0.55
+Boyolali,Ampel,2029,Proyeksi Model Spasial,234.03,804.53,1451.46,1.02
+Boyolali,Andong,2029,Proyeksi Model Spasial,2097.48,519.24,1202.65,0.61
+Boyolali,Banyudono,2029,Proyeksi Model Spasial,1055.0,631.04,2261.23,0.61
+Boyolali,Boyolali,2029,Proyeksi Model Spasial,280.89,974.24,2990.87,0.88
+Boyolali,Cepogo,2029,Proyeksi Model Spasial,107.35,719.44,1230.75,0.76
+Boyolali,Juwangi,2029,Proyeksi Model Spasial,1522.47,295.77,487.68,0.6
+Boyolali,Karanggede,2029,Proyeksi Model Spasial,1146.85,252.31,1179.6,0.81
+Boyolali,Kemusu,2029,Proyeksi Model Spasial,1828.24,359.4,462.1,0.61
+Boyolali,Klego,2029,Proyeksi Model Spasial,1391.0,348.4,987.07,0.67
+Boyolali,Mojosongo,2029,Proyeksi Model Spasial,826.59,845.17,1475.46,0.75
+Boyolali,Musuk,2029,Proyeksi Model Spasial,153.23,635.95,950.87,0.72
+Boyolali,Ngemplak,2029,Proyeksi Model Spasial,1749.06,1309.57,2770.04,1.38
+Boyolali,Nogosari,2029,Proyeksi Model Spasial,2416.65,867.42,1434.62,0.69
+Boyolali,Sambi,2029,Proyeksi Model Spasial,1593.53,357.72,1090.56,0.52
+Boyolali,Sawit,2029,Proyeksi Model Spasial,957.23,378.09,2060.93,0.53
+Boyolali,Selo,2029,Proyeksi Model Spasial,31.01,514.13,578.49,0.58
+Boyolali,Simo,2029,Proyeksi Model Spasial,1778.78,368.52,1126.98,0.65
+Boyolali,Teras,2029,Proyeksi Model Spasial,929.37,689.44,1838.34,0.73
+Boyolali,Wonosegoro,2029,Proyeksi Model Spasial,2162.86,403.17,798.21,0.76
+Klaten,Bayat,2029,Proyeksi Model Spasial,1003.45,536.51,1671.58,0.61
+Klaten,Cawas,2029,Proyeksi Model Spasial,2380.39,846.59,1769.95,0.51
+Klaten,Ceper,2029,Proyeksi Model Spasial,1111.54,828.96,2852.7,0.58
+Klaten,Delanggu,2029,Proyeksi Model Spasial,976.91,534.03,2403.61,0.5
+Klaten,Gantiwarno,2029,Proyeksi Model Spasial,1539.15,410.55,1624.8,0.57
+Klaten,Jatinom,2029,Proyeksi Model Spasial,400.76,671.5,1814.24,0.71
+Klaten,Jogonalan,2029,Proyeksi Model Spasial,1064.63,757.27,2394.01,0.64
+Klaten,Juwiring,2029,Proyeksi Model Spasial,1863.24,683.18,2085.26,0.58
+Klaten,Kalikotes,2029,Proyeksi Model Spasial,648.56,389.26,3134.04,0.5
+Klaten,Karanganom,2029,Proyeksi Model Spasial,1254.69,561.74,2066.79,0.56
+Klaten,Karangdowo,2029,Proyeksi Model Spasial,2065.16,603.2,1569.28,0.53
+Klaten,Karangnongko,2029,Proyeksi Model Spasial,684.45,331.35,1471.95,0.74
+Klaten,Kebonarum,2029,Proyeksi Model Spasial,614.33,233.36,2198.56,0.52
+Klaten,Kemalang,2029,Proyeksi Model Spasial,80.2,303.03,806.8,1.18
+Klaten,Klaten Selatan,2029,Proyeksi Model Spasial,599.63,570.63,3400.55,0.51
+Klaten,Klaten Tengah,2029,Proyeksi Model Spasial,248.06,530.96,4965.25,0.52
+Klaten,Klaten Utara,2029,Proyeksi Model Spasial,222.11,712.42,5082.84,0.47
+Klaten,Manisrenggo,2029,Proyeksi Model Spasial,1073.02,468.29,1731.81,0.77
+Klaten,Ngawen,2029,Proyeksi Model Spasial,733.58,547.25,2931.73,0.56
+Klaten,Pedan,2029,Proyeksi Model Spasial,1100.88,684.1,2658.34,0.58
+Klaten,Polanharjo,2029,Proyeksi Model Spasial,1238.03,509.64,1838.51,0.7
+Klaten,Prambanan,2029,Proyeksi Model Spasial,955.46,760.88,2315.99,0.58
+Klaten,Trucuk,2029,Proyeksi Model Spasial,1911.9,940.42,2448.4,0.6
+Klaten,Tulung,2029,Proyeksi Model Spasial,885.48,628.68,1736.26,0.61
+Klaten,Wedi,2029,Proyeksi Model Spasial,1424.88,532.12,2296.55,0.55
+Klaten,Wonosari,2029,Proyeksi Model Spasial,1788.75,736.83,2141.29,0.51
+Sukoharjo,Baki,2029,Proyeksi Model Spasial,1057.54,950.34,3790.62,1.09
+Sukoharjo,Bendosari,2029,Proyeksi Model Spasial,2641.5,967.3,1304.04,0.82
+Sukoharjo,Bulu,2029,Proyeksi Model Spasial,1277.41,451.79,881.91,0.74
+Sukoharjo,Gatak,2029,Proyeksi Model Spasial,968.36,694.0,3102.72,0.74
+Sukoharjo,Grogol,2029,Proyeksi Model Spasial,905.55,1720.85,4734.67,1.36
+Sukoharjo,Kartasura,2029,Proyeksi Model Spasial,316.73,1563.35,6510.67,0.96
+Sukoharjo,Mojolaban,2029,Proyeksi Model Spasial,2081.07,1240.02,2884.93,1.75
+Sukoharjo,Nguter,2029,Proyeksi Model Spasial,2565.04,904.13,1092.2,0.81
+Sukoharjo,Polokarto,2029,Proyeksi Model Spasial,2648.67,1118.81,1474.26,0.82
+Sukoharjo,Sukoharjo,2029,Proyeksi Model Spasial,2658.57,1506.11,2415.0,1.29
+Sukoharjo,Tawangsari,2029,Proyeksi Model Spasial,1927.71,872.88,1491.74,0.76
+Sukoharjo,Weru,2029,Proyeksi Model Spasial,1994.39,793.16,1436.39,0.55
+Boyolali,Ampel,2030,Proyeksi Model Spasial,232.99,805.41,1463.3,1.04
+Boyolali,Andong,2030,Proyeksi Model Spasial,2096.87,519.76,1212.55,0.62
+Boyolali,Banyudono,2030,Proyeksi Model Spasial,1054.39,631.56,2283.88,0.62
+Boyolali,Boyolali,2030,Proyeksi Model Spasial,280.0,974.99,3017.73,0.89
+Boyolali,Cepogo,2030,Proyeksi Model Spasial,106.58,720.1,1240.56,0.77
+Boyolali,Juwangi,2030,Proyeksi Model Spasial,1521.86,296.29,492.68,0.61
+Boyolali,Karanggede,2030,Proyeksi Model Spasial,1146.03,253.01,1188.94,0.82
+Boyolali,Kemusu,2030,Proyeksi Model Spasial,1827.62,359.93,467.1,0.62
+Boyolali,Klego,2030,Proyeksi Model Spasial,1390.32,348.98,994.97,0.68
+Boyolali,Mojosongo,2030,Proyeksi Model Spasial,825.83,845.82,1489.39,0.76
+Boyolali,Musuk,2030,Proyeksi Model Spasial,152.5,636.57,958.2,0.73
+Boyolali,Ngemplak,2030,Proyeksi Model Spasial,1747.65,1310.76,2805.86,1.4
+Boyolali,Nogosari,2030,Proyeksi Model Spasial,2415.95,868.02,1447.96,0.7
+Boyolali,Sambi,2030,Proyeksi Model Spasial,1593.01,358.17,1099.81,0.52
+Boyolali,Sawit,2030,Proyeksi Model Spasial,956.69,378.55,2078.92,0.54
+Boyolali,Selo,2030,Proyeksi Model Spasial,30.43,514.63,583.49,0.59
+Boyolali,Simo,2030,Proyeksi Model Spasial,1778.13,369.07,1136.56,0.66
+Boyolali,Teras,2030,Proyeksi Model Spasial,928.63,690.07,1855.87,0.74
+Boyolali,Wonosegoro,2030,Proyeksi Model Spasial,2162.09,403.82,804.0,0.77
+Klaten,Bayat,2030,Proyeksi Model Spasial,1002.83,537.04,1681.98,0.62
+Klaten,Cawas,2030,Proyeksi Model Spasial,2379.87,847.03,1780.1,0.52
+Klaten,Ceper,2030,Proyeksi Model Spasial,1110.95,829.46,2872.34,0.59
+Klaten,Delanggu,2030,Proyeksi Model Spasial,976.4,534.46,2420.12,0.51
+Klaten,Gantiwarno,2030,Proyeksi Model Spasial,1538.57,411.05,1633.77,0.58
+Klaten,Jatinom,2030,Proyeksi Model Spasial,400.03,672.12,1826.06,0.72
+Klaten,Jogonalan,2030,Proyeksi Model Spasial,1063.98,757.82,2410.49,0.65
+Klaten,Juwiring,2030,Proyeksi Model Spasial,1862.65,683.68,2098.02,0.59
+Klaten,Kalikotes,2030,Proyeksi Model Spasial,648.06,389.7,3156.38,0.51
+Klaten,Karanganom,2030,Proyeksi Model Spasial,1254.13,562.22,2080.07,0.57
+Klaten,Karangdowo,2030,Proyeksi Model Spasial,2064.63,603.66,1578.17,0.54
+Klaten,Karangnongko,2030,Proyeksi Model Spasial,683.7,331.99,1480.92,0.75
+Klaten,Kebonarum,2030,Proyeksi Model Spasial,613.81,233.81,2212.01,0.52
+Klaten,Kemalang,2030,Proyeksi Model Spasial,79.0,304.05,811.83,1.2
+Klaten,Klaten Selatan,2030,Proyeksi Model Spasial,599.11,571.07,3426.19,0.52
+Klaten,Klaten Tengah,2030,Proyeksi Model Spasial,247.53,531.4,4996.64,0.52
+Klaten,Klaten Utara,2030,Proyeksi Model Spasial,221.62,712.82,5120.41,0.48
+Klaten,Manisrenggo,2030,Proyeksi Model Spasial,1072.24,468.95,1742.93,0.78
+Klaten,Ngawen,2030,Proyeksi Model Spasial,733.02,547.73,2952.92,0.56
+Klaten,Pedan,2030,Proyeksi Model Spasial,1100.29,684.6,2676.08,0.59
+Klaten,Polanharjo,2030,Proyeksi Model Spasial,1237.32,510.24,1850.25,0.71
+Klaten,Prambanan,2030,Proyeksi Model Spasial,954.87,761.38,2332.77,0.59
+Klaten,Trucuk,2030,Proyeksi Model Spasial,1911.3,940.94,2464.96,0.6
+Klaten,Tulung,2030,Proyeksi Model Spasial,884.86,629.21,1747.2,0.62
+Klaten,Wedi,2030,Proyeksi Model Spasial,1424.32,532.59,2310.91,0.56
+Klaten,Wonosari,2030,Proyeksi Model Spasial,1788.23,737.27,2156.06,0.52
+Sukoharjo,Baki,2030,Proyeksi Model Spasial,1056.44,951.27,3839.09,1.1
+Sukoharjo,Bendosari,2030,Proyeksi Model Spasial,2640.66,968.01,1315.65,0.83
+Sukoharjo,Bulu,2030,Proyeksi Model Spasial,1276.66,452.43,887.84,0.75
+Sukoharjo,Gatak,2030,Proyeksi Model Spasial,967.61,694.64,3136.87,0.75
+Sukoharjo,Grogol,2030,Proyeksi Model Spasial,904.17,1722.02,4793.67,1.38
+Sukoharjo,Kartasura,2030,Proyeksi Model Spasial,315.75,1564.18,6591.8,0.97
+Sukoharjo,Mojolaban,2030,Proyeksi Model Spasial,2079.3,1241.52,2916.3,1.77
+Sukoharjo,Nguter,2030,Proyeksi Model Spasial,2564.22,904.82,1101.67,0.82
+Sukoharjo,Polokarto,2030,Proyeksi Model Spasial,2647.84,1119.52,1488.33,0.83
+Sukoharjo,Sukoharjo,2030,Proyeksi Model Spasial,2657.26,1507.22,2438.22,1.31
+Sukoharjo,Tawangsari,2030,Proyeksi Model Spasial,1926.95,873.53,1503.0,0.77
+Sukoharjo,Weru,2030,Proyeksi Model Spasial,1993.83,793.64,1446.15,0.56

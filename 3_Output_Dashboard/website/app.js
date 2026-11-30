@@ -427,4 +427,156 @@
   render(false);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { temaChart(); renderModel(); render(false); });
   window.addEventListener('resize', () => map.invalidateSize());
+
+  // TAMBAHAN
+  function initPanelAnalisisDosen() {
+    if (!D.faktor_penyusutan || !D.proyeksi_sawah) return;
+
+    // Buat section baru otomatis setelah section #perubahan (atau sebelum footer)
+    const secPerubahan = document.querySelector('#perubahan') || document.querySelectorAll('.sec')[document.querySelectorAll('.sec').length - 2];
+    if (!secPerubahan || document.querySelector('#proyeksi')) return;
+
+    const navTabs = document.querySelector('.tabs');
+    if (navTabs) {
+      const linkBaru = el('a', { href: '#proyeksi' }, 'Faktor & Proyeksi 2030');
+      navTabs.append(linkBaru);
+    }
+
+    const secBaru = document.createElement('section');
+    secBaru.id = 'proyeksi';
+    secBaru.className = 'sec';
+    secBaru.innerHTML = `
+      <div class="sec-head">
+        <h2>Faktor Penyusutan Sawah, Efek Tetangga &amp; Proyeksi 2026–2030</h2>
+        <p class="lead" id="lead-proyeksi">Analisis kausalitas konversi sawah ke lahan terbangun, efek limpahan kepadatan penduduk antar-kabupaten, dan proyeksi penyusutan hingga 2030.</p>
+      </div>
+      <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:1.5rem;">
+        <div class="card">
+          <h3>Kontribusi Faktor Pendorong Penyusutan Sawah (%)</h3>
+          <p class="note">Berdasarkan Random Forest Feature Importance &amp; Regresi Spasial (p-value)</p>
+          <div style="height:260px;position:relative;"><canvas id="c-faktor"></canvas></div>
+        </div>
+        <div class="card">
+          <h3 id="judul-proyeksi">Proyeksi Luas Sawah &amp; Penyusutan (2023–2030)</h3>
+          <p class="note" id="ket-proyeksi">Garis putus-putus menunjukkan proyeksi model spasial berdasarkan laju ekspansi bangunan &amp; kepadatan penduduk</p>
+          <div style="height:260px;position:relative;"><canvas id="c-proyeksi"></canvas></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.5rem;">
+        <h3>Efek Limpahan Spasial (Spatial Spillover) Lintas Kabupaten</h3>
+        <p class="note">Menguji apakah kenaikan kepadatan penduduk dan lahan terbangun di wilayah tetangga (Boyolali–Klaten–Sukoharjo) mempercepat penyusutan sawah di kecamatan perbatasan.</p>
+        <div class="tbl-wrap"><table id="tbl-spillover"></table></div>
+      </div>
+    `;
+    secPerubahan.after(secBaru);
+  }
+
+  function renderAnalisisDosen() {
+    if (!D.faktor_penyusutan || !document.querySelector('#c-faktor')) return;
+
+    // Grafik Faktor Pendorong
+    const fk = D.faktor_penyusutan;
+    chart('c-faktor', {
+      type: 'bar',
+      data: {
+        labels: fk.map((r) => r.nama_faktor.replace(' (jiwa/km2)', '').replace(' (Spatial Lag)', ' [Spasial]')),
+        datasets: [{
+          label: 'Kontribusi (%)',
+          data: fk.map((r) => r.kontribusi_rf_pct),
+          backgroundColor: fk.map((r) => (r.p_value < 0.05 ? '#b04a3c' : '#4f6f8f'))
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (c) => {
+                const row = fk[c.dataIndex];
+                return `Kontribusi: ${nf1.format(row.kontribusi_rf_pct)}% | Beta: ${row.koefisien_standar_beta} | p-val: ${row.p_value}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: 'Kontribusi Pengaruh (%)' } },
+          y: { ticks: { font: { size: 11 } } }
+        }
+      }
+    });
+
+    // Grafik Proyeksi 2023 - 2030 (sesuai filter Kab/Kec)
+    const rowsProj = D.proyeksi_sawah.filter((r) => (!state.kab || r.kabupaten === state.kab) && (!state.kec || r.kecamatan === state.kec));
+    const tahunUnik = [...new Set(rowsProj.map((r) => r.tahun))].sort((a, b) => a - b);
+    const totalSawahThn = tahunUnik.map((y) => rowsProj.filter((r) => r.tahun === y).reduce((acc, cur) => acc + cur.proyeksi_sawah_ha, 0));
+    const totalBuiltThn = tahunUnik.map((y) => rowsProj.filter((r) => r.tahun === y).reduce((acc, cur) => acc + cur.proyeksi_terbangun_ha, 0));
+
+    const s2025 = totalSawahThn[tahunUnik.indexOf(2025)] || 0;
+    const s2030 = totalSawahThn[tahunUnik.indexOf(2030)] || 0;
+    const susutTotal = s2025 - s2030;
+
+    $('#judul-proyeksi').textContent = `Proyeksi Luas Sawah: ${namaWilayah()} (2023–2030)`;
+    $('#ket-proyeksi').textContent = `Estimasi penyusutan sawah 2025→2030: −${nf1.format(susutTotal)} ha (dari ${nf0.format(s2025)} ha menjadi ${nf0.format(s2030)} ha).`;
+
+    chart('c-proyeksi', {
+      type: 'line',
+      data: {
+        labels: tahunUnik,
+        datasets: [
+          {
+            label: 'Luas Sawah (ha)',
+            data: totalSawahThn,
+            borderColor: '#2d6533',
+            backgroundColor: '#2d6533',
+            yAxisID: 'y',
+            tension: 0.2,
+            segment: { borderDash: (ctx) => (tahunUnik[ctx.p0DataIndex] >= 2025 ? [6, 4] : undefined) }
+          },
+          {
+            label: 'Lahan Terbangun (ha)',
+            data: totalBuiltThn,
+            borderColor: '#b04a3c',
+            backgroundColor: '#b04a3c',
+            yAxisID: 'y1',
+            tension: 0.2,
+            segment: { borderDash: (ctx) => (tahunUnik[ctx.p0DataIndex] >= 2025 ? [6, 4] : undefined) }
+          }
+        ]
+      },
+      options: {
+        plugins: {
+          tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${nf1.format(c.raw)} ha` } }
+        },
+        scales: {
+          y: { title: { display: true, text: 'Sawah (ha)' }, ticks: { callback: (v) => nf0.format(v) } },
+          y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Terbangun (ha)' }, ticks: { callback: (v) => nf0.format(v) } }
+        }
+      }
+    });
+
+    // Tabel Efek Tetangga (Spillover)
+    if (D.spillover_spasial && $('#tbl-spillover')) {
+      const headSp = ['Kabupaten', 'Korelasi Kepadatan Lokal', 'Korelasi Kepadatan Tetangga (W)', 'Korelasi Bangunan Tetangga (W)', 'Susut Kec. Perbatasan (ha/thn)', 'Susut Kec. Internal (ha/thn)'];
+      $('#tbl-spillover').replaceChildren(
+        el('thead', {}, el('tr', {}, ...headSp.map((h, i) => el('th', { class: i ? '' : 'l' }, h)))),
+        el('tbody', {}, ...D.spillover_spasial.map((r) => el('tr', { class: state.kab === r.kabupaten_terdampak ? 'pilih' : '' },
+          el('td', { class: 'l' }, r.kabupaten_terdampak),
+          el('td', {}, nf3.format(r.korelasi_kepadatan_lokal)),
+          el('td', {}, el('b', {}, nf3.format(r.korelasi_kepadatan_tetangga_W))),
+          el('td', {}, nf3.format(r.korelasi_bangunan_tetangga_W)),
+          el('td', { class: 'ubah' }, nf2.format(r.rerata_susut_kec_perbatasan_ha_thn)),
+          el('td', {}, nf2.format(r.rerata_susut_kec_internal_ha_thn))
+        )))
+      );
+    }
+  }
+
+  initPanelAnalisisDosen();
+  renderAnalisisDosen();
+  const _origRender = render;
+  render = function (fit) {
+    _origRender(fit);
+    renderAnalisisDosen();
+  };
 })();

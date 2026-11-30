@@ -18,6 +18,11 @@ Luas dalam hektare, koordinat dalam EPSG:4326, kode kelas: 0 Air, 1 Sawah, 2 Teg
 | peta_index.csv + peta/ | Peta akhir: PNG transparan + GeoTIFF (EPSG:32749, 20 m) dengan batas lat/lon untuk overlay | kabupaten, tahun, png, tif, lon_min, lat_min, lon_max, lat_max |
 | referensi_bps.csv | Data rujukan BPS/Kementan beserta sumber dan URL | kabupaten, tahun, variabel, nilai, satuan, sumber, url, catatan |
 | tableau/ | Paket Tableau Public: data_sawah_tableau.xlsx (semua tabel), grid_tutupan_1km.geojson, batas_kabupaten.geojson, PANDUAN_TABLEAU.md | lihat PANDUAN_TABLEAU.md |
+| bps_penduduk_kecamatan.csv | Data jumlah penduduk, luas wilayah, dan kepadatan penduduk BPS per kecamatan (2023–2025) | kabupaten, kecamatan, tahun, jumlah_penduduk_jiwa, luas_wilayah_km2, kepadatan_penduduk_km2 |
+| fokus_sawah_terbangun.csv | Panel dinamika khusus Sawah vs. Lahan Terbangun, rasio tekanan urbanisasi, dan variabel lag spasial tetangga per kecamatan | kabupaten, kecamatan, tahun, luas_sawah_ha, luas_terbangun_ha, jumlah_penduduk_jiwa, luas_wilayah_km2, kepadatan_penduduk_km2, perubahan_sawah_ha, penyusutan_sawah_ha, tambahan_terbangun_ha, tambahan_kepadatan, rasio_terbangun_sawah, lag_kepadatan_tetangga, lag_terbangun_tetangga_ha, lag_penyusutan_tetangga_ha, berbatasan_lintas_kabupaten |
+| faktor_penyusutan.csv | Hasil regresi spasial (OLS standar) & Random Forest Feature Importance untuk faktor pendorong penyusutan sawah | kode_variabel, nama_faktor, koefisien_standar_beta, p_value, signifikan_95pct, kontribusi_rf_pct, r_squared_model |
+| spillover_spasial.csv | Ringkasan efek limpahan spasial (Spatial Spillover) lintas batas Boyolali–Klaten–Sukoharjo | kabupaten_terdampak, korelasi_kepadatan_lokal, korelasi_kepadatan_tetangga_W, korelasi_bangunan_tetangga_W, rerata_susut_kec_perbatasan_ha_thn, rerata_susut_kec_internal_ha_thn |
+| proyeksi_sawah_2026_2030.csv | Seri historis (2023–2025) dan proyeksi model spasial luas sawah & penyusutan tahunan (2026–2030) per kecamatan | kabupaten, kecamatan, tahun, status, proyeksi_sawah_ha, proyeksi_terbangun_ha, proyeksi_kepadatan_km2, penyusutan_tahunan_ha |
 
 Catatan:
 - Peta akhir konsisten antar tahun: kelas dasar dari probabilitas rata-rata semua tahun, dan perubahan hanya dihitung ke lahan terbangun yang menetap. Fluktuasi tahunan karena cuaca tidak ditampilkan sebagai perubahan lahan.

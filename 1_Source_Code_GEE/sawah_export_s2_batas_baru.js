@@ -39,6 +39,29 @@ var dem = ee.ImageCollection('COPERNICUS/DEM/GLO30').filterBounds(aoi).select('D
   .mosaic().setDefaultProjection('EPSG:4326', null, 30).rename('elev');
 var slope = ee.Terrain.slope(dem).rename('slope');
 
+// TAMBAHAN FAKTOR PENDORONG STATIS (POPULASI & TEKANAN URBANISASI)
+// WorldPop (Baseline distribusi spasial penduduk per piksel 100m -> jiwa/km2)
+var worldPop = ee.ImageCollection('WorldPop/GP/100m/pop')
+  .filterBounds(aoi)
+  .filter(ee.Filter.eq('country', 'IDN'))
+  .filter(ee.Filter.eq('year', 2020))
+  .mosaic()
+  .multiply(100)
+  .unmask(0)
+  .rename('pop_dens');
+
+// GHSL Built-up Surface (Luas permukaan bangunan m2 per grid 100m)
+var ghslBuilt = ee.Image('JRC/GHSL/P2023A/GHS_BUILT_S/2020')
+  .select('built_surface')
+  .unmask(0)
+  .rename('ghsl_built');
+
+// Jarak ke area terbangun eksisting WorldCover (dalam meter)
+var builtMask = wc.eq(50).selfMask();
+var distBuilt = builtMask.fastDistanceTransform(256).sqrt()
+  .multiply(ee.Image.pixelArea().sqrt())
+  .rename('dist_built');
+
 function stackTahun(y) {
   var col = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
     .filterBounds(aoi)
@@ -70,7 +93,23 @@ function stackTahun(y) {
   var pct = col.select(['NDVI', 'LSWI']).reduce(ee.Reducer.percentile([10, 90]))
     .select(['NDVI_p10', 'NDVI_p90', 'LSWI_p10', 'LSWI_p90']);
 
-  return ee.Image.cat(season, nobsSeason, nobs, floodN, pct, dem, slope, wcLabel).toFloat();
+  // TAMBAHAN FAKTOR PENDORONG DINAMIS TAHUNAN
+  // Nighttime Lights (VIIRS) sebagai proksi aktivitas ekonomi & ekspansi perkotaan tahunan
+  var ntl = ee.ImageCollection('NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG')
+    .filterBounds(aoi)
+    .filterDate(d(y - 1, 11), d(y, 11))
+    .select('avg_rad')
+    .median()
+    .unmask(0)
+    .rename('ntl');
+
+  // Indeks kepadatan bangunan spektral tahunan (NDBI median tahunan)
+  var ndbiYear = yearMed.select('NDBI').rename('ndbi_year');
+
+  return ee.Image.cat(
+    season, nobsSeason, nobs, floodN, pct, dem, slope, wcLabel,
+    worldPop, ghslBuilt, distBuilt, ntl, ndbiYear
+  ).toFloat();
 }
 
 TAHUN_LIST.forEach(function (y) {

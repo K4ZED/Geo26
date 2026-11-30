@@ -23,3 +23,11 @@ Semua angka di bawah sudah tercantum di slide. Kolom kanan berisi poin yang diuc
 | 14 | Kesimpulan | Selisih 5,4% terhadap BPS, akurasi spasial 0,944, hasil per kabupaten, kecamatan, dan titik koordinat. |
 
 Tidak ada slide khusus per kecamatan; bagian ini bisa ditunjukkan saat demo dashboard (slide 12).
+
+## Slide Tambahan: Faktor Pendorong, Efek Tetangga, & Proyeksi Penyusutan Sawah (2026–2030)
+
+### Poin Utama yang Disampaikan
+- **Transisi dari Deskriptif ke Prediktif:** Menjawab masukan evaluasi sebelumnya, analisis kini tidak hanya memetakan luas tutupan lahan, tetapi memusatkan perhatian pada interaksi antara **Sawah** dan **Lahan Terbangun**, mengukur faktor penyebab penyusutan, serta memproyeksikan luas sawah hingga tahun 2030.
+- **Faktor Penyebab Utama:** Dari hasil regresi spasial dan *Random Forest*, **ekspansi lahan terbangun baru** adalah pendorong terbesar dengan kontribusi **45,9%** ($p < 0,001$), disusul luas bangunan eksisting (**23,0%**) dan laju pertumbuhan kepadatan penduduk (**11,1%**).
+- **Efek Limpahan Antar-Kabupaten (*Spatial Spillover*):** Melalui matriks ketetanggaan lintas batas Boyolali–Klaten–Sukoharjo, terbukti bahwa tekanan kepadatan penduduk wilayah tetangga berpengaruh signifikan ($p = 0,0197$). Di Boyolali dan Klaten, laju penyusutan sawah di kecamatan yang berbatasan langsung antar-kabupaten jauh lebih tinggi dibandingkan kecamatan di bagian tengah—menunjukkan bahwa ekspansi urban di koridor perbatasan Solo–Kartasura–Boyolali–Klaten merembet melampaui batas administratif.
+- **Proyeksi 2026–2030:** Jika tren pertumbuhan penduduk dan ekspansi bangunan berlanjut tanpa pengendalian tata ruang yang ketat, total luas sawah di ketiga kabupaten diproyeksikan menyusut sebesar **203,66 hektare** pada tahun 2030 (Klaten turun 77,48 ha, Boyolali turun 68,51 ha, dan Sukoharjo turun 57,67 ha).

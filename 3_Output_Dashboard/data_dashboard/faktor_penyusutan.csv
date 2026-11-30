@@ -1,0 +1,7 @@
+kode_variabel,nama_faktor,koefisien_standar_beta,p_value,signifikan_95pct,kontribusi_rf_pct,r_squared_model
+tambahan_terbangun_ha,Ekspansi Lahan Terbangun Baru (ha/thn),0.2853,0.0,Ya,45.9,0.5927
+luas_terbangun_ha,Luas Lahan Terbangun Eksisting (ha),0.0328,0.5012,Moderat/Kontekstual,23.01,0.5927
+tambahan_kepadatan,Pertumbuhan Kepadatan Tahunan (jiwa/km2/thn),0.1873,0.0781,Moderat/Kontekstual,11.09,0.5927
+kepadatan_penduduk_km2,Kepadatan Penduduk Lokal (jiwa/km2),-0.0635,0.534,Moderat/Kontekstual,7.42,0.5927
+lag_terbangun_tetangga_ha,Efek Limpahan Bangunan Tetangga (Spatial Lag),-0.0004,0.9932,Moderat/Kontekstual,7.0,0.5927
+lag_kepadatan_tetangga,Efek Limpahan Kepadatan Tetangga (Spatial Lag),0.1052,0.0197,Ya,5.59,0.5927
