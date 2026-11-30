@@ -402,11 +402,29 @@
 
   // ---------- navigasi aktif
   function initNav() {
-    const links = [...document.querySelectorAll('.tabs a')];
+    const nav = $('.tabs');
+    const links = [...nav.querySelectorAll('a')];
+    // Tanda bayangan di tepi kiri/kanan bila masih ada tab yang tersembunyi
+    const tepi = () => {
+      nav.classList.toggle('lebih-kiri', nav.scrollLeft > 2);
+      nav.classList.toggle('lebih-kanan', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+    };
+    nav.addEventListener('scroll', tepi, { passive: true });
+    window.addEventListener('resize', tepi);
+    tepi();
+    const aktifkan = (id) => links.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('aktif', on);
+      if (on) {
+        // Geser navbar (bukan halaman) supaya tab aktif selalu terlihat
+        const kiri = a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft, kanan = kiri + a.offsetWidth;
+        if (kiri < nav.scrollLeft || kanan > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: kiri - 24, behavior: 'smooth' });
+      }
+    });
     const obs = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + e.target.id)); });
+      es.forEach((e) => { if (e.isIntersecting) aktifkan(e.target.id); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('.sec').forEach((s) => obs.observe(s));
+    document.querySelectorAll('.sec').forEach((sec) => obs.observe(sec));
   }
 
   function render(fit) {
@@ -415,71 +433,28 @@
     renderKecamatan();
     renderValidasi();
     renderPerubahan();
+    renderAnalisisDosen();
     if (state.titik) cariLokasi(state.titik[0], state.titik[1], true);
   }
 
-  temaChart();
-  isiFilter();
-  initMap();
-  initLokasi();
-  initNav();
-  renderModel();
-  render(false);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { temaChart(); renderModel(); render(false); });
-  window.addEventListener('resize', () => map.invalidateSize());
 
   // TAMBAHAN
-  function initPanelAnalisisDosen() {
-    if (!D.faktor_penyusutan || !D.proyeksi_sawah) return;
-
-    // Buat section baru otomatis setelah section #perubahan (atau sebelum footer)
-    const secPerubahan = document.querySelector('#perubahan') || document.querySelectorAll('.sec')[document.querySelectorAll('.sec').length - 2];
-    if (!secPerubahan || document.querySelector('#proyeksi')) return;
-
-    const navTabs = document.querySelector('.tabs');
-    if (navTabs) {
-      const linkBaru = el('a', { href: '#proyeksi' }, 'Faktor & Proyeksi 2030');
-      navTabs.append(linkBaru);
-    }
-
-    const secBaru = document.createElement('section');
-    secBaru.id = 'proyeksi';
-    secBaru.className = 'sec';
-    secBaru.innerHTML = `
-      <div class="sec-head">
-        <h2>Faktor Penyusutan Sawah, Efek Tetangga &amp; Proyeksi 2026–2030</h2>
-        <p class="lead" id="lead-proyeksi">Analisis kausalitas konversi sawah ke lahan terbangun, efek limpahan kepadatan penduduk antar-kabupaten, dan proyeksi penyusutan hingga 2030.</p>
-      </div>
-      <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:1.5rem;">
-        <div class="card">
-          <h3>Kontribusi Faktor Pendorong Penyusutan Sawah (%)</h3>
-          <p class="note">Berdasarkan Random Forest Feature Importance &amp; Regresi Spasial (p-value)</p>
-          <div style="height:260px;position:relative;"><canvas id="c-faktor"></canvas></div>
-        </div>
-        <div class="card">
-          <h3 id="judul-proyeksi">Proyeksi Luas Sawah &amp; Penyusutan (2023–2030)</h3>
-          <p class="note" id="ket-proyeksi">Garis putus-putus menunjukkan proyeksi model spasial berdasarkan laju ekspansi bangunan &amp; kepadatan penduduk</p>
-          <div style="height:260px;position:relative;"><canvas id="c-proyeksi"></canvas></div>
-        </div>
-      </div>
-      <div class="card" style="margin-bottom:1.5rem;">
-        <h3>Efek Limpahan Spasial (Spatial Spillover) Lintas Kabupaten</h3>
-        <p class="note">Menguji apakah kenaikan kepadatan penduduk dan lahan terbangun di wilayah tetangga (Boyolali–Klaten–Sukoharjo) mempercepat penyusutan sawah di kecamatan perbatasan.</p>
-        <div class="tbl-wrap"><table id="tbl-spillover"></table></div>
-      </div>
-    `;
-    secPerubahan.after(secBaru);
-  }
-
   function renderAnalisisDosen() {
-    if (!D.faktor_penyusutan || !document.querySelector('#c-faktor')) return;
+    if (!D.faktor_penyusutan || !D.proyeksi_sawah) return;
+    $('#proyeksi').hidden = false;
 
     // Grafik Faktor Pendorong
     const fk = D.faktor_penyusutan;
     chart('c-faktor', {
       type: 'bar',
       data: {
-        labels: fk.map((r) => r.nama_faktor.replace(' (jiwa/km2)', '').replace(' (Spatial Lag)', ' [Spasial]')),
+        labels: fk.map((r) => {
+          // Pecah label panjang jadi beberapa baris supaya tidak terpotong di sumbu
+          const kata = r.nama_faktor.replace(' (jiwa/km2)', '').replace(' (Spatial Lag)', ' [Spasial]').split(' ');
+          const baris = [''];
+          kata.forEach((k) => { if ((baris[baris.length - 1] + ' ' + k).trim().length > 24) baris.push(k); else baris[baris.length - 1] = (baris[baris.length - 1] + ' ' + k).trim(); });
+          return baris;
+        }),
         datasets: [{
           label: 'Kontribusi (%)',
           data: fk.map((r) => r.kontribusi_rf_pct),
@@ -572,11 +547,13 @@
     }
   }
 
-  initPanelAnalisisDosen();
-  renderAnalisisDosen();
-  const _origRender = render;
-  render = function (fit) {
-    _origRender(fit);
-    renderAnalisisDosen();
-  };
+  temaChart();
+  isiFilter();
+  initMap();
+  initLokasi();
+  initNav();
+  renderModel();
+  render(false);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { temaChart(); renderModel(); render(false); });
+  window.addEventListener('resize', () => map.invalidateSize());
 })();

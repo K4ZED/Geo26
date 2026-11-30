@@ -85,7 +85,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Laporan */
 .report { min-width: 0; padding-block: 0 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (min-width: 1001px) { .report { padding-left: 32px; padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
-.tabs { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h)); z-index: 5; display: flex; gap: 18px; overflow-x: auto; background: var(--paper); border-bottom: 1px solid var(--rule); scrollbar-width: none; margin-inline: -4px; padding: 0 4px; }
+.tabs { scroll-behavior: smooth; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h)); z-index: 5; display: flex; gap: 18px; overflow-x: auto; background: var(--paper); border-bottom: 1px solid var(--rule); scrollbar-width: none; margin-inline: -4px; padding: 0 4px; }
+.tabs.lebih-kanan { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.tabs.lebih-kiri { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
+.tabs.lebih-kiri.lebih-kanan { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 .tabs a { white-space: nowrap; text-decoration: none; color: var(--ink-2); font-size: .84rem; font-weight: 600; padding: 13px 0 11px; border-bottom: 2px solid transparent; }
 .tabs a:hover { color: var(--ink); }
 .tabs a.aktif { color: var(--ink); border-bottom-color: var(--padi); }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="bar">
@@ -53,8 +53,9 @@
       <a href="#ringkasan">Ringkasan</a>
       <a href="#lokasi">Cari titik</a>
       <a href="#kecamatan">Kecamatan</a>
-      <a href="#validasi">Validasi BPS</a>
+      <a href="#validasi">Validasi</a>
       <a href="#perubahan">Perubahan</a>
+      <a href="#proyeksi">Proyeksi 2030</a>
       <a href="#model">Model</a>
     </nav>
 
@@ -119,6 +120,20 @@
       <div class="tbl-wrap"><table class="tbl matrix" id="tbl-matriks"></table></div>
     </section>
 
+    <section id="proyeksi" class="sec" hidden>
+      <h2>Faktor penyusutan dan proyeksi 2030</h2>
+      <p class="lead" id="lead-proyeksi">Faktor yang mendorong sawah berubah menjadi lahan terbangun, efek limpahan kepadatan penduduk antar kabupaten, dan proyeksi luas sawah sampai 2030.</p>
+      <h3 class="sub">Kontribusi faktor pendorong (%)</h3>
+      <p class="note">Feature importance Random Forest; merah = signifikan pada regresi spasial (p &lt; 0,05).</p>
+      <div class="chart"><canvas id="c-faktor"></canvas></div>
+      <h3 class="sub" id="judul-proyeksi">Proyeksi luas sawah 2023–2030</h3>
+      <p class="note" id="ket-proyeksi">Garis putus-putus adalah proyeksi.</p>
+      <div class="chart"><canvas id="c-proyeksi"></canvas></div>
+      <h3 class="sub">Efek limpahan spasial antar kabupaten</h3>
+      <p class="note">Apakah kepadatan penduduk dan lahan terbangun di wilayah tetangga mempercepat penyusutan sawah di kecamatan perbatasan.</p>
+      <div class="tbl-wrap"><table class="tbl" id="tbl-spillover"></table></div>
+    </section>
+
     <section id="model" class="sec">
       <h2>Model dan metode</h2>
       <p class="lead">Random Forest 300 pohon dengan 38 fitur citra, diuji dengan validasi silang blok spasial 5 km.</p>
@@ -155,7 +170,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data/data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
