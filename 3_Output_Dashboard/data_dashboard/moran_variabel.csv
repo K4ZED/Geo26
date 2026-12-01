@@ -1,0 +1,5 @@
+kode,nama,satuan,moran_i,p_value,z,jumlah_hh,jumlah_ll
+persen_sawah,Persen sawah 2025,%,0.5996,0.001,7.066,9,7
+kepadatan_penduduk_km2,Kepadatan penduduk 2025,jiwa/km²,0.4934,0.001,6.172,7,10
+tambah_terbangun_ha,Tambahan lahan terbangun 2023–2025,ha,0.2394,0.009,2.872,6,6
+susut_2030_ha,Proyeksi susut sawah 2025–2030,ha,0.3224,0.001,4.085,4,12

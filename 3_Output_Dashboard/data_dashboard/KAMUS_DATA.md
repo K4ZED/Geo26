@@ -24,6 +24,9 @@ Luas dalam hektare, koordinat dalam EPSG:4326, kode kelas: 0 Air, 1 Sawah, 2 Teg
 | proyeksi_sawah_2026_2030.csv | Seri historis (2023–2025) dan proyeksi model spasial luas sawah & penyusutan tahunan (2026–2030) per kecamatan | kabupaten, kecamatan, tahun, status, proyeksi_sawah_ha, proyeksi_terbangun_ha, proyeksi_kepadatan_km2, penyusutan_tahunan_ha |
 | kualitas_s2_multitahun.csv | Kualitas citra per kabupaten-tahun: luas poligon vs resmi, rata-rata pengamatan bebas awan per piksel (setahun dan per musim), porsi piksel yang diisi median tahunan, outlier | kabupaten, tahun, luas poligon batas (ha), luas resmi (ha), piksel valid (ha), obs bebas awan/tahun, obs MT1–MT3, MT1–MT3 diisi median tahunan (%), outlier refl (%), outlier indeks (%), selisih poligon vs resmi (%) |
 | quality_gate_s2.csv | Hasil quality gate per kabupaten-tahun sebelum data dipakai dashboard | kabupaten, tahun, cakupan, status_validasi, keyakinan, ubah_sawah_pct_per_tahun, lubang_batas_ha, lolos_cakupan, lolos_validasi, lolos_keyakinan, lolos_stabilitas, layak_dashboard |
+| hotspot_gi_grid.csv | Hotspot Getis-Ord Gi* persen sawah pada grid 1 km (bobot Queen, 999 permutasi), dibuat oleh website/hitung_spasial.py | tahun, gx, gy, kabupaten, pct_sawah, gi_z, gi_p, gi_kelas |
+| spasial_kecamatan.csv | Nilai dan klaster LISA per kecamatan untuk 4 variabel (persen sawah, kepadatan, tambahan terbangun, proyeksi susut) | kabupaten, kecamatan, <variabel>, lisa_<variabel>, jumlah_tetangga |
+| moran_variabel.csv | Moran's I global tingkat kecamatan untuk 4 variabel | kode, nama, satuan, moran_i, p_value, z, jumlah_hh, jumlah_ll |
 
 Catatan:
 - Peta akhir konsisten antar tahun: kelas dasar dari probabilitas rata-rata semua tahun, dan perubahan hanya dihitung ke lahan terbangun yang menetap. Fluktuasi tahunan karena cuaca tidak ditampilkan sebagai perubahan lahan.

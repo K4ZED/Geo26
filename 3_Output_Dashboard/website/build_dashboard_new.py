@@ -36,6 +36,18 @@ def main():
     data['kualitas_citra'] = baca_csv('kualitas_s2_multitahun.csv')
     data['quality_gate'] = baca_csv('quality_gate_s2.csv')
 
+    # Grid 1 km untuk halaman Analisis Spasial (Moran's I dan LISA)
+    grid = json.load(open(os.path.join(DASH_CSV, 'grid_sawah_1km.geojson'), encoding='utf-8'))['features']
+    kab = ['Boyolali', 'Klaten', 'Sukoharjo']; kode = {'Tidak signifikan': 0, 'HH': 1, 'LL': 2, 'LH': 3, 'HL': 4}
+    sel = {}
+    for f in grid:
+        p = f['properties']; c = sel.setdefault((p['gx'], p['gy']), {'kab': kab.index(p['kabupaten']), 'lintas': int(bool(p['lintas_kab'])), 'pct': {}, 'lisa': {}})
+        c['pct'][p['tahun']] = round(p['pct_sawah'], 1); c['lisa'][p['tahun']] = kode[p['lisa']]
+    ks = sorted(sel); th = sorted({t for c in sel.values() for t in c['pct']})
+    data['grid_lisa'] = {'kode_lisa': list(kode), 'kabupaten': kab, 'sel_m': 1000, 'gx': [k[0] for k in ks], 'gy': [k[1] for k in ks],
+                         'kab': [sel[k]['kab'] for k in ks], 'lintas': [sel[k]['lintas'] for k in ks],
+                         'pct': {str(t): [sel[k]['pct'][t] for k in ks] for t in th}, 'lisa': {str(t): ''.join(str(sel[k]['lisa'][t]) for k in ks) for t in th}}
+
     js_out = 'window.SAWAH = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     with open(data_js_path, 'w', encoding='utf-8') as f:
         f.write(js_out)

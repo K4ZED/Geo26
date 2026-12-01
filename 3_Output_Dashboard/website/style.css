@@ -354,3 +354,28 @@ code { font-family: var(--mono); font-size: .8em; background: var(--ground); bor
 .tbl.gate td .cek::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 .tbl.gate td .cek.gagal::before { background: var(--bad); }
 .tbl.gate th small { display: block; font-weight: 500; color: var(--ink-2); }
+
+/* ---------- analisis spasial */
+.c-maplisa { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.c-maplisa .card-head { padding: 14px 16px 0; }
+#map-lisa { flex: 1; min-height: 520px; z-index: 0; }
+.chart.tinggi-moran { height: 300px; margin-top: 8px; }
+.klaster { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.klaster li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: start; padding: 10px 12px; border-radius: var(--r-m); background: var(--ground); border: 1px solid var(--rule-2); font-size: .84rem; }
+.klaster i { width: 14px; height: 14px; border-radius: 4px; margin-top: 3px; border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
+.klaster b { font-size: .9rem; }
+.klaster .luas { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+.klaster p { grid-column: 2 / -1; margin: 0; color: var(--ink-2); }
+@media (max-width: 560px) { #map-lisa { min-height: 380px; } }
+
+/* ---------- analisis spasial lanjutan */
+.kontrol-kec { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.pilih-kecil { font: 500 .84rem var(--font); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-s); padding: 5px 8px; }
+.kec-spasial { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 22px; }
+@media (max-width: 1100px) { .kec-spasial { grid-template-columns: 1fr; } }
+#map-kec-spasial { height: 470px; border-radius: var(--r-m); z-index: 0; }
+.kec-peta .map-legend { margin-top: 8px; font-size: .74rem; color: var(--ink-2); }
+.kec-info { display: grid; gap: 8px; align-content: start; }
+.tbl tbody tr.klik-var { cursor: pointer; }
+.tbl tbody tr.klik-var:hover { background: var(--rule-2); }
+.kesimpulan { margin: 4px 0 0; padding: 10px 12px; border-radius: var(--r-m); background: var(--daun-soft); font-size: .86rem; }

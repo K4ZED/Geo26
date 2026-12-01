@@ -268,6 +268,238 @@
     }
   }
 
+  // ---------- halaman Analisis Spasial (grid 1 km, Moran's I, LISA)
+  const GL = D.grid_lisa;
+  const WARNA_LISA = ['#d6dbd2', '#c8553d', '#3d7fb8', '#9cc7e6', '#f0a650'];
+  const ARTI_LISA = [
+    ['Tidak signifikan', 'Pola di sel ini tidak berbeda nyata dari acak (p ≥ 0,05).'],
+    ['HH · sentra sawah', 'Sawah banyak dan dikelilingi sel yang juga banyak sawahnya. Kawasan inti yang paling perlu dilindungi.'],
+    ['LL · kawasan non-sawah', 'Sawah sedikit dan dikelilingi sel yang juga sedikit sawahnya: kota, hutan, lereng gunung, tegalan.'],
+    ['LH · kantong non-sawah', 'Sawah sedikit tetapi dikelilingi sentra sawah. Biasanya permukiman atau bangunan yang sudah masuk ke kawasan sawah.'],
+    ['HL · sawah terpencil', 'Sawah banyak tetapi dikelilingi sel yang sedikit sawahnya. Petak sawah yang terisolasi dan rentan beralih fungsi.'],
+  ];
+  let mapLisa = null, lyrLisa = null, lapisLisa = 'lisa';
+  const selLisa = [];
+  const SP = D.spasial;
+  const WARNA_GI = ['#d6dbd2', '#b2182b', '#d6604d', '#f4a582', '#92c5de', '#4393c3', '#2166ac'];
+  let mapKecSp = null, lyrKecSp = null, varKec = 'persen_sawah', modeKec = 'nilai';
+  const WARNA_LISA_KEC = { HH: '#c8553d', LL: '#3d7fb8', LH: '#9cc7e6', HL: '#f0a650', 'Tidak signifikan': '#d6dbd2' };
+  function initMapKecSp() {
+    if (mapKecSp || !SP) return;
+    mapKecSp = L.map('map-kec-spasial', { zoomSnap: 0.25, scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap contributors' }).addTo(mapKecSp);
+    const byKey = Object.fromEntries(SP.kecamatan.map((r) => [r.kab + '|' + r.kec, r]));
+    lyrKecSp = L.geoJSON(D.geo_kec, {
+      style: () => ({ color: '#ffffff', weight: 0.8, fillOpacity: 0.85 }),
+      onEachFeature: (f, l) => {
+        l.bindTooltip(() => {
+          const r = byKey[f.properties.kab + '|' + f.properties.nama]; const v = SP.variabel.find((x) => x.kode === varKec);
+          return r ? `<b>${r.kec}</b> · ${r.kab}<br>${v.nama}: ${fmtVar(r[varKec], v.satuan)}<br>Klaster LISA: ${r['lisa_' + varKec]}` : f.properties.nama;
+        }, { sticky: true });
+        l.on('click', () => pilih(f.properties.kab, f.properties.nama));
+      },
+    }).addTo(mapKecSp);
+    L.geoJSON(D.geo_kab, { style: () => ({ color: css('--ink'), weight: 2, fill: false }), interactive: false }).addTo(mapKecSp);
+    mapKecSp.fitBounds(lyrKecSp.getBounds(), { padding: [6, 6] });
+    const sel = $('#sel-var-kec');
+    sel.replaceChildren(...SP.variabel.map((v) => new Option(v.nama, v.kode)));
+    sel.value = varKec;
+    sel.addEventListener('change', () => { varKec = sel.value; warnaiKecSp(); });
+    document.querySelectorAll('input[name=mode-kec]').forEach((r) => r.addEventListener('change', () => { modeKec = r.value; warnaiKecSp(); }));
+    warnaiKecSp();
+  }
+  const fmtVar = (x, sat) => (sat === '%' ? nf1.format(x) + '%' : sat === 'ha' ? nf1.format(x) + ' ha' : nf0.format(x) + ' ' + sat);
+  function warnaiKecSp() {
+    if (!mapKecSp) return;
+    const byKey = Object.fromEntries(SP.kecamatan.map((r) => [r.kab + '|' + r.kec, r]));
+    const v = SP.variabel.find((x) => x.kode === varKec);
+    const nilai = SP.kecamatan.map((r) => r[varKec]).sort((a, b) => a - b);
+    const q = [0.2, 0.4, 0.6, 0.8].map((p) => nilai[Math.floor(p * (nilai.length - 1))]);
+    const PAL = varKec === 'persen_sawah' ? ['#f3eed6', '#dcd596', '#a7bd67', '#5f9449', '#2d6533'] : ['#f6e4dd', '#ebbaa9', '#da8a74', '#c05b45', '#8c3424'];
+    const kelas = (x) => (x <= q[0] ? 0 : x <= q[1] ? 1 : x <= q[2] ? 2 : x <= q[3] ? 3 : 4);
+    lyrKecSp.setStyle((f) => {
+      const r = byKey[f.properties.kab + '|' + f.properties.nama];
+      const dipilih = f.properties.kab === state.kab && f.properties.nama === state.kec;
+      const isi = !r ? '#cccccc' : modeKec === 'lisa' ? WARNA_LISA_KEC[r['lisa_' + varKec]] : PAL[kelas(r[varKec])];
+      return { fillColor: isi, color: dipilih ? css('--padi') : '#ffffff', weight: dipilih ? 3 : 0.8, fillOpacity: !state.kab || f.properties.kab === state.kab ? 0.88 : 0.35 };
+    });
+    const lg = $('#legend-kec-spasial');
+    if (modeKec === 'lisa') lg.replaceChildren(el('span', {}, `Klaster LISA ${v.nama.toLowerCase()}:`), ...Object.entries(WARNA_LISA_KEC).map(([k, c]) => el('span', {}, el('i', { style: `background:${c}` }), k)));
+    else {
+      const bt = [nilai[0], ...q, nilai[nilai.length - 1]];
+      lg.replaceChildren(el('span', {}, `${v.nama} (kuintil):`), ...PAL.map((c, i) => el('span', {}, el('i', { style: `background:${c}` }), `${fmtVar(bt[i], v.satuan)} – ${fmtVar(bt[i + 1], v.satuan)}`)));
+    }
+    document.querySelectorAll('#tbl-moran-var tbody tr').forEach((tr) => tr.classList.toggle('pilih', tr.dataset.kode === varKec));
+  }
+  function renderSpasialKec() {
+    if (!SP) return;
+    $('#rata-tetangga').textContent = nf1.format(SP.bobot.rata_tetangga);
+    const arti = (I, p) => (p >= 0.05 ? 'acak (tidak signifikan)' : I > 0.5 ? 'mengelompok kuat' : I > 0.3 ? 'mengelompok sedang' : I > 0 ? 'mengelompok lemah' : 'menyebar');
+    $('#tbl-moran-var').replaceChildren(
+      el('thead', {}, el('tr', {}, el('th', {}, 'Variabel'), el('th', {}, "Moran's I"), el('th', {}, 'p'), el('th', {}, 'Kecamatan HH'), el('th', {}, 'Pola'))),
+      el('tbody', {}, ...SP.variabel.map((v) => {
+        const tr = el('tr', { class: 'klik-var', 'data-kode': v.kode, tabindex: '0' }, el('td', { class: 'l' }, v.nama), el('td', {}, nf3.format(v.moran_i)), el('td', {}, nf3.format(v.p_value)),
+          el('td', {}, String(v.jumlah_hh)), el('td', { class: 'l' }, arti(v.moran_i, v.p_value)));
+        const go = () => { varKec = v.kode; $('#sel-var-kec').value = v.kode; warnaiKecSp(); };
+        tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+        return tr;
+      })));
+    $('#tbl-bivariat').replaceChildren(
+      el('thead', {}, el('tr', {}, el('th', {}, 'Faktor di kecamatan'), el('th', { class: 'l' }, 'Dibandingkan dengan'), el('th', {}, 'I bivariat'), el('th', {}, 'p'), el('th', { class: 'l' }, 'Arti'))),
+      el('tbody', {}, ...SP.bivariat.map((b) => el('tr', {}, el('td', {}, b.x), el('td', { class: 'l' }, b.y), el('td', {}, nf3.format(b.moran_i)), el('td', {}, nf3.format(b.p_value)),
+        el('td', { class: 'l' }, b.p_value < 0.05 ? (b.moran_i > 0 ? 'berkaitan positif, signifikan' : 'berkaitan negatif, signifikan') : 'tidak berkaitan nyata')))));
+    const vs = Object.fromEntries(SP.variabel.map((v) => [v.kode, v]));
+    const b1 = SP.bivariat[0], b2 = SP.bivariat[1];
+    $('#simpul-kec').textContent = `Keempat variabel mengelompok secara spasial. Kecamatan dengan tambahan lahan terbangun besar cenderung bertetangga dengan kecamatan yang sawahnya diproyeksikan banyak menyusut (I = ${nf3.format(b2.moran_i)}, p = ${nf3.format(b2.p_value)}), sedangkan kepadatan penduduk ${b1.p_value < 0.05 ? 'juga berkaitan' : 'tidak berkaitan nyata'} (I = ${nf3.format(b1.moran_i)}, p = ${nf3.format(b1.p_value)}). Jadi tekanan alih fungsi lebih mengikuti perluasan bangunan di sekitarnya daripada kepadatan penduduk.`;
+    warnaiKecSp();
+  }
+  // Korelogram dan gradien jarak dihitung sekali dari grid 1 km
+  let cacheJarak = null;
+  function renderJarak() {
+    if (!GL) return;
+    const d = lisaTahun(), n = GL.gx.length, v = d.pct;
+    const cx = GL.gx.map((x) => x * GL.sel_m + GL.sel_m / 2), cy = GL.gy.map((y) => y * GL.sel_m + GL.sel_m / 2);
+    if (!cacheJarak || cacheJarak.t !== state.tahun) {
+      const mean = v.reduce((a, b) => a + b, 0) / n, z = v.map((x) => x - mean), ss = z.reduce((a, b) => a + b * b, 0);
+      const B = 15, num = new Array(B).fill(0), cnt = new Array(B).fill(0);
+      for (let i = 0; i < n; i++) for (let k = i + 1; k < n; k++) {
+        const dd = Math.hypot(cx[i] - cx[k], cy[i] - cy[k]) / 1000;
+        const b = Math.ceil(dd - 1e-6) - 1;
+        if (b >= 0 && b < B) { num[b] += 2 * z[i] * z[k]; cnt[b] += 2; }
+      }
+      const I = num.map((s, b) => (cnt[b] ? (n / cnt[b]) * s / ss : 0));
+      const [px, py] = proj4('EPSG:4326', 'EPSG:32749', [110.8243, -7.5755]);
+      const jarak = cx.map((x, i) => Math.hypot(x - px, cy[i] - py) / 1000);
+      cacheJarak = { t: state.tahun, I, jarak };
+    }
+    const { I, jarak } = cacheJarak;
+    const lbl = I.map((_, b) => `${b + 1}`);
+    const separuh = I.findIndex((x) => x <= I[0] / 2);
+    $('#ket-korelogram').textContent = `Moran's I untuk pasangan sel yang berjarak 0–1 km, 1–2 km, dan seterusnya. Pengelompokan paling kuat di jarak dekat (${nf3.format(I[0])} pada 1 km), tinggal separuhnya di sekitar ${separuh >= 0 ? separuh + 1 : '>15'} km, dan masih positif ${nf3.format(I[I.length - 1])} pada 15 km. Artinya pola sawah berskala luas: hamparan sawah dataran rendah Klaten–Sukoharjo berlawanan dengan kawasan lereng Merapi–Merbabu dan perbukitan.`;
+    chart('c-korelogram', {
+      type: 'line',
+      data: { labels: lbl, datasets: [{ label: "Moran's I", data: I, borderColor: css('--daun'), backgroundColor: color(css('--daun'), 0.12), fill: true, tension: 0.25, pointRadius: 3 }] },
+      options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => `jarak ${it[0].dataIndex}–${it[0].dataIndex + 1} km`, label: (c) => `Moran's I ${nf3.format(c.raw)}` } } },
+        scales: { x: { title: { display: true, text: 'jarak antar sel (km)' } }, y: { title: { display: true, text: "Moran's I" }, suggestedMin: 0 } } },
+    });
+    const BW = 2, nb = Math.ceil(Math.max(...jarak) / BW);
+    const sum = new Array(nb).fill(0), cnt = new Array(nb).fill(0);
+    jarak.forEach((dd, i) => { if (state.kab && GL.kabupaten[GL.kab[i]] !== state.kab) return; const b = Math.floor(dd / BW); sum[b] += v[i]; cnt[b] += 1; });
+    const lab = [], rata = [], ha = [];
+    for (let b = 0; b < nb; b++) if (cnt[b] >= 5) { lab.push(`${b * BW}–${(b + 1) * BW}`); rata.push(sum[b] / cnt[b]); ha.push(sum[b]); }
+    const iMax = rata.indexOf(Math.max(...rata));
+    $('#ket-jarak').textContent = `Rata-rata persen sawah sel 1 km per cincin 2 km dari pusat Kota Surakarta${state.kab ? ', ' + state.kab : ''}. Dekat kota sawah sedikit karena tertekan permukiman; porsi tertinggi di jarak ${lab[iMax] || '–'} km (${nf1.format(rata[iMax] || 0)}%), lalu turun lagi di lereng Merapi–Merbabu dan perbukitan.`;
+    chart('c-jarak', {
+      data: { labels: lab, datasets: [
+        { type: 'line', label: 'Rata-rata % sawah', data: rata, borderColor: css('--daun'), backgroundColor: css('--daun'), yAxisID: 'y', tension: 0.25, pointRadius: 3 },
+        { type: 'bar', label: 'Luas sawah (ha)', data: ha, backgroundColor: color(css('--padi'), 0.35), yAxisID: 'y1', borderRadius: 3 }] },
+      options: { plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { callbacks: { label: (c) => (c.dataset.yAxisID === 'y' ? `${nf1.format(c.raw)}% sawah` : `${nf0.format(c.raw)} ha sawah`) } } },
+        scales: { x: { title: { display: true, text: 'jarak dari pusat Kota Surakarta (km)' } }, y: { title: { display: true, text: '% sawah' }, min: 0 },
+          y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: (x) => nf0.format(x) }, title: { display: true, text: 'ha sawah' } } } },
+    });
+  }
+  function lisaTahun() { const t = String(state.tahun); return { pct: GL.pct[t], kode: GL.lisa[t] }; }
+  function warnaPctSel(p) { return warnaDari([[10, '#f3eed6'], [30, '#dcd596'], [50, '#a7bd67'], [70, '#5f9449'], [101, '#2d6533']], p); }
+  function initMapLisa() {
+    if (mapLisa || !GL) return;
+    mapLisa = L.map('map-lisa', { zoomSnap: 0.25, preferCanvas: true, scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap contributors' }).addTo(mapLisa);
+    const ren = L.canvas({ padding: 0.3 });
+    const toLL = (x, y) => { const [lon, lat] = proj4('EPSG:32749', 'EPSG:4326', [x, y]); return [lat, lon]; };
+    lyrLisa = L.layerGroup().addTo(mapLisa);
+    GL.gx.forEach((gx, i) => {
+      const x = gx * GL.sel_m, y = GL.gy[i] * GL.sel_m, s = GL.sel_m;
+      const poly = L.polygon([toLL(x, y), toLL(x + s, y), toLL(x + s, y + s), toLL(x, y + s)], { renderer: ren, weight: 0.3, color: '#ffffff', fillOpacity: 0.85 });
+      poly.bindTooltip(() => { const d = lisaTahun(); return `<b>${GL.kabupaten[GL.kab[i]]}</b>${GL.lintas[i] ? ' · berbatasan kabupaten lain' : ''}<br>Sawah ${nf1.format(d.pct[i])}% (${nf0.format(d.pct[i])} ha dari 100 ha)<br>Klaster LISA: ${GL.kode_lisa[+d.kode[i]]}${SP ? '<br>Gi*: ' + SP.kode_gi[+SP.gi[String(state.tahun)][i]] : ''}`; }, { sticky: true });
+      poly.addTo(lyrLisa); selLisa.push(poly);
+    });
+    L.geoJSON(D.geo_kab, { style: () => ({ color: css('--ink'), weight: 2, fill: false }), interactive: false }).addTo(mapLisa);
+    L.control.scale({ metric: true, imperial: false }).addTo(mapLisa);
+    mapLisa.fitBounds(L.featureGroup(selLisa).getBounds(), { padding: [8, 8] });
+    document.querySelectorAll('input[name=lapis-lisa]').forEach((r) => r.addEventListener('change', () => { lapisLisa = r.value; warnaiLisa(); }));
+    warnaiLisa();
+  }
+  function warnaiLisa() {
+    if (!mapLisa) return;
+    const d = lisaTahun();
+    selLisa.forEach((p, i) => {
+      const k = +d.kode[i], diKab = !state.kab || GL.kabupaten[GL.kab[i]] === state.kab;
+      const gi = SP ? +SP.gi[String(state.tahun)][i] : 0;
+      const isi = lapisLisa === 'lisa' ? WARNA_LISA[k] : lapisLisa === 'gi' ? WARNA_GI[gi] : warnaPctSel(d.pct[i]);
+      p.setStyle({ fillColor: isi, fillOpacity: diKab ? 0.88 : 0.25 });
+    });
+    $('#judul-lisa').textContent = lapisLisa === 'lisa' ? `Peta klaster LISA, grid 1 km (${state.tahun})` : lapisLisa === 'gi' ? `Hotspot Getis-Ord Gi* sawah, grid 1 km (${state.tahun})` : `Persen sawah per sel 1 km (${state.tahun})`;
+    const lg = $('#legend-lisa');
+    if (lapisLisa === 'lisa') lg.replaceChildren(...GL.kode_lisa.map((n, k) => el('span', {}, el('i', { style: `background:${WARNA_LISA[k]}` }), n)));
+    else if (lapisLisa === 'gi') {
+      const d0 = SP.gi[String(state.tahun)], hit = new Array(7).fill(0); for (const ch of d0) hit[+ch] += 1;
+      lg.replaceChildren(...[1, 2, 3, 0, 4, 5, 6].map((k) => el('span', {}, el('i', { style: `background:${WARNA_GI[k]}` }), `${SP.kode_gi[k]} (${nf0.format(hit[k] * 100)} ha)`)));
+    }
+    else lg.replaceChildren(el('span', {}, '% sawah per sel'), ...[['< 10', '#f3eed6'], ['10–30', '#dcd596'], ['30–50', '#a7bd67'], ['50–70', '#5f9449'], ['≥ 70', '#2d6533']].map(([l, c]) => el('span', {}, el('i', { style: `background:${c}` }), l)));
+  }
+  function renderSpasial() {
+    if (!GL) return;
+    const d = lisaTahun(), n = GL.gx.length;
+    const ml = (D.moran_lisa || []).find((r) => r.tahun === state.tahun) || {};
+    const idx = GL.gx.map((_, i) => i).filter((i) => !state.kab || GL.kabupaten[GL.kab[i]] === state.kab);
+    const hit = [0, 0, 0, 0, 0]; idx.forEach((i) => { hit[+d.kode[i]] += 1; });
+    const hhLintas = idx.filter((i) => +d.kode[i] === 1 && GL.lintas[i]).length;
+    // Moran's I dihitung ulang dari grid: z = nilai baku, lag = rata-rata z tetangga Queen (bobot baris)
+    const pos = new Map(GL.gx.map((gx, i) => [gx + ',' + GL.gy[i], i]));
+    const v = d.pct, mean = v.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / n);
+    const z = v.map((x) => (x - mean) / sd);
+    const lag = z.map((_, i) => {
+      let s = 0, m = 0;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        if (!dx && !dy) continue;
+        const j = pos.get((GL.gx[i] + dx) + ',' + (GL.gy[i] + dy));
+        if (j !== undefined) { s += z[j]; m += 1; }
+      }
+      return m ? s / m : 0;
+    });
+    const I = z.reduce((a, zi, i) => a + zi * lag[i], 0) / z.reduce((a, zi) => a + zi * zi, 0);
+    const kart = (lbl, val, ket) => el('div', { class: 'kpi' }, el('span', { class: 'kpi-lbl' }, lbl), el('span', { class: 'kpi-val' }, val), el('span', { class: 'kpi-ket' }, ket));
+    $('#spasial-kpi').replaceChildren(
+      kart("Moran's I global", nf3.format(ml.moran_i_global ?? I), `p = ${nf3.format(ml.p_value ?? 0.001)} (999 permutasi): sawah sangat mengelompok`),
+      kart('Sel dianalisis', `${nf0.format(idx.length)} sel`, `${nf0.format(idx.length * 100)} ha, grid 1 km${state.kab ? ', ' + state.kab : ''}`),
+      kart('Sentra sawah (HH)', `${nf0.format(hit[1] * 100)} ha`, `${nf0.format(hit[1])} sel`),
+      kart('Sentra lintas kabupaten', `${nf0.format(hhLintas * 100)} ha`, `${nf0.format(hhLintas)} sel HH yang bertetangga dengan kabupaten lain`));
+    $('#arti-klaster').replaceChildren(...[1, 3, 4, 2, 0].map((k) => el('li', {}, el('i', { style: `background:${WARNA_LISA[k]}` }), el('b', {}, ARTI_LISA[k][0]),
+      el('span', { class: 'luas' }, `${nf0.format(hit[k] * 100)} ha`), el('p', {}, ARTI_LISA[k][1]))));
+    $('#ket-moran').textContent = `Sumbu x: persen sawah sel (nilai baku). Sumbu y: rata-rata sel tetangga. Kemiringan garis = Moran's I = ${nf3.format(I)} (dihitung ulang di sini dari ${nf0.format(n)} sel; hasil notebook ${nf3.format(ml.moran_i_global ?? I)}). Titik di kanan atas = HH, kiri bawah = LL.`;
+    const ds = [1, 2, 3, 4, 0].map((k) => ({ label: GL.kode_lisa[k], backgroundColor: WARNA_LISA[k], pointRadius: k ? 2.4 : 1.6, pointHoverRadius: 5,
+      data: idx.filter((i) => +d.kode[i] === k).map((i) => ({ x: z[i], y: lag[i], i })) }));
+    const xs = [Math.min(...z), Math.max(...z)];
+    ds.push({ type: 'line', label: `Garis Moran (I = ${nf3.format(I)})`, data: xs.map((x) => ({ x, y: I * x })), borderColor: css('--ink'), borderWidth: 1.5, pointRadius: 0, borderDash: [5, 4] });
+    chart('c-moran', {
+      type: 'scatter', data: { datasets: ds },
+      options: { animation: false, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: { callbacks: { label: (c) => (c.raw.i === undefined ? c.dataset.label : `${GL.kabupaten[GL.kab[c.raw.i]]}: sawah ${nf1.format(v[c.raw.i])}% · rata-rata tetangga ${nf1.format(mean + lag[c.raw.i] * sd)}%`) } } },
+        scales: { x: { title: { display: true, text: 'persen sawah sel (z)' } }, y: { title: { display: true, text: 'rata-rata tetangga (z)' } } } },
+    });
+    const urut = [1, 3, 4, 2, 0];
+    const perKab = (k, kab) => GL.gx.reduce((a, _, i) => a + (GL.kabupaten[GL.kab[i]] === kab && +d.kode[i] === k ? 1 : 0), 0);
+    chart('c-lisa-kab', {
+      type: 'bar',
+      data: { labels: KAB, datasets: urut.map((k) => ({ label: GL.kode_lisa[k], backgroundColor: KAB.map((kab) => redup(WARNA_LISA[k], !state.kab || state.kab === kab)), data: KAB.map((kab) => perKab(k, kab) * 100), borderRadius: 3 })) },
+      options: { indexAxis: 'y', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${nf0.format(c.raw)} ha (${nf0.format(c.raw / 100)} sel)` } } },
+        scales: { x: { stacked: true, ticks: { callback: (x) => nf0.format(x) }, title: { display: true, text: 'hektare (1 sel = 100 ha)' } }, y: { stacked: true, grid: { display: false } } } },
+    });
+    $('#tbl-lisa-kab').replaceChildren(
+      el('thead', {}, el('tr', {}, el('th', {}, 'Kabupaten'), el('th', {}, 'Sel'), el('th', {}, 'HH (ha)'), el('th', {}, 'HH lintas kab. (ha)'), el('th', {}, 'LH (ha)'), el('th', {}, 'HL (ha)'))),
+      el('tbody', {}, ...KAB.map((kab) => {
+        const sel = GL.kab.filter((k) => GL.kabupaten[k] === kab).length;
+        const lin = GL.gx.reduce((a, _, i) => a + (GL.kabupaten[GL.kab[i]] === kab && +d.kode[i] === 1 && GL.lintas[i] ? 1 : 0), 0);
+        return el('tr', { class: state.kab === kab ? 'pilih' : '' }, el('td', {}, kab), el('td', {}, nf0.format(sel)), el('td', {}, nf0.format(perKab(1, kab) * 100)),
+          el('td', {}, nf0.format(lin * 100)), el('td', {}, nf0.format(perKab(3, kab) * 100)), el('td', {}, nf0.format(perKab(4, kab) * 100)));
+      })));
+    $('#spasial-angka').replaceChildren(
+      el('div', {}, el('span', {}, "Moran's I (notebook)"), el('b', {}, nf3.format(ml.moran_i_global ?? I)), el('em', {}, `p = ${nf3.format(ml.p_value ?? 0.001)}`)),
+      el('div', {}, el('span', {}, 'Sel signifikan'), el('b', {}, `${nf0.format(idx.length - hit[0])} sel`), el('em', {}, `${nf0.format((idx.length - hit[0]) * 100)} ha, p < 0,05`)),
+      el('div', {}, el('span', {}, 'Tetangga per sel'), el('b', {}, 'maks. 8'), el('em', {}, 'Queen contiguity')));
+    warnaiLisa();
+  }
+
   // ---------- halaman Sumber Data
   let filterBps = '';
   const NAMA_VAR = { luas_lahan_sawah: 'Luas lahan sawah', luas_panen_padi: 'Luas panen padi', produksi_padi: 'Produksi padi', jumlah_penduduk: 'Jumlah penduduk', kepadatan_penduduk: 'Kepadatan penduduk', luas_tegal_kebun: 'Luas tegal/kebun' };
@@ -827,6 +1059,7 @@
       links.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
       $('#judul-view').textContent = views.find((v) => v.id === 'hal-' + id).dataset.judul;
       if (id === 'ringkasan' && map) setTimeout(() => map.invalidateSize(), 30);
+      if (id === 'spasial') setTimeout(() => { initMapLisa(); initMapKecSp(); mapLisa && mapLisa.invalidateSize(); mapKecSp && mapKecSp.invalidateSize(); }, 30);
       requestAnimationFrame(() => Object.values(charts).forEach((c) => c.resize()));
       const h = location.hash.slice(1);
       setTimeout(() => { if (h.startsWith('tahap-')) document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'instant' }); }, 60);
@@ -846,6 +1079,9 @@
     renderMini();
     renderValidasiCara();
     renderProyeksiCara();
+    renderSpasial();
+    renderSpasialKec();
+    renderJarak();
     if (state.titik) cariLokasi(state.titik[0], state.titik[1], true);
   }
 
