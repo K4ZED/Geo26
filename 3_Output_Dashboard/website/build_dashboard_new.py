@@ -32,6 +32,9 @@ def main():
     data['faktor_penyusutan'] = baca_csv('faktor_penyusutan.csv')
     data['spillover_spasial'] = baca_csv('spillover_spasial.csv')
     data['proyeksi_sawah'] = baca_csv('proyeksi_sawah_2026_2030.csv')
+    data['referensi_bps'] = baca_csv('referensi_bps.csv')
+    data['kualitas_citra'] = baca_csv('kualitas_s2_multitahun.csv')
+    data['quality_gate'] = baca_csv('quality_gate_s2.csv')
 
     js_out = 'window.SAWAH = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     with open(data_js_path, 'w', encoding='utf-8') as f:

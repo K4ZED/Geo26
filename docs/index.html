@@ -4,173 +4,498 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sawah Soloraya</title>
-<meta name="description" content="Luas sawah Kabupaten Boyolali, Klaten, dan Sukoharjo 2023-2025 dari citra Sentinel-2: per kabupaten, per kecamatan, dan per titik koordinat.">
+<meta name="description" content="Dashboard luas sawah Kabupaten Boyolali, Klaten, dan Sukoharjo 2023-2030 dari citra Sentinel-2: per kabupaten, per kecamatan, per titik koordinat, dan proyeksi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
-<header class="bar">
-  <div class="bar-inner">
+<div class="app">
+  <!-- Sidebar navigasi -->
+  <aside class="side">
     <div class="brand">
-      <h1>Sawah Soloraya</h1>
-      <p>Boyolali, Klaten, Sukoharjo · Sentinel-2, piksel 20 m</p>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M3 13h18M5 8c2-3 5-3 7 0 2-3 5-3 7 0"/></svg></span>
+      <div><h1>Sawah Soloraya</h1><p>Sentinel-2 · 20 m</p></div>
     </div>
-    <form class="filters" id="filters" aria-label="Pilih tahun dan wilayah">
-      <label for="f-tahun">Tahun tanam
-        <select id="f-tahun"></select>
-      </label>
-      <label for="f-kab">Kabupaten
-        <select id="f-kab"></select>
-      </label>
-      <label for="f-kec">Kecamatan
-        <select id="f-kec"></select>
-      </label>
-    </form>
-  </div>
-</header>
-
-<div class="sheet">
-  <!-- Panel peta: menempel di kiri pada layar lebar -->
-  <section class="map-pane" id="peta" aria-label="Peta">
-    <div class="map-tools" role="radiogroup" aria-label="Lapisan peta">
-      <label><input type="radio" name="layer" value="kec" checked><span>% sawah per kecamatan</span></label>
-      <label><input type="radio" name="layer" value="kls"><span>Klasifikasi 20 m</span></label>
-      <label><input type="radio" name="layer" value="none"><span>Peta dasar</span></label>
-    </div>
-    <div id="map" aria-label="Peta wilayah studi. Klik kecamatan untuk memilihnya."></div>
-    <div class="map-foot">
-      <div class="map-legend" id="map-legend"></div>
-      <output class="readout" id="readout" aria-live="off">Arahkan kursor ke peta</output>
-    </div>
-  </section>
-
-  <!-- Laporan: bergulir di kanan -->
-  <main class="report">
-    <nav class="tabs" aria-label="Bagian laporan">
-      <a href="#ringkasan">Ringkasan</a>
-      <a href="#lokasi">Cari titik</a>
-      <a href="#kecamatan">Kecamatan</a>
-      <a href="#validasi">Validasi</a>
-      <a href="#perubahan">Perubahan</a>
-      <a href="#proyeksi">Proyeksi 2030</a>
-      <a href="#model">Model</a>
+    <nav class="nav" aria-label="Halaman dashboard">
+      <a href="#ringkasan"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg><span>Ringkasan</span></a>
+      <a href="#kecamatan"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Kecamatan</span></a>
+      <a href="#validasi"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Validasi BPS</span></a>
+      <a href="#perubahan"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/></svg><span>Perubahan &amp; Proyeksi</span></a>
+      <a href="#data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Sumber Data</span></a>
+      <a href="#alur"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4a4 4 0 0 1 4 4v0M7 18h4a4 4 0 0 0 4-4v0M15 12h2"/></svg><span>Alur &amp; Metode</span></a>
+      <a href="#model"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Akurasi Model</span></a>
     </nav>
+    <p class="side-foot">Boyolali · Klaten · Sukoharjo<br>Tahun tanam Nov–Okt<br>Data: Sentinel-2, BPS, geoBoundaries</p>
+  </aside>
 
-    <section id="ringkasan" class="sec">
-      <p class="kicker" id="judul-wilayah">Boyolali, Klaten, dan Sukoharjo</p>
-      <p class="big"><span id="big-ha">0</span><small>ha sawah</small></p>
-      <p class="lead" id="kalimat"></p>
-      <dl class="facts" id="facts"></dl>
-
-      <h3 class="sub">Tutupan lahan <span class="dim" id="note-komposisi"></span></h3>
-      <div class="stackbar" id="stackbar" role="img" aria-label="Komposisi tutupan lahan"></div>
-      <table class="tbl kelas-tbl" id="tbl-komposisi"></table>
-
-      <h3 class="sub">Sawah per tahun tanam</h3>
-      <div class="years" id="years"></div>
-      <p class="note">Peta akhir dibuat konsisten antar tahun, jadi angka hanya berubah bila sawah menjadi lahan terbangun.</p>
-    </section>
-
-    <section id="lokasi" class="sec">
-      <h2>Cari titik</h2>
-      <p class="lead">Ketik koordinat desimal atau klik langsung di peta.</p>
-      <form id="f-lokasi" class="lokasi-form">
-        <label for="in-lat">Latitude
-          <input id="in-lat" type="text" inputmode="decimal" placeholder="-7.5500" autocomplete="off">
-        </label>
-        <label for="in-lon">Longitude
-          <input id="in-lon" type="text" inputmode="decimal" placeholder="110.6900" autocomplete="off">
-        </label>
-        <button type="submit" class="btn">Cari</button>
+  <div class="main">
+    <!-- Bilah atas: judul halaman + filter global -->
+    <header class="top">
+      <div class="top-title">
+        <p class="crumb" id="judul-wilayah">Boyolali, Klaten, dan Sukoharjo</p>
+        <h2 id="judul-view">Ringkasan</h2>
+      </div>
+      <form class="filters" id="filters" aria-label="Pilih tahun dan wilayah">
+        <label for="f-tahun">Tahun tanam<select id="f-tahun"></select></label>
+        <label for="f-kab">Kabupaten<select id="f-kab"></select></label>
+        <label for="f-kec">Kecamatan<select id="f-kec"></select></label>
       </form>
-      <p class="note">Contoh: <button type="button" class="link" id="contoh">-7.5500, 110.6900</button> (sawah di Banyudono, Boyolali).</p>
-      <p class="error" id="lokasi-error" hidden></p>
-      <div id="hasil-lokasi" class="hasil" hidden></div>
+    </header>
+
+    <!-- ===================== RINGKASAN ===================== -->
+    <section class="view" id="hal-ringkasan" data-judul="Ringkasan">
+      <div class="kpis">
+        <div class="kpi utama">
+          <span class="kpi-lbl">Luas sawah</span>
+          <span class="kpi-val"><span id="big-ha">0</span><small>ha</small></span>
+          <span class="kpi-ket" id="kalimat"></span>
+        </div>
+        <dl class="kpi-set" id="facts"></dl>
+      </div>
+
+      <div class="grid">
+        <article class="card c-map" id="peta">
+          <header class="card-head">
+            <h3>Peta</h3>
+            <div class="map-tools" role="radiogroup" aria-label="Lapisan peta">
+              <label><input type="radio" name="layer" value="kec" checked><span>Luas sawah</span></label>
+              <label><input type="radio" name="layer" value="kls"><span>Klasifikasi 20 m</span></label>
+              <label><input type="radio" name="layer" value="pdd"><span>Kepadatan</span></label>
+              <label><input type="radio" name="layer" value="prj"><span>Proyeksi susut</span></label>
+              <label><input type="radio" name="layer" value="none"><span>Dasar</span></label>
+            </div>
+          </header>
+          <div id="map" aria-label="Peta wilayah studi. Klik kecamatan untuk memilihnya."></div>
+          <footer class="map-foot">
+            <div class="map-legend" id="map-legend"></div>
+            <output class="readout" id="readout" aria-live="off">Arahkan kursor ke peta</output>
+          </footer>
+        </article>
+
+        <article class="card c-lokasi" id="lokasi">
+          <header class="card-head"><h3>Cari titik</h3></header>
+          <form id="f-lokasi" class="lokasi-form">
+            <label for="in-lat">Latitude<input id="in-lat" type="text" inputmode="decimal" placeholder="-7.5500" autocomplete="off"></label>
+            <label for="in-lon">Longitude<input id="in-lon" type="text" inputmode="decimal" placeholder="110.6900" autocomplete="off"></label>
+            <button type="submit" class="btn">Cari</button>
+          </form>
+          <p class="note">Contoh <button type="button" class="link" id="contoh">-7.5500, 110.6900</button>, atau klik langsung di peta.</p>
+          <p class="error" id="lokasi-error" hidden></p>
+          <div id="hasil-lokasi" class="hasil" hidden></div>
+        </article>
+
+        <article class="card c-sorotan">
+          <header class="card-head"><h3 id="judul-sorotan">Yang menonjol</h3></header>
+          <ul class="sorotan" id="sorotan"></ul>
+        </article>
+
+        <article class="card c-komposisi">
+          <header class="card-head"><h3>Tutupan lahan <span class="dim" id="note-komposisi"></span></h3></header>
+          <div class="stackbar" id="stackbar" role="img" aria-label="Komposisi tutupan lahan"></div>
+          <table class="tbl kelas-tbl" id="tbl-komposisi"></table>
+          <p class="note">Klik kelas untuk menyorotnya di peta klasifikasi.</p>
+        </article>
+
+        <article class="card c-kab">
+          <header class="card-head"><h3 id="judul-kab">Luas sawah per kabupaten</h3></header>
+          <div class="chart"><canvas id="c-kab"></canvas></div>
+          <p class="note">Klik batang untuk memilih wilayah.</p>
+        </article>
+
+        <article class="card c-tahun">
+          <header class="card-head"><h3>Sawah per tahun</h3><a class="more" href="#perubahan">Proyeksi lengkap</a></header>
+          <div class="years" id="years"></div>
+          <div class="chart short"><canvas id="c-mini"></canvas></div>
+          <p class="note">2023–2025 hasil pemetaan; 2026–2030 proyeksi model spasial (garis putus-putus).</p>
+        </article>
+      </div>
     </section>
 
-    <section id="kecamatan" class="sec">
-      <h2>Per kecamatan</h2>
+    <!-- ===================== KECAMATAN ===================== -->
+    <section class="view" id="hal-kecamatan" data-judul="Per kecamatan">
       <p class="lead" id="lead-kec"></p>
-      <h3 class="sub" id="judul-rank">Luas sawah per kecamatan</h3>
-      <div class="chart tall"><canvas id="c-rank"></canvas></div>
-      <h3 class="sub">Tabel kecamatan</h3>
-      <p class="note">Klik baris untuk memilih kecamatan, klik judul kolom untuk mengurutkan.</p>
-      <div class="tbl-wrap"><table class="tbl" id="tbl-kec"></table></div>
+      <div class="grid">
+        <article class="card span-5">
+          <header class="card-head"><h3 id="judul-rank">Luas sawah per kecamatan</h3></header>
+          <div class="chart tall"><canvas id="c-rank"></canvas></div>
+        </article>
+        <article class="card span-7">
+          <header class="card-head"><h3>Tabel kecamatan</h3>
+            <div class="tbl-tools">
+              <label for="cari-kec" class="sr">Cari kecamatan</label>
+              <input id="cari-kec" type="search" placeholder="Cari kecamatan…" autocomplete="off">
+              <span class="note" id="jumlah-kec"></span>
+            </div>
+          </header>
+          <div class="tbl-wrap tinggi"><table class="tbl" id="tbl-kec"></table></div>
+          <p class="note">Klik baris untuk memilih kecamatan, klik judul kolom untuk mengurutkan.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="validasi" class="sec">
-      <h2>Validasi dengan BPS</h2>
-      <p class="lead">Luas sawah model dibandingkan dengan luas lahan sawah BPS terbaru (2019–2022). IP implisit adalah luas panen padi BPS dibagi luas sawah model; nilai wajar 1,5 sampai 3.</p>
-      <div class="tbl-wrap"><table class="tbl" id="tbl-bps"></table></div>
-      <h3 class="sub">Luas sawah: model dan BPS</h3>
-      <div class="chart"><canvas id="c-bps"></canvas></div>
-      <h3 class="sub">Produksi padi BPS dan indeks pertanaman</h3>
-      <div class="chart"><canvas id="c-produksi"></canvas></div>
+    <!-- ===================== VALIDASI ===================== -->
+    <section class="view" id="hal-validasi" data-judul="Validasi dengan BPS">
+      <p class="lead">Luas sawah model dibanding luas lahan sawah BPS terbaru (2019–2022). IP implisit = luas panen padi BPS ÷ luas sawah model (wajar 1,5–3).</p>
+      <div class="grid">
+        <article class="card span-12">
+          <header class="card-head"><h3>Perbandingan dengan BPS per kabupaten</h3></header>
+          <div class="tbl-wrap"><table class="tbl" id="tbl-bps"></table></div>
+        </article>
+        <article class="card span-12">
+          <header class="card-head"><h3>Cara validasi</h3></header>
+          <ol class="langkah">
+            <li><b>Pembanding resmi.</b> Luas lahan sawah BPS terbaru tiap kabupaten: Boyolali 2020, Klaten 2019, Sukoharjo 2022 (tahun terbaru yang tersedia).</li>
+            <li><b>Selisih.</b> Selisih (ha) = sawah model − sawah BPS; selisih (%) = selisih ÷ sawah BPS × 100.</li>
+            <li><b>Indeks pertanaman (IP) implisit.</b> IP = luas panen padi BPS tahun berjalan ÷ luas sawah model. Sawah irigasi Jawa ditanam 2–3 kali setahun, jadi IP wajar 1,5–3. Ini cek yang tidak bergantung pada angka sawah BPS lama.</li>
+            <li><b>Quality gate.</b> Pemeriksaan terakhir dengan 4 syarat sebelum hasil dipakai di dashboard (dijelaskan di kartu di bawah).</li>
+            <li><b>Akurasi piksel.</b> Diuji terpisah dengan validasi silang blok spasial 5 km (halaman Akurasi Model).</li>
+          </ol>
+          <div class="angka-row" id="val-ringkas"></div>
+        </article>
+        <article class="card span-12" id="kartu-gate">
+          <header class="card-head"><h3>Quality gate: pemeriksaan sebelum data dipakai</h3><span class="tag">02_processing_s2.ipynb, bagian 13</span></header>
+          <p class="gate-intro">Quality gate adalah <b>pemeriksaan otomatis terakhir</b> setelah peta selesai dibuat. Setiap pasangan kabupaten dan tahun (3 kabupaten × 3 tahun = 9 pasangan) diperiksa dengan <b>4 syarat</b>. Hanya pasangan yang memenuhi <b>keempat syarat</b> yang angkanya dipakai di dashboard. Tujuannya supaya angka yang dipresentasikan tidak berasal dari peta yang bolong, meleset jauh dari data resmi, dibuat dengan model yang ragu-ragu, atau melonjak karena salah klasifikasi.</p>
+          <div class="gate-grid" id="gate-syarat"></div>
+          <h4 class="sub">Hasil pemeriksaan tiap kabupaten dan tahun</h4>
+          <div class="tbl-wrap bebas"><table class="tbl mini gate" id="tbl-gate"></table></div>
+          <p class="note" id="gate-simpul"></p>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Luas sawah: model dan BPS (ha)</h3></header>
+          <div class="chart"><canvas id="c-bps"></canvas></div>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Produksi padi BPS (ton) dan indeks pertanaman</h3></header>
+          <div class="chart"><canvas id="c-produksi"></canvas></div>
+        </article>
+      </div>
     </section>
 
-    <section id="perubahan" class="sec">
-      <h2>Perubahan lahan 2023 ke 2025</h2>
-      <p class="lead">Hanya alih fungsi ke lahan terbangun yang bertahan sampai 2025 yang dihitung, jadi angkanya konservatif.</p>
-      <h3 class="sub">Lahan yang menjadi terbangun</h3>
-      <div class="chart short"><canvas id="c-alih"></canvas></div>
-      <h3 class="sub" id="judul-matriks">Matriks perubahan (ha)</h3>
-      <div class="tbl-wrap"><table class="tbl matrix" id="tbl-matriks"></table></div>
+    <!-- ===================== PERUBAHAN & PROYEKSI ===================== -->
+    <section class="view" id="hal-perubahan" data-judul="Perubahan &amp; proyeksi">
+      <div class="grid">
+        <article class="card span-12 c-waktu" id="proyeksi" hidden>
+          <div class="waktu">
+            <button type="button" class="btn" id="putar" aria-pressed="false">Putar</button>
+            <label for="slider-tahun" class="sr">Tahun proyeksi</label>
+            <input type="range" id="slider-tahun" min="2023" max="2030" step="1" value="2030">
+            <output id="out-tahun" for="slider-tahun">2030</output>
+          </div>
+          <div class="proj-ringkas">
+            <p class="kpi-val"><span id="proj-ha">0</span><small>ha sawah</small></p>
+            <p class="kpi-ket" id="proj-kalimat"></p>
+          </div>
+          <p class="sr" id="lead-proyeksi">Faktor penyusutan, efek limpahan, dan proyeksi sawah sampai 2030.</p>
+        </article>
+        <article class="card span-8">
+          <header class="card-head"><h3 id="judul-proyeksi">Proyeksi luas sawah 2023–2030</h3></header>
+          <p class="note" id="ket-proyeksi"></p>
+          <div class="chart"><canvas id="c-proyeksi"></canvas></div>
+        </article>
+        <article class="card span-4">
+          <header class="card-head"><h3>Susut terbesar sampai <span id="thn-top">2030</span></h3></header>
+          <ol class="peringkat" id="top-susut"></ol>
+        </article>
+        <article class="card span-12">
+          <header class="card-head"><h3>Cara proyeksi 2026–2030</h3></header>
+          <div class="kolom">
+            <ol class="langkah">
+              <li><b>Data dasar.</b> Untuk tiap kecamatan (57) dipakai luas sawah dan lahan terbangun hasil peta 2023–2025 serta jumlah penduduk dan kepadatan BPS 2023–2025.</li>
+              <li><b>Kepadatan penduduk.</b> Dilanjutkan secara linear dengan kenaikan tahunan rata-rata 2023–2025 kecamatan itu.</li>
+              <li><b>Lahan terbangun baru.</b> Tambahan tiap tahun diperkirakan dari faktor pendorong (ekspansi bangunan, kepadatan, efek tetangga), dan naik perlahan dari tahun ke tahun.</li>
+              <li><b>Sawah yang hilang.</b> Mengikuti tambahan lahan terbangun: setiap 1 ha lahan terbangun baru mengurangi sekitar 1,18 ha sawah.</li>
+              <li><b>Agregasi.</b> Hasil per kecamatan dijumlah menjadi angka kabupaten dan tiga kabupaten.</li>
+            </ol>
+            <div>
+              <div class="angka-row" id="proj-cara"></div>
+              <p class="note">Angka di atas dihitung dari tabel proyeksi untuk wilayah yang dipilih. Proyeksi mengandaikan tren 2023–2025 berlanjut tanpa perubahan kebijakan tata ruang.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Lahan yang menjadi terbangun 2023→2025 (ha)</h3></header>
+          <div class="alih-ringkas" id="alih-ringkas"></div>
+          <div class="chart alih"><canvas id="c-alih"></canvas></div>
+          <p class="note">Hanya alih fungsi yang bertahan sampai 2025 yang dihitung (konservatif). Klik batang untuk memilih kabupaten.</p>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Faktor pendorong penyusutan</h3></header>
+          <p class="note">Kontribusi Random Forest; merah = signifikan pada regresi spasial (p &lt; 0,05). Data: luas sawah dan lahan terbangun dari peta klasifikasi + penduduk BPS per kecamatan.</p>
+          <div class="chart faktor"><canvas id="c-faktor"></canvas></div>
+          <p class="note">Model dipilih: regresi OLS terstandar (R² <span id="r2-faktor">0,593</span>) untuk arah dan signifikansi, Random Forest Regressor untuk besar kontribusi. Arahkan kursor ke batang untuk β dan p-value.</p>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3 id="judul-matriks">Matriks perubahan (ha)</h3></header>
+          <div class="tbl-wrap"><table class="tbl matrix" id="tbl-matriks"></table></div>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Efek limpahan spasial antar kabupaten</h3></header>
+          <p class="note">Apakah kepadatan dan lahan terbangun di wilayah tetangga mempercepat susut sawah di kecamatan perbatasan.</p>
+          <div class="tbl-wrap"><table class="tbl" id="tbl-spillover"></table></div>
+        </article>
+      </div>
     </section>
 
-    <section id="proyeksi" class="sec" hidden>
-      <h2>Faktor penyusutan dan proyeksi 2030</h2>
-      <p class="lead" id="lead-proyeksi">Faktor yang mendorong sawah berubah menjadi lahan terbangun, efek limpahan kepadatan penduduk antar kabupaten, dan proyeksi luas sawah sampai 2030.</p>
-      <h3 class="sub">Kontribusi faktor pendorong (%)</h3>
-      <p class="note">Feature importance Random Forest; merah = signifikan pada regresi spasial (p &lt; 0,05).</p>
-      <div class="chart"><canvas id="c-faktor"></canvas></div>
-      <h3 class="sub" id="judul-proyeksi">Proyeksi luas sawah 2023–2030</h3>
-      <p class="note" id="ket-proyeksi">Garis putus-putus adalah proyeksi.</p>
-      <div class="chart"><canvas id="c-proyeksi"></canvas></div>
-      <h3 class="sub">Efek limpahan spasial antar kabupaten</h3>
-      <p class="note">Apakah kepadatan penduduk dan lahan terbangun di wilayah tetangga mempercepat penyusutan sawah di kecamatan perbatasan.</p>
-      <div class="tbl-wrap"><table class="tbl" id="tbl-spillover"></table></div>
+    <!-- ===================== SUMBER DATA ===================== -->
+    <section class="view" id="hal-data" data-judul="Sumber data: GEE dan BPS">
+      <div class="kpis kpis-4" id="data-kpi"></div>
+      <div class="grid">
+        <article class="card span-12">
+          <header class="card-head"><h3>Data citra dan spasial dari Google Earth Engine</h3><span class="tag">diambil lewat code.earthengine.google.com</span></header>
+          <div class="tbl-wrap bebas"><table class="tbl mini wrap">
+            <thead><tr><th>Data</th><th>ID di GEE</th><th>Penyedia</th><th>Resolusi</th><th>Periode dipakai</th><th>Dipakai untuk</th></tr></thead>
+            <tbody>
+              <tr><td>Sentinel-2 Level-2A (reflektan permukaan)</td><td class="l"><code>COPERNICUS/S2_SR_HARMONIZED</code></td><td class="l">ESA / Copernicus</td><td>10–20 m, diekspor 20 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Semua fitur citra: 6 band, 4 indeks, komposit 3 musim, genangan, persentil</td></tr>
+              <tr><td>Cloud Score+</td><td class="l"><code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code></td><td class="l">Google</td><td>10 m</td><td class="l">sama dengan Sentinel-2</td><td class="l">Membuang awan dan bayangan (piksel dipakai bila cs_cdf ≥ 0,6)</td></tr>
+              <tr><td>ESA WorldCover v200</td><td class="l"><code>ESA/WorldCover/v200</code></td><td class="l">ESA</td><td>10 m</td><td class="l">2021</td><td class="l">Label awal 5 kelas sebelum diperhalus aturan fenologi</td></tr>
+              <tr><td>Copernicus DEM GLO-30</td><td class="l"><code>COPERNICUS/DEM/GLO30</code></td><td class="l">ESA / Airbus</td><td>30 m</td><td class="l">statis</td><td class="l">Ketinggian dan kemiringan lereng (syarat sawah lereng &lt; 5°)</td></tr>
+              <tr><td>geoBoundaries ADM2</td><td class="l"><code>WM/geoLab/geoBoundaries/600/ADM2</code></td><td class="l">William &amp; Mary geoLab</td><td>vektor</td><td class="l">versi 6.0</td><td class="l">Batas 3 kabupaten untuk memotong citra dan menghitung luas</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Batas kecamatan (57 kecamatan) dari geoBoundaries gbHumanitarian IDN ADM3 (OCHA/BPS 2019), dipotong ke tiga kabupaten. Peta dasar dari OpenStreetMap.</p>
+        </article>
+
+        <article class="card span-12">
+          <header class="card-head"><h3>Kualitas citra per kabupaten dan tahun</h3></header>
+          <p class="note">Jumlah pengamatan bebas awan per piksel (rata-rata). Musim hujan (MT1) paling sedikit pengamatan bersihnya; celah diisi median setahun.</p>
+          <div class="tbl-wrap"><table class="tbl mini" id="tbl-kualitas"></table></div>
+        </article>
+
+        <article class="card span-12">
+          <header class="card-head"><h3>Data BPS dan Kementan per kabupaten</h3>
+            <div class="chips" id="chip-bps" role="group" aria-label="Saring variabel BPS"></div>
+          </header>
+          <div class="tbl-wrap tinggi"><table class="tbl mini wrap" id="tbl-ref-bps"></table></div>
+          <p class="note">Luas lahan sawah dipakai untuk kalibrasi ambang label dan validasi; luas panen dan produksi padi untuk indeks pertanaman; penduduk dan kepadatan untuk analisis faktor dan proyeksi.</p>
+        </article>
+
+        <article class="card span-7">
+          <header class="card-head"><h3>Penduduk BPS per kecamatan (dijumlah per kabupaten)</h3></header>
+          <div class="tbl-wrap"><table class="tbl mini" id="tbl-pdd-kab"></table></div>
+          <p class="note">Sumber: data jumlah penduduk dan luas wilayah BPS per kecamatan 2023–2025 (171 baris = 57 kecamatan × 3 tahun). Kepadatan = jumlah penduduk ÷ luas wilayah. Kolom terakhir adalah total kabupaten dari BPS Dalam Angka sebagai pembanding; bila berbeda, data kecamatan belum mencakup seluruh penduduk kabupaten.</p>
+        </article>
+
+        <article class="card span-5">
+          <header class="card-head"><h3>Data hasil olahan</h3></header>
+          <ul class="filelist">
+            <li><code>luas_kelas.csv</code> luas 5 kelas per kabupaten per tahun</li>
+            <li><code>luas_kecamatan.csv</code> luas 5 kelas per kecamatan (855 baris)</li>
+            <li><code>validasi_bps.csv</code> model vs BPS, IP, status</li>
+            <li><code>perubahan_lahan.csv</code> matriks perubahan 2023→2025</li>
+            <li><code>akurasi_model.csv</code>, <code>confusion_matrix.csv</code></li>
+            <li><code>moran_lisa.csv</code> autokorelasi spasial</li>
+            <li><code>fokus_sawah_terbangun.csv</code> panel sawah, terbangun, penduduk, lag tetangga</li>
+            <li><code>faktor_penyusutan.csv</code>, <code>spillover_spasial.csv</code></li>
+            <li><code>proyeksi_sawah_2026_2030.csv</code> 57 kecamatan × 8 tahun</li>
+            <li><code>kualitas_s2_multitahun.csv</code>, <code>quality_gate_s2.csv</code></li>
+          </ul>
+          <p class="note">Semua ada di folder <code>3_Output_Dashboard/data_dashboard/</code> beserta <code>KAMUS_DATA.md</code>.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="model" class="sec">
-      <h2>Model dan metode</h2>
-      <p class="lead">Random Forest 300 pohon dengan 38 fitur citra, diuji dengan validasi silang blok spasial 5 km.</p>
-      <h3 class="sub">Akurasi keseluruhan (OA) per skema uji</h3>
-      <div class="chart tall"><canvas id="c-akurasi"></canvas></div>
-      <h3 class="sub">F1 per kelas, spatial CV</h3>
-      <div class="chart short"><canvas id="c-f1"></canvas></div>
-      <h3 class="sub">Confusion matrix (jumlah titik)</h3>
-      <div class="tbl-wrap"><table class="tbl matrix" id="tbl-cm"></table></div>
-
-      <h3 class="sub">Alur pengolahan</h3>
-      <ol class="steps">
-        <li><b>Google Earth Engine.</b> Citra Sentinel-2 Level-2A, awan dimasking Cloud Score+. Komposit median tiga musim tanam (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, dan label WorldCover: 42 band per kabupaten per tahun.</li>
-        <li><b>Preprocessing.</b> Pembersihan nodata dan outlier, label sawah dari fenologi padi tiga tahun (lahan datar, puncak NDVI tinggi, ada fase terbuka atau tergenang) yang dikalibrasi ke luas sawah BPS, lalu 13.500 titik latih.</li>
-        <li><b>Model.</b> Random Forest, CV acak, spatial block CV, uji antar kabupaten dan antar tahun, pembanding kNN dan kriging berbasis koordinat.</li>
-        <li><b>Peta akhir.</b> Rata-rata probabilitas tiga tahun; perubahan hanya ke lahan terbangun. Validasi BPS dan quality gate sebelum data dipakai di sini.</li>
+    <!-- ===================== ALUR & METODE ===================== -->
+    <section class="view" id="hal-alur" data-judul="Alur &amp; metode: dari GEE sampai proyeksi 2030">
+      <ol class="stepper" aria-label="Tahapan">
+        <li><a href="#tahap-1"><b>1</b>Pengambilan data GEE</a></li>
+        <li><a href="#tahap-2"><b>2</b>Preprocessing &amp; label</a></li>
+        <li><a href="#tahap-3"><b>3</b>Variabel x dan y</a></li>
+        <li><a href="#tahap-4"><b>4</b>Random Forest</a></li>
+        <li><a href="#tahap-5"><b>5</b>Peta akhir &amp; luas</a></li>
+        <li><a href="#tahap-6"><b>6</b>Validasi BPS</a></li>
+        <li><a href="#tahap-7"><b>7</b>Analisis spasial</a></li>
+        <li><a href="#tahap-8"><b>8</b>Faktor &amp; spillover</a></li>
+        <li><a href="#tahap-9"><b>9</b>Proyeksi 2030</a></li>
       </ol>
-      <h3 class="sub">Keterbatasan</h3>
-      <ul class="plain">
-        <li>Akurasi diukur terhadap label aturan, belum uji lapangan.</li>
-        <li>Luas lahan sawah BPS per kabupaten terakhir tersedia 2019–2022; Klaten konsisten sekitar 12% di bawah angka BPS.</li>
-        <li>Batas kecamatan dari OCHA/BPS 2019 (Boyolali masih 19 kecamatan, sebelum pemekaran 2020).</li>
-        <li>Pencarian titik memakai sel 200 m (kelas terbanyak dari 100 piksel 20 m), bukan satu piksel.</li>
-      </ul>
-      <p class="note" id="sumber"></p>
+
+      <div class="grid">
+        <article class="card span-12 tahap" id="tahap-1">
+          <header class="card-head"><h3>1 · Pengambilan data di Google Earth Engine</h3><span class="tag">sawah_export_s2_batas_baru.js</span></header>
+          <div class="kolom">
+            <dl class="spek">
+              <dt>Citra</dt><dd>Sentinel-2 Level-2A (<code>COPERNICUS/S2_SR_HARMONIZED</code>), resolusi diekspor 20 m</dd>
+              <dt>Periode</dt><dd>Tahun tanam 2023, 2024, 2025; satu tahun tanam = 1 November tahun sebelumnya sampai 31 Oktober</dd>
+              <dt>Masking awan</dt><dd>Cloud Score+ (<code>cs_cdf</code> ≥ 0,6): piksel berawan dan bayangan dibuang</dd>
+              <dt>Komposit musim</dt><dd>Median per musim tanam: MT1 Nov–Feb (hujan), MT2 Mar–Jun, MT3 Jul–Okt (kemarau); celah diisi median setahun</dd>
+              <dt>Wilayah</dt><dd>Batas kabupaten geoBoundaries ADM2: Boyolali, Klaten, Sukoharjo</dd>
+              <dt>Ekspor</dt><dd>9 GeoTIFF (3 kabupaten × 3 tahun), EPSG:32749 (UTM 49S), nodata −9999, plus <code>batas_kabupaten.geojson</code></dd>
+            </dl>
+            <div>
+              <h4 class="sub">Band yang dihitung (42 band)</h4>
+              <table class="tbl mini">
+                <thead><tr><th>Kelompok</th><th>Band</th><th>Jumlah</th></tr></thead>
+                <tbody>
+                  <tr><td>Reflektan per musim</td><td class="l">B2, B3, B4, B8, B11, B12 × MT1–MT3</td><td>18</td></tr>
+                  <tr><td>Indeks per musim</td><td class="l">NDVI, LSWI, NDWI, NDBI × MT1–MT3</td><td>12</td></tr>
+                  <tr><td>Jumlah pengamatan</td><td class="l">nobs MT1–MT3, nobs setahun</td><td>4</td></tr>
+                  <tr><td>Frekuensi genangan</td><td class="l">flood_n: jumlah citra dengan LSWI + 0,05 ≥ NDVI</td><td>1</td></tr>
+                  <tr><td>Persentil setahun</td><td class="l">NDVI p10, p90; LSWI p10, p90</td><td>4</td></tr>
+                  <tr><td>Topografi</td><td class="l">ketinggian, lereng (Copernicus DEM GLO-30)</td><td>2</td></tr>
+                  <tr><td>Label awal</td><td class="l">ESA WorldCover 2021 (v200) dikelompokkan ke 5 kelas</td><td>1</td></tr>
+                </tbody>
+              </table>
+              <p class="note">Rumus: NDVI = (B8−B4)/(B8+B4) · LSWI = (B8−B11)/(B8+B11) · NDWI = (B3−B8)/(B3+B8) · NDBI = (B11−B8)/(B11+B8)</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-2">
+          <header class="card-head"><h3>2 · Preprocessing dan pelabelan</h3><span class="tag">01_preprocessing_s2.ipynb</span></header>
+          <dl class="spek">
+            <dt>Pembersihan</dt><dd>Nilai −9999 jadi kosong, cek jumlah band dan kesamaan grid antar tahun, buang piksel di luar batas dan reflektan tidak wajar</dd>
+            <dt>Label WorldCover</dt><dd>80 → Air · 40, 90 → lahan pertanian · 10, 20, 30 → vegetasi · 50, 60 → lahan terbangun</dd>
+            <dt>Aturan sawah</dt><dd>Fenologi padi 3 tahun digabung: lereng &lt; 5°, NDVI p90 &gt; 0,6 (pernah hijau lebat), NDVI p10 &lt; 0,35 (pernah terbuka/tergenang), amplitudo NDVI &gt; 0,2 (lahan pertanian) atau &gt; 0,45 (vegetasi); atau tergenang ≥ 2 kali dan NDVI p90 &gt; 0,6</dd>
+            <dt>Tegalan</dt><dd>Lahan pertanian non-sawah, atau vegetasi musiman (amplitudo &gt; 0,4 dan NDVI p10 &lt; 0,4)</dd>
+            <dt>Kalibrasi</dt><dd>27 kombinasi ambang (lereng 3/5/8°, p10 0,30/0,35/0,40, amplitudo 0,40/0,45/0,50) diuji terhadap luas sawah BPS; terpilih MAPE 8,6%, dicek leave-one-kabupaten-out</dd>
+            <dt>Sampel latih</dt><dd>300 titik per kelas per kabupaten per tahun = <b>13.500 titik</b> (2.700 per kelas)</dd>
+          </dl>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-3">
+          <header class="card-head"><h3>3 · Variabel x dan y</h3></header>
+          <dl class="spek">
+            <dt>y (target)</dt><dd><b>Kelas tutupan lahan per piksel 20 m</b>: Air, Sawah, Tegalan/ladang, Vegetasi pohon, Lahan terbangun. Luas sawah bukan diprediksi langsung, melainkan dihitung dari jumlah piksel Sawah × 0,04 ha.</dd>
+            <dt>x (prediktor)</dt><dd><b>38 fitur</b>: 18 reflektan musiman, 12 indeks musiman, LSWI p10 dan p90, NDVI maks, NDVI min, amplitudo NDVI, NDVI maks tetangga 5×5, ketinggian, lereng</dd>
+            <dt>Sengaja dibuang</dt><dd>4 band jumlah pengamatan (ukuran kualitas data) dan 6 fitur pembentuk label (flood_n, frekuensi genangan, genangan tetangga, NDVI p10, NDVI p90, rentang NDVI) supaya model tidak menyalin aturan label</dd>
+          </dl>
+          <h4 class="sub">10 variabel x paling berpengaruh (MDI Random Forest)</h4>
+          <ul class="bars" id="alur-importance"></ul>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-4">
+          <header class="card-head"><h3>4 · Model Random Forest</h3><span class="tag">02_processing_s2.ipynb</span></header>
+          <dl class="spek">
+            <dt>Model terpilih</dt><dd><b>Random Forest</b> (RandomForestClassifier, 300 pohon, <code>class_weight='balanced'</code>): OA 0,945 pada spatial CV, jauh di atas pembanding kNN (0,537) dan indicator kriging (0,511) yang hanya memakai koordinat</dd>
+            <dt>Uji utama</dt><dd>Spatial block CV 5 km (blok kotak 5 km sebagai grup, supaya titik latih dan uji tidak bertetangga)</dd>
+            <dt>Metrik</dt><dd>Overall Accuracy, Cohen's Kappa, F1 makro, serta precision dan recall per kelas; luas divalidasi dengan selisih ha dan MAPE terhadap BPS</dd>
+            <dt>Uji lain</dt><dd>CV acak, leave-one-kabupaten-out, uji antar tahun, pembanding berbasis koordinat saja (kNN, indicator kriging)</dd>
+          </dl>
+          <div class="tbl-wrap"><table class="tbl mini" id="alur-akurasi"></table></div>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-5">
+          <header class="card-head"><h3>5 · Peta akhir dan perhitungan luas</h3></header>
+          <dl class="spek">
+            <dt>Prediksi</dt><dd>Probabilitas 5 kelas per piksel untuk tiap tahun</dd>
+            <dt>Konsisten antar tahun</dt><dd>Kelas dasar = probabilitas rata-rata 3 tahun (cuaca seperti kemarau basah 2025 tidak dianggap perubahan); perubahan hanya ke lahan terbangun bila P(terbangun) ≥ 0,5 dan tetap ≥ 0,7 sampai 2025</dd>
+            <dt>Luas</dt><dd>Jumlah piksel × 0,04 ha, dijumlah per kabupaten dan per kecamatan (57 kecamatan, batas OCHA/BPS 2019)</dd>
+            <dt>Quality gate</dt><dd>Cakupan ≥ 97%, selisih dengan BPS ≤ 25% dengan IP 1–3,5, keyakinan rata-rata ≥ 0,6, perubahan ≤ 5% per tahun; hanya data lolos yang tampil di dashboard</dd>
+            <dt>Cari titik</dt><dd>Grid 200 m (100 piksel) berisi kelas terbanyak dan persen sawah tiap sel</dd>
+          </dl>
+          <div class="angka-row" id="alur-luas"></div>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-6">
+          <header class="card-head"><h3>6 · Validasi dengan data BPS</h3></header>
+          <dl class="spek">
+            <dt>Pembanding</dt><dd>Luas lahan sawah BPS per kabupaten terbaru (Boyolali 2020, Klaten 2019, Sukoharjo 2022)</dd>
+            <dt>Cek independen</dt><dd>Indeks pertanaman implisit = luas panen padi BPS ÷ luas sawah model; wajar 1,5–3 (2 kali tanam per tahun)</dd>
+          </dl>
+          <div class="tbl-wrap"><table class="tbl mini" id="alur-bps"></table></div>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-7">
+          <header class="card-head"><h3>7 · Analisis spasial</h3></header>
+          <dl class="spek">
+            <dt>Moran's I global</dt><dd>Autokorelasi spasial persen sawah pada grid 1 km</dd>
+            <dt>LISA</dt><dd>Klaster lokal High-High (sentra sawah) dan Low-Low per kabupaten</dd>
+          </dl>
+          <div class="tbl-wrap"><table class="tbl mini" id="alur-moran"></table></div>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-8">
+          <header class="card-head"><h3>8 · Faktor pendorong dan efek limpahan</h3><span class="tag">03_modeling_proyeksi_sawah.py</span></header>
+          <dl class="spek">
+            <dt>Data lahan</dt><dd>Luas sawah dan lahan terbangun per kecamatan 2023–2025 dari peta klasifikasi Random Forest (<code>luas_kecamatan.csv</code>: jumlah piksel × 0,04 ha).</dd>
+            <dt>Data penduduk</dt><dd>Jumlah penduduk dan luas wilayah BPS per kecamatan 2023–2025 (171 baris) → kepadatan jiwa/km²</dd>
+            <dt>Variabel y</dt><dd>Penyusutan sawah per kecamatan per tahun (ha), dari peta akhir</dd>
+            <dt>Variabel x</dt><dd>Tambahan lahan terbangun, luas terbangun, kepadatan dan pertumbuhannya, serta lag spasial (rata-rata tetangga) kepadatan dan lahan terbangun</dd>
+            <dt>Bobot spasial W</dt><dd>Kecamatan bertetangga bila batasnya bersinggungan (buffer 250 m), dinormalisasi per baris</dd>
+            <dt>Model terpilih</dt><dd>Regresi OLS terstandar (R² 0,593) untuk arah pengaruh dan signifikansi (β, p-value), dilengkapi Random Forest Regressor untuk besar kontribusi tiap faktor (%)</dd>
+          </dl>
+          <div class="tbl-wrap"><table class="tbl mini" id="alur-faktor"></table></div>
+        </article>
+
+        <article class="card span-6 tahap" id="tahap-9">
+          <header class="card-head"><h3>9 · Proyeksi luas sawah 2026–2030</h3></header>
+          <dl class="spek">
+            <dt>Dasar</dt><dd>Seri hasil pemetaan 2023–2025 per kecamatan</dd>
+            <dt>Cara</dt><dd>Kepadatan dilanjutkan linear dari tren 2023–2025; tambahan lahan terbangun diperkirakan dari faktor pendorong tahap 8; sawah berkurang sekitar 1,18 ha untuk setiap 1 ha lahan terbangun baru</dd>
+            <dt>Keluaran</dt><dd>Luas sawah, lahan terbangun, dan kepadatan proyeksi per kecamatan per tahun (57 × 5 tahun)</dd>
+          </dl>
+          <div class="angka-row" id="alur-proj"></div>
+        </article>
+      </div>
     </section>
 
-    <footer class="foot">
-      <p>Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</p>
-    </footer>
-  </main>
+    <!-- ===================== MODEL ===================== -->
+    <section class="view" id="hal-model" data-judul="Akurasi model">
+      <p class="lead">Random Forest 300 pohon, 38 fitur citra Sentinel-2, diuji dengan validasi silang blok spasial 5 km.</p>
+      <div class="grid">
+        <article class="card span-12 terpilih">
+          <div class="terpilih-isi">
+            <div>
+              <span class="kpi-lbl">Model terpilih untuk klasifikasi lahan</span>
+              <h3 class="terpilih-nama">Random Forest</h3>
+              <p class="kpi-ket">300 pohon · 38 fitur citra Sentinel-2 · <code>class_weight='balanced'</code> · scikit-learn</p>
+              <ul class="alasan">
+                <li>Akurasi tertinggi: OA <b id="mt-oa">0,945</b> dan Kappa <b id="mt-kappa">0,931</b> pada validasi silang blok spasial 5 km.</li>
+                <li>Jauh di atas model pembanding yang hanya memakai koordinat (kNN <b id="mt-knn">0,537</b>, indicator kriging <b id="mt-krig">0,511</b>), jadi informasi citra yang membuat peta akurat.</li>
+                <li>Stabil saat diuji di kabupaten dan tahun yang tidak ikut dilatih (OA <b id="mt-transfer">0,89–0,95</b>).</li>
+                <li>Memberi probabilitas per kelas, yang dipakai untuk peta konsisten tiga tahun dan nilai keyakinan.</li>
+              </ul>
+            </div>
+            <div class="tbl-wrap"><table class="tbl mini" id="tbl-pilih"></table></div>
+          </div>
+        </article>
+        <article class="card span-12">
+          <header class="card-head"><h3>Metrik evaluasi yang dipilih dan alasannya</h3></header>
+          <div class="tbl-wrap bebas"><table class="tbl mini wrap metrik" id="tbl-metrik"></table></div>
+          <p class="note">Akurasi piksel dihitung dengan spatial block CV 5 km. CV acak memberi OA <span id="m-acak">0,951</span>, sedikit lebih tinggi karena titik latih dan uji bisa bertetangga, jadi angka spatial CV yang dilaporkan sebagai akurasi utama.</p>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Akurasi keseluruhan (OA) per skema uji</h3></header>
+          <div class="chart tall"><canvas id="c-akurasi"></canvas></div>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>F1 per kelas</h3></header>
+          <div class="chart short"><canvas id="c-f1"></canvas></div>
+          <h4 class="sub">Confusion matrix (jumlah titik)</h4>
+          <div class="tbl-wrap"><table class="tbl matrix" id="tbl-cm"></table></div>
+        </article>
+        <article class="card span-6 prose">
+          <header class="card-head"><h3>Alur pengolahan</h3></header>
+          <ol class="steps">
+            <li><b>Google Earth Engine.</b> Sentinel-2 L2A, awan dimasking Cloud Score+. Komposit median tiga musim (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, label WorldCover: 42 band per kabupaten per tahun.</li>
+            <li><b>Preprocessing.</b> Pembersihan, label sawah dari fenologi padi tiga tahun yang dikalibrasi ke luas sawah BPS, lalu 13.500 titik latih.</li>
+            <li><b>Model.</b> Random Forest; CV acak, spatial block CV, uji antar kabupaten dan antar tahun, pembanding kNN dan kriging.</li>
+            <li><b>Peta akhir.</b> Rata-rata probabilitas tiga tahun; perubahan hanya ke lahan terbangun. Luas = jumlah piksel × 0,04 ha.</li>
+          </ol>
+        </article>
+        <article class="card span-6 prose">
+          <header class="card-head"><h3>Keterbatasan</h3></header>
+          <ul class="plain">
+            <li>Akurasi diukur terhadap label aturan, belum uji lapangan.</li>
+            <li>Luas lahan sawah BPS terakhir 2019–2022; Klaten sekitar 3.800 ha di bawah angka BPS.</li>
+            <li>Batas kecamatan OCHA/BPS 2019 (Boyolali 19 kecamatan).</li>
+            <li>Pencarian titik memakai sel 200 m (100 piksel 20 m).</li>
+          </ul>
+          <p class="note" id="sumber"></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="foot">Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</footer>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data/data.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

@@ -18,9 +18,7 @@ Total sawah sekitar 71.400 ha, selisih rata-rata terhadap BPS 5,4%. Akurasi Rand
 |---|---|
 | `1_Source_Code_GEE/` | `sawah_export_s2_batas_baru.js`: script Google Earth Engine yang dipakai (Sentinel-2, Cloud Score+, komposit 3 musim tanam, 42 band, batas geoBoundaries). `riwayat/`: versi awal (batas GAUL) dan patch kota Klaten |
 | `2_Source_Code_Latihan/` | `01_preprocessing_s2.ipynb` (pembersihan, label, kalibrasi BPS, sampling) dan `02_processing_s2.ipynb` (Random Forest, evaluasi, peta, validasi BPS, perubahan lahan, Moran's I/LISA, data per kecamatan, ekspor dashboard). Keduanya sudah berisi output. `requirements.txt`, `referensi_bps.csv` |
-| `3_Output_Dashboard/` | `website/`: dashboard website (buka `index.html`). `data_dashboard/`: tabel hasil (CSV, GeoJSON, ringkasan.json, kamus data). `versi_tableau/`: versi Tableau Public sebelumnya |
-| `4_Video/` | Naskah dan urutan rekaman layar proses mining data |
-| `5_Presentasi/` | Slide presentasi |
+| `3_Output_Dashboard/` | `website/`: dashboard website (buka `index.html`). `data_dashboard/`: tabel hasil (CSV, GeoJSON, ringkasan.json, kamus data) |
 
 ## Fitur dashboard website
 
