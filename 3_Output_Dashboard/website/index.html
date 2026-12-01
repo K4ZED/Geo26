@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <div class="app">
@@ -24,6 +24,7 @@
       <a href="#kecamatan"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Kecamatan</span></a>
       <a href="#validasi"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Validasi BPS</span></a>
       <a href="#perubahan"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/></svg><span>Perubahan &amp; Proyeksi</span></a>
+      <a href="#spasial"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Analisis Spasial</span></a>
       <a href="#data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Sumber Data</span></a>
       <a href="#alur"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4a4 4 0 0 1 4 4v0M7 18h4a4 4 0 0 0 4-4v0M15 12h2"/></svg><span>Alur &amp; Metode</span></a>
       <a href="#model"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Akurasi Model</span></a>
@@ -235,6 +236,102 @@
           <header class="card-head"><h3>Efek limpahan spasial antar kabupaten</h3></header>
           <p class="note">Apakah kepadatan dan lahan terbangun di wilayah tetangga mempercepat susut sawah di kecamatan perbatasan.</p>
           <div class="tbl-wrap"><table class="tbl" id="tbl-spillover"></table></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== ANALISIS SPASIAL ===================== -->
+    <section class="view" id="hal-spasial" data-judul="Analisis spasial: pola dan klaster sawah">
+      <div class="kpis kpis-4" id="spasial-kpi"></div>
+      <div class="grid">
+        <article class="card span-8 c-maplisa">
+          <header class="card-head">
+            <h3 id="judul-lisa">Peta klaster LISA, grid 1 km</h3>
+            <div class="map-tools" role="radiogroup" aria-label="Lapisan peta spasial">
+              <label><input type="radio" name="lapis-lisa" value="lisa" checked><span>Klaster LISA</span></label>
+              <label><input type="radio" name="lapis-lisa" value="gi"><span>Hotspot Gi*</span></label>
+              <label><input type="radio" name="lapis-lisa" value="pct"><span>% sawah per sel</span></label>
+            </div>
+          </header>
+          <div id="map-lisa" aria-label="Peta klaster LISA sawah grid 1 km"></div>
+          <footer class="map-foot"><div class="map-legend" id="legend-lisa"></div><span class="readout">1 sel = 1 km × 1 km = 100 ha</span></footer>
+        </article>
+        <article class="card span-4">
+          <header class="card-head"><h3>Arti tiap klaster</h3></header>
+          <ul class="klaster" id="arti-klaster"></ul>
+        </article>
+
+        <article class="card span-6">
+          <header class="card-head"><h3>Diagram sebar Moran</h3></header>
+          <p class="note" id="ket-moran"></p>
+          <div class="chart tinggi-moran"><canvas id="c-moran"></canvas></div>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Luas tiap klaster per kabupaten (ha)</h3></header>
+          <div class="chart tinggi-moran"><canvas id="c-lisa-kab"></canvas></div>
+          <div class="tbl-wrap"><table class="tbl mini" id="tbl-lisa-kab"></table></div>
+        </article>
+
+        <article class="card span-12">
+          <header class="card-head"><h3>Pola spasial tingkat kecamatan</h3>
+            <div class="kontrol-kec">
+              <label for="sel-var-kec" class="sr">Variabel</label>
+              <select id="sel-var-kec" class="pilih-kecil"></select>
+              <div class="map-tools" role="radiogroup" aria-label="Tampilan peta kecamatan">
+                <label><input type="radio" name="mode-kec" value="nilai" checked><span>Nilai</span></label>
+                <label><input type="radio" name="mode-kec" value="lisa"><span>Klaster LISA</span></label>
+              </div>
+            </div>
+          </header>
+          <div class="kec-spasial">
+            <div class="kec-peta">
+              <div id="map-kec-spasial" aria-label="Peta pola spasial per kecamatan"></div>
+              <div class="map-legend" id="legend-kec-spasial"></div>
+            </div>
+            <div class="kec-info">
+              <p class="note">Bobot Queen antar 57 kecamatan (rata-rata <span id="rata-tetangga">5</span> tetangga), 999 permutasi. Klik baris untuk menampilkan variabelnya di peta.</p>
+              <div class="tbl-wrap bebas"><table class="tbl mini" id="tbl-moran-var"></table></div>
+              <h4 class="sub">Moran bivariat: apakah faktor di satu kecamatan berkaitan dengan susut sawah di tetangganya?</h4>
+              <div class="tbl-wrap bebas"><table class="tbl mini wrap" id="tbl-bivariat"></table></div>
+              <p class="kesimpulan" id="simpul-kec"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-6">
+          <header class="card-head"><h3>Korelogram: pengelompokan menurut jarak</h3></header>
+          <p class="note" id="ket-korelogram"></p>
+          <div class="chart tinggi-moran"><canvas id="c-korelogram"></canvas></div>
+        </article>
+        <article class="card span-6">
+          <header class="card-head"><h3>Persen sawah menurut jarak dari Kota Surakarta</h3></header>
+          <p class="note" id="ket-jarak"></p>
+          <div class="chart tinggi-moran"><canvas id="c-jarak"></canvas></div>
+        </article>
+
+        <article class="card span-12">
+          <header class="card-head"><h3>Cara analisis spasial</h3><span class="tag">02_processing_s2.ipynb bagian 9 · website/hitung_spasial.py</span></header>
+          <div class="kolom">
+            <ol class="langkah">
+              <li><b>Grid 1 km.</b> Peta klasifikasi 20 m dibagi menjadi sel 1 km × 1 km (2.500 piksel per sel). Nilai tiap sel = persen piksel sawah. Sel dipakai bila minimal separuh pikselnya berisi data, sehingga diperoleh 2.294 sel.</li>
+              <li><b>Bobot ketetanggaan.</b> Queen contiguity: sel bertetangga bila bersinggungan sisi atau sudut (maksimal 8 tetangga). Bobot dinormalisasi per baris sehingga lag spasial = rata-rata persen sawah sel tetangga.</li>
+              <li><b>Moran's I global.</b> Mengukur apakah sel yang banyak sawahnya cenderung berdekatan. Nilai mendekati +1 = mengelompok, 0 = acak, −1 = berselang-seling. Signifikansi diuji dengan 999 permutasi acak.</li>
+              <li><b>LISA (Local Moran).</b> Dihitung untuk tiap sel, juga dengan 999 permutasi. Sel dengan p &lt; 0,05 diberi kelas HH, LL, LH, atau HL; sisanya tidak signifikan.</li>
+              <li><b>Lintas kabupaten.</b> Sel HH yang tetangganya berada di kabupaten lain dihitung terpisah untuk melihat sentra sawah yang melewati batas administrasi.</li>
+              <li><b>Hotspot Getis-Ord Gi*.</b> Membandingkan jumlah persen sawah sel dan tetangganya dengan rata-rata seluruh wilayah. Z positif signifikan = hotspot (konsentrasi sawah), negatif = coldspot. Diberi tingkat kepercayaan 90/95/99%.</li>
+              <li><b>Tingkat kecamatan.</b> Moran's I dan LISA dihitung untuk persen sawah, kepadatan penduduk, tambahan lahan terbangun, dan proyeksi susut, dengan bobot Queen antar kecamatan. Moran bivariat menguji hubungan suatu faktor dengan susut sawah di kecamatan tetangga.</li>
+              <li><b>Korelogram dan gradien jarak.</b> Moran's I dihitung ulang untuk cincin jarak 1–15 km antar pusat sel, dan persen sawah dirata-rata per jarak 2 km dari pusat Kota Surakarta.</li>
+            </ol>
+            <div>
+              <h4 class="sub">Kaitan dengan analisis lain</h4>
+              <ul class="plain">
+                <li>Klaster HH menunjukkan sentra sawah yang perlu dijaga dari alih fungsi.</li>
+                <li>Sel LH (sawah sedikit di tengah sawah banyak) adalah titik di mana lahan non-sawah sudah masuk ke kawasan sawah.</li>
+                <li>Analisis faktor (halaman Perubahan &amp; Proyeksi) memakai pendekatan spasial yang sama di tingkat kecamatan: bobot tetangga untuk menghitung efek limpahan kepadatan dan lahan terbangun.</li>
+              </ul>
+              <div class="angka-row" id="spasial-angka"></div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -499,7 +596,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="data/data.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
