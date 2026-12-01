@@ -276,7 +276,7 @@
     const kartu = (lbl, val, ket) => el('div', { class: 'kpi' }, el('span', { class: 'kpi-lbl' }, lbl), el('span', { class: 'kpi-val' }, val), el('span', { class: 'kpi-ket' }, ket));
     const obs = kua.length ? kua.reduce((a, r) => a + r['obs bebas awan/tahun'], 0) / kua.length : 0;
     $('#data-kpi').replaceChildren(
-      kartu('Data GEE', '5 dataset', 'Sentinel-2, Cloud Score+, WorldCover, Copernicus DEM, batas geoBoundaries'),
+      kartu('Data GEE', '8 dataset', 'Sentinel-2, Cloud Score+, WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, geoBoundaries'),
       kartu('Citra bersih per piksel', `${nf0.format(obs)} / tahun`, 'rata-rata pengamatan bebas awan, 9 kabupaten-tahun'),
       kartu('Data BPS kabupaten', `${ref.length} angka`, `${new Set(ref.map((r) => r.variabel)).size} variabel, ${Math.min(...ref.map((r) => r.tahun))}–${Math.max(...ref.map((r) => r.tahun))}`),
       kartu('Data BPS kecamatan', `${nf0.format(fk.length)} baris`, '57 kecamatan × 2023–2025: penduduk, luas, kepadatan'));

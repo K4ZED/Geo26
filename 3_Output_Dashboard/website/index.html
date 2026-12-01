@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <div class="app">
@@ -28,7 +28,7 @@
       <a href="#alur"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4a4 4 0 0 1 4 4v0M7 18h4a4 4 0 0 0 4-4v0M15 12h2"/></svg><span>Alur &amp; Metode</span></a>
       <a href="#model"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Akurasi Model</span></a>
     </nav>
-    <p class="side-foot">Boyolali · Klaten · Sukoharjo<br>Tahun tanam Nov–Okt<br>Data: Sentinel-2, BPS, geoBoundaries</p>
+    <p class="side-foot">Boyolali · Klaten · Sukoharjo<br>Tahun tanam Nov–Okt<br>Data: Sentinel-2, WorldPop, GHSL, VIIRS, BPS</p>
   </aside>
 
   <div class="main">
@@ -244,18 +244,21 @@
       <div class="kpis kpis-4" id="data-kpi"></div>
       <div class="grid">
         <article class="card span-12">
-          <header class="card-head"><h3>Data citra dan spasial dari Google Earth Engine</h3><span class="tag">diambil lewat code.earthengine.google.com</span></header>
+          <header class="card-head"><h3>Data citra dan spasial dari Google Earth Engine (8 dataset · 47 band)</h3><span class="tag">diambil lewat code.earthengine.google.com</span></header>
           <div class="tbl-wrap bebas"><table class="tbl mini wrap">
             <thead><tr><th>Data</th><th>ID di GEE</th><th>Penyedia</th><th>Resolusi</th><th>Periode dipakai</th><th>Dipakai untuk</th></tr></thead>
             <tbody>
-              <tr><td>Sentinel-2 Level-2A (reflektan permukaan)</td><td class="l"><code>COPERNICUS/S2_SR_HARMONIZED</code></td><td class="l">ESA / Copernicus</td><td>10–20 m, diekspor 20 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Semua fitur citra: 6 band, 4 indeks, komposit 3 musim, genangan, persentil</td></tr>
+              <tr><td>Sentinel-2 Level-2A (reflektan permukaan)</td><td class="l"><code>COPERNICUS/S2_SR_HARMONIZED</code></td><td class="l">ESA / Copernicus</td><td>10–20 m, diekspor 20 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Semua fitur citra: 6 band, 4 indeks, komposit 3 musim, genangan, persentil, NDBI tahunan</td></tr>
               <tr><td>Cloud Score+</td><td class="l"><code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code></td><td class="l">Google</td><td>10 m</td><td class="l">sama dengan Sentinel-2</td><td class="l">Membuang awan dan bayangan (piksel dipakai bila cs_cdf ≥ 0,6)</td></tr>
-              <tr><td>ESA WorldCover v200</td><td class="l"><code>ESA/WorldCover/v200</code></td><td class="l">ESA</td><td>10 m</td><td class="l">2021</td><td class="l">Label awal 5 kelas sebelum diperhalus aturan fenologi</td></tr>
+              <tr><td>ESA WorldCover v200</td><td class="l"><code>ESA/WorldCover/v200</code></td><td class="l">ESA</td><td>10 m</td><td class="l">2021</td><td class="l">Label awal 5 kelas &amp; perhitungan jarak ke area terbangun (<code>dist_built</code>)</td></tr>
               <tr><td>Copernicus DEM GLO-30</td><td class="l"><code>COPERNICUS/DEM/GLO30</code></td><td class="l">ESA / Airbus</td><td>30 m</td><td class="l">statis</td><td class="l">Ketinggian dan kemiringan lereng (syarat sawah lereng &lt; 5°)</td></tr>
+              <tr><td>WorldPop Global Project</td><td class="l"><code>WorldPop/GP/100m/pop</code></td><td class="l">WorldPop / Univ. of Southampton</td><td>100 m</td><td class="l">2020 (baseline)</td><td class="l">Distribusi spasial kepadatan penduduk mikro (jiwa/km²) sebagai faktor tekanan demografis</td></tr>
+              <tr><td>GHSL Built-up Surface</td><td class="l"><code>JRC/GHSL/P2023A/GHS_BUILT_S</code></td><td class="l">European Commission (JRC)</td><td>100 m</td><td class="l">2020 (baseline)</td><td class="l">Kepadatan permukaan bangunan historis &amp; aglomerasi permukiman eksisting</td></tr>
+              <tr><td>VIIRS Nighttime Lights</td><td class="l"><code>NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG</code></td><td class="l">NOAA / NASA</td><td>~463 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Proksi intensitas aktivitas ekonomi &amp; laju ekspansi perkotaan tahunan</td></tr>
               <tr><td>geoBoundaries ADM2</td><td class="l"><code>WM/geoLab/geoBoundaries/600/ADM2</code></td><td class="l">William &amp; Mary geoLab</td><td>vektor</td><td class="l">versi 6.0</td><td class="l">Batas 3 kabupaten untuk memotong citra dan menghitung luas</td></tr>
             </tbody>
           </table></div>
-          <p class="note">Batas kecamatan (57 kecamatan) dari geoBoundaries gbHumanitarian IDN ADM3 (OCHA/BPS 2019), dipotong ke tiga kabupaten. Peta dasar dari OpenStreetMap.</p>
+          <p class="note">Batas kecamatan (57 kecamatan) dari geoBoundaries gbHumanitarian IDN ADM3 (OCHA/BPS 2019), dipotong ke tiga kabupaten. Variabel jarak ke area terbangun (<code>dist_built</code>) dan indeks bangunan tahunan (<code>ndbi_year</code>) diturunkan dari ESA WorldCover &amp; Sentinel-2, sedangkan 171 baris data penduduk &amp; kepadatan tingkat kecamatan (2023–2025) bersumber dari publikasi resmi BPS Kabupaten Dalam Angka. Peta dasar dari OpenStreetMap.</p>
         </article>
 
         <article class="card span-12">
@@ -321,10 +324,10 @@
               <dt>Masking awan</dt><dd>Cloud Score+ (<code>cs_cdf</code> ≥ 0,6): piksel berawan dan bayangan dibuang</dd>
               <dt>Komposit musim</dt><dd>Median per musim tanam: MT1 Nov–Feb (hujan), MT2 Mar–Jun, MT3 Jul–Okt (kemarau); celah diisi median setahun</dd>
               <dt>Wilayah</dt><dd>Batas kabupaten geoBoundaries ADM2: Boyolali, Klaten, Sukoharjo</dd>
-              <dt>Ekspor</dt><dd>9 GeoTIFF (3 kabupaten × 3 tahun), EPSG:32749 (UTM 49S), nodata −9999, plus <code>batas_kabupaten.geojson</code></dd>
+              <dt>Ekspor</dt><dd>9 GeoTIFF 47-band (3 kabupaten × 3 tahun), EPSG:32749 (UTM 49S), nodata −9999, plus <code>batas_kabupaten.geojson</code></dd>
             </dl>
             <div>
-              <h4 class="sub">Band yang dihitung (42 band)</h4>
+              <h4 class="sub">Band yang dihitung (47 band)</h4>
               <table class="tbl mini">
                 <thead><tr><th>Kelompok</th><th>Band</th><th>Jumlah</th></tr></thead>
                 <tbody>
@@ -335,6 +338,7 @@
                   <tr><td>Persentil setahun</td><td class="l">NDVI p10, p90; LSWI p10, p90</td><td>4</td></tr>
                   <tr><td>Topografi</td><td class="l">ketinggian, lereng (Copernicus DEM GLO-30)</td><td>2</td></tr>
                   <tr><td>Label awal</td><td class="l">ESA WorldCover 2021 (v200) dikelompokkan ke 5 kelas</td><td>1</td></tr>
+                  <tr><td>Faktor urbanisasi &amp; penduduk</td><td class="l">pop_dens (WorldPop), ghsl_built (GHSL), dist_built, ntl (VIIRS), ndbi_year</td><td>5</td></tr>
                 </tbody>
               </table>
               <p class="note">Rumus: NDVI = (B8−B4)/(B8+B4) · LSWI = (B8−B11)/(B8+B11) · NDWI = (B3−B8)/(B3+B8) · NDBI = (B11−B8)/(B11+B8)</p>
@@ -469,7 +473,7 @@
         <article class="card span-6 prose">
           <header class="card-head"><h3>Alur pengolahan</h3></header>
           <ol class="steps">
-            <li><b>Google Earth Engine.</b> Sentinel-2 L2A, awan dimasking Cloud Score+. Komposit median tiga musim (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, label WorldCover: 42 band per kabupaten per tahun.</li>
+            <li><b>Google Earth Engine.</b> Sentinel-2 L2A, awan dimasking Cloud Score+. Komposit median tiga musim (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, label WorldCover, ditambah 5 band faktor urbanisasi &amp; penduduk: 47 band per kabupaten per tahun.</li>
             <li><b>Preprocessing.</b> Pembersihan, label sawah dari fenologi padi tiga tahun yang dikalibrasi ke luas sawah BPS, lalu 13.500 titik latih.</li>
             <li><b>Model.</b> Random Forest; CV acak, spatial block CV, uji antar kabupaten dan antar tahun, pembanding kNN dan kriging.</li>
             <li><b>Peta akhir.</b> Rata-rata probabilitas tiga tahun; perubahan hanya ke lahan terbangun. Luas = jumlah piksel × 0,04 ha.</li>
@@ -488,14 +492,14 @@
       </div>
     </section>
 
-    <footer class="foot">Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</footer>
+    <footer class="foot">Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</footer>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="data/data.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
