@@ -37,8 +37,7 @@
   // Angka besar bergerak dari nilai lama ke nilai baru
   const geraKurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function hitung(node, target, fmt) {
-    const awal = node._nilai ?? 0; node._nilai = target;
-    if (geraKurang || Math.abs(target - awal) < 1) { node.textContent = fmt(target); return; }
+    node._nilai = target; node.textContent = fmt(target); return;
     const t0 = performance.now(), dur = 650;
     cancelAnimationFrame(node._raf);
     const step = (t) => {
@@ -82,12 +81,13 @@
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   function temaChart() {
     Chart.defaults.font.family = css('--font');
-    Chart.defaults.font.size = 12;
+    Chart.defaults.font.size = 13;
     Chart.defaults.color = css('--ink-2');
     Chart.defaults.borderColor = css('--rule-2');
-    Chart.defaults.elements.bar.borderRadius = 1;
+    Chart.defaults.elements.bar.borderRadius = 0;
     Chart.defaults.datasets.bar.maxBarThickness = 26;
-    Chart.defaults.plugins.tooltip.cornerRadius = 3;
+    Chart.defaults.plugins.tooltip.cornerRadius = 2;
+    Chart.defaults.animation = false;
     Chart.defaults.plugins.legend.labels.boxWidth = 12;
     Chart.defaults.maintainAspectRatio = false;
   }
@@ -211,7 +211,7 @@
     }
     chart('c-kab', {
       type: 'bar',
-      data: { labels, datasets: [{ data: nilai, backgroundColor: warna, borderRadius: 6 }] },
+      data: { labels, datasets: [{ data: nilai, backgroundColor: warna, borderRadius: 0 }] },
       options: {
         indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${nf0.format(c.raw)} ha sawah` } } },
         scales: { x: { ticks: { callback: (v) => nf0.format(v) } }, y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } } },
@@ -287,7 +287,7 @@
   function initMapKecSp() {
     if (mapKecSp || !SP) return;
     mapKecSp = L.map('map-kec-spasial', { zoomSnap: 0.25, scrollWheelZoom: false });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap contributors' }).addTo(mapKecSp);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap contributors' }).addTo(mapKecSp);
     const byKey = Object.fromEntries(SP.kecamatan.map((r) => [r.kab + '|' + r.kec, r]));
     lyrKecSp = L.geoJSON(D.geo_kec, {
       style: () => ({ color: '#ffffff', weight: 0.8, fillOpacity: 0.85 }),
@@ -392,7 +392,7 @@
     chart('c-jarak', {
       data: { labels: lab, datasets: [
         { type: 'line', label: 'Rata-rata % sawah', data: rata, borderColor: css('--daun'), backgroundColor: css('--daun'), yAxisID: 'y', tension: 0.25, pointRadius: 3 },
-        { type: 'bar', label: 'Luas sawah (ha)', data: ha, backgroundColor: color(css('--padi'), 0.35), yAxisID: 'y1', borderRadius: 3 }] },
+        { type: 'bar', label: 'Luas sawah (ha)', data: ha, backgroundColor: color(css('--padi'), 0.35), yAxisID: 'y1', borderRadius: 0 }] },
       options: { plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { callbacks: { label: (c) => (c.dataset.yAxisID === 'y' ? `${nf1.format(c.raw)}% sawah` : `${nf0.format(c.raw)} ha sawah`) } } },
         scales: { x: { title: { display: true, text: 'jarak dari pusat Kota Surakarta (km)' } }, y: { title: { display: true, text: '% sawah' }, min: 0 },
           y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: (x) => nf0.format(x) }, title: { display: true, text: 'ha sawah' } } } },
@@ -403,7 +403,7 @@
   function initMapLisa() {
     if (mapLisa || !GL) return;
     mapLisa = L.map('map-lisa', { zoomSnap: 0.25, preferCanvas: true, scrollWheelZoom: false });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap contributors' }).addTo(mapLisa);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap contributors' }).addTo(mapLisa);
     const ren = L.canvas({ padding: 0.3 });
     const toLL = (x, y) => { const [lon, lat] = proj4('EPSG:32749', 'EPSG:4326', [x, y]); return [lat, lon]; };
     lyrLisa = L.layerGroup().addTo(mapLisa);
@@ -481,7 +481,7 @@
     const perKab = (k, kab) => GL.gx.reduce((a, _, i) => a + (GL.kabupaten[GL.kab[i]] === kab && +d.kode[i] === k ? 1 : 0), 0);
     chart('c-lisa-kab', {
       type: 'bar',
-      data: { labels: KAB, datasets: urut.map((k) => ({ label: GL.kode_lisa[k], backgroundColor: KAB.map((kab) => redup(WARNA_LISA[k], !state.kab || state.kab === kab)), data: KAB.map((kab) => perKab(k, kab) * 100), borderRadius: 3 })) },
+      data: { labels: KAB, datasets: urut.map((k) => ({ label: GL.kode_lisa[k], backgroundColor: KAB.map((kab) => redup(WARNA_LISA[k], !state.kab || state.kab === kab)), data: KAB.map((kab) => perKab(k, kab) * 100), borderRadius: 0 })) },
       options: { indexAxis: 'y', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${nf0.format(c.raw)} ha (${nf0.format(c.raw / 100)} sel)` } } },
         scales: { x: { stacked: true, ticks: { callback: (x) => nf0.format(x) }, title: { display: true, text: 'hektare (1 sel = 100 ha)' } }, y: { stacked: true, grid: { display: false } } } },
     });
@@ -623,7 +623,7 @@
     const tombol = (r) => { const b = el('button', { type: 'button' }, `${r.Kecamatan}${state.kab ? '' : ' (' + r.Kabupaten + ')'}`); b.addEventListener('click', () => pilih(r.Kabupaten, r.Kecamatan)); return b; };
     const ikonDari = (lbl) => (/penduduk|Terpadat/i.test(lbl) ? ['orang', 'cokelat'] : /terbangun/i.test(lbl) ? ['bangunan', 'merah']
       : /Susut|Proyeksi/i.test(lbl) ? ['turun', 'merah'] : /Berbatasan/i.test(lbl) ? ['peta', 'hijau'] : /Porsi/i.test(lbl) ? ['persen', ''] : ['sawah', 'hijau']);
-    const baris = (lbl, isi, val) => el('li', {}, ikonEl(...ikonDari(lbl)), el('span', { class: 'lbl' }, lbl), isi, el('span', { class: 'val' }, val));
+    const baris = (lbl, isi, val) => el('li', {}, el('span', { class: 'lbl' }, lbl), isi, el('span', { class: 'val' }, val));
     if (state.kec) {
       $('#judul-sorotan').textContent = `Profil Kecamatan ${state.kec}`;
       const semua = D.ringkasan_kecamatan.filter((r) => r.Tahun === t && r.Kabupaten === state.kab);
@@ -735,7 +735,7 @@
   }
   function initMap() {
     map = L.map('map', { zoomControl: true, scrollWheelZoom: true, zoomSnap: 0.25 });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap contributors' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap contributors' }).addTo(map);
     lyrKec = L.geoJSON(D.geo_kec, {
       style: gayaKec,
       onEachFeature: (f, l) => {
@@ -1000,7 +1000,7 @@
       data: {
         labels: KAB,
         datasets: asal.map((a) => ({ label: `dari ${a.toLowerCase()}`, data: KAB.map((k) => alih(k, a)),
-          backgroundColor: KAB.map((k) => redup(WARNA[KELAS.indexOf(a)], aktif(k))), borderRadius: 4, borderSkipped: false, maxBarThickness: 44 })),
+          backgroundColor: KAB.map((k) => redup(WARNA[KELAS.indexOf(a)], aktif(k))), borderRadius: 0, borderSkipped: false, maxBarThickness: 44 })),
       },
       options: {
         indexAxis: 'y', layout: { padding: { right: 64 } },
@@ -1049,23 +1049,23 @@
 
   // ---------- navigasi aktif
   function initNav() {
+    // Website satu halaman: semua bagian tampil, menu melompat ke bagian dan menandai bagian yang sedang dibaca
     const views = [...document.querySelectorAll('.view')], links = [...document.querySelectorAll('.nav a')];
     const alias = { lokasi: 'ringkasan', peta: 'ringkasan', proyeksi: 'perubahan' };
-    const tampil = () => {
-      let id = (location.hash || '#ringkasan').slice(1);
-      if (id.startsWith('tahap-')) { id = 'alur'; } else id = alias[id] || id;
-      if (!views.some((v) => v.id === 'hal-' + id)) id = 'ringkasan';
-      views.forEach((v) => v.classList.toggle('aktif', v.id === 'hal-' + id));
-      links.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
-      $('#judul-view').textContent = views.find((v) => v.id === 'hal-' + id).dataset.judul;
-      if (id === 'ringkasan' && map) setTimeout(() => map.invalidateSize(), 30);
-      if (id === 'spasial') setTimeout(() => { initMapLisa(); initMapKecSp(); mapLisa && mapLisa.invalidateSize(); mapKecSp && mapKecSp.invalidateSize(); }, 30);
-      requestAnimationFrame(() => Object.values(charts).forEach((c) => c.resize()));
-      const h = location.hash.slice(1);
-      setTimeout(() => { if (h.startsWith('tahap-')) document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'instant' }); }, 60);
+    const tandai = (id) => links.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
+    const pergi = () => {
+      const h = (location.hash || '').slice(1);
+      if (!h) return;
+      const tujuan = document.getElementById(h.startsWith('tahap-') ? h : 'hal-' + (alias[h] || h)) || document.getElementById(h);
+      if (tujuan) tujuan.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    window.addEventListener('hashchange', tampil);
-    tampil();
+    window.addEventListener('hashchange', pergi);
+    if (window.IntersectionObserver) {
+      const ioBagian = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tandai(e.target.id.slice(4)); }), { rootMargin: '-40% 0px -55% 0px' });
+      views.forEach((v) => ioBagian.observe(v));
+    }
+    tandai('ringkasan');
+    setTimeout(() => { initMapLisa(); initMapKecSp(); pergi(); }, 60);
   }
 
   function render(fit) {
