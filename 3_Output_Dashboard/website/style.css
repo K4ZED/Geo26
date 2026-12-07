@@ -415,3 +415,22 @@ input[type=text], input[type=search] { font: inherit; font-size: 16px; color: va
 
 a.btn { display: inline-flex; align-items: center; text-decoration: none; padding: 10px 16px; align-self: center; }
 .tbl th.l { text-align: left; }
+
+/* sorotan analisis geospasial di Ringkasan */
+.sorot-spasial { margin: 8px 0 28px; padding: clamp(18px, 2.4vw, 28px); background: var(--daun-soft); border-left: 4px solid var(--daun); }
+.sorot-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 18px; }
+.sorot-lbl { font-size: 14px; font-weight: 700; color: var(--daun); margin: 0 0 4px; }
+.sorot-head h3 { font-size: clamp(20px, 2vw, 26px); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; max-width: 40ch; margin: 0; text-wrap: balance; }
+.sorot-isi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.sorot-isi > div { border-top: 1px solid color-mix(in srgb, var(--daun) 30%, transparent); padding-top: 12px; }
+.s-angka { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; color: var(--daun); line-height: 1.1; margin: 0; white-space: nowrap; }
+.s-judul { font-weight: 700; font-size: 15px; margin: 4px 0 4px; }
+.s-ket { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+@media (max-width: 1000px) { .sorot-isi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; } }
+@media (max-width: 560px) { .sorot-isi { grid-template-columns: minmax(0, 1fr); } }
+.nav a { padding-left: 9px; padding-right: 9px; font-size: 14.5px; }
+.nav-in { gap: 6px 16px; }
+@media (max-width: 860px) { .mast-angka { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.nav-in { flex-wrap: wrap; }
+.nav-links { flex: 0 1 auto; max-width: 100%; }
+.nav-in .filters { margin-left: auto; padding: 6px 0; }
