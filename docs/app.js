@@ -6,7 +6,7 @@
   // Warna kabupaten: biru lereng Merapi (Boyolali), oker sawah irigasi (Klaten), ungu tanah liat (Sukoharjo).
   const WARNA_KAB = { Boyolali: '#4f6f8f', Klaten: '#b8862f', Sukoharjo: '#7d5c7b' };
   // Skala persen sawah: dari jerami pucat ke padi hijau tua.
-  const SKALA = [[20, '#f3eed6'], [40, '#dcd596'], [60, '#a7bd67'], [80, '#5f9449'], [101, '#2d6533']];
+  const SKALA = [[20, '#e8f5ee'], [40, '#b5e3c8'], [60, '#6cc497'], [80, '#1f9d68'], [101, '#047857']];
   const nf0 = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
   const nf1 = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nf2 = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -315,7 +315,7 @@
     const v = SP.variabel.find((x) => x.kode === varKec);
     const nilai = SP.kecamatan.map((r) => r[varKec]).sort((a, b) => a - b);
     const q = [0.2, 0.4, 0.6, 0.8].map((p) => nilai[Math.floor(p * (nilai.length - 1))]);
-    const PAL = varKec === 'persen_sawah' ? ['#f3eed6', '#dcd596', '#a7bd67', '#5f9449', '#2d6533'] : ['#f6e4dd', '#ebbaa9', '#da8a74', '#c05b45', '#8c3424'];
+    const PAL = varKec === 'persen_sawah' ? ['#e8f5ee', '#b5e3c8', '#6cc497', '#1f9d68', '#047857'] : ['#f6e4dd', '#ebbaa9', '#da8a74', '#c05b45', '#8c3424'];
     const kelas = (x) => (x <= q[0] ? 0 : x <= q[1] ? 1 : x <= q[2] ? 2 : x <= q[3] ? 3 : 4);
     lyrKecSp.setStyle((f) => {
       const r = byKey[f.properties.kab + '|' + f.properties.nama];
@@ -399,7 +399,7 @@
     });
   }
   function lisaTahun() { const t = String(state.tahun); return { pct: GL.pct[t], kode: GL.lisa[t] }; }
-  function warnaPctSel(p) { return warnaDari([[10, '#f3eed6'], [30, '#dcd596'], [50, '#a7bd67'], [70, '#5f9449'], [101, '#2d6533']], p); }
+  function warnaPctSel(p) { return warnaDari([[10, '#e8f5ee'], [30, '#b5e3c8'], [50, '#6cc497'], [70, '#1f9d68'], [101, '#047857']], p); }
   function initMapLisa() {
     if (mapLisa || !GL) return;
     mapLisa = L.map('map-lisa', { zoomSnap: 0.25, preferCanvas: true, scrollWheelZoom: false });
@@ -435,7 +435,7 @@
       const d0 = SP.gi[String(state.tahun)], hit = new Array(7).fill(0); for (const ch of d0) hit[+ch] += 1;
       lg.replaceChildren(...[1, 2, 3, 0, 4, 5, 6].map((k) => el('span', {}, el('i', { style: `background:${WARNA_GI[k]}` }), `${SP.kode_gi[k]} (${nf0.format(hit[k] * 100)} ha)`)));
     }
-    else lg.replaceChildren(el('span', {}, '% sawah per sel'), ...[['< 10', '#f3eed6'], ['10–30', '#dcd596'], ['30–50', '#a7bd67'], ['50–70', '#5f9449'], ['≥ 70', '#2d6533']].map(([l, c]) => el('span', {}, el('i', { style: `background:${c}` }), l)));
+    else lg.replaceChildren(el('span', {}, '% sawah per sel'), ...[['< 10', '#e8f5ee'], ['10–30', '#b5e3c8'], ['30–50', '#6cc497'], ['50–70', '#1f9d68'], ['≥ 70', '#047857']].map(([l, c]) => el('span', {}, el('i', { style: `background:${c}` }), l)));
   }
   function renderSpasial() {
     if (!GL) return;
@@ -668,7 +668,7 @@
   let map, lyrKec, lyrKab, lyrOverlay, marker;
   const warnaPersen = (p) => (SKALA.find(([b]) => p < b) || SKALA[SKALA.length - 1])[1];
   // Kepadatan (jiwa/km2): pasir ke cokelat tanah; susut proyeksi (ha): merah bata
-  const SKALA_HA = [[250, '#f3eed6'], [500, '#dcd596'], [1000, '#a7bd67'], [1500, '#5f9449'], [1e9, '#2d6533']];
+  const SKALA_HA = [[250, '#e8f5ee'], [500, '#b5e3c8'], [1000, '#6cc497'], [1500, '#1f9d68'], [1e9, '#047857']];
   const LBL_HA = ['< 250', '250–500', '500–1.000', '1.000–1.500', '≥ 1.500'];
   const SKALA_PDD = [[1000, '#f2ece2'], [1500, '#dccab4'], [2000, '#bf9f80'], [3000, '#93705a'], [1e9, '#5e4537']];
   const SKALA_PRJ = [[1, '#f6e4dd'], [2, '#ebbaa9'], [3, '#da8a74'], [5, '#c05b45'], [1e9, '#8c3424']];
@@ -1026,7 +1026,7 @@
   // ---------- model
   function renderModel() {
     const am = D.akurasi_model;
-    const wk = { 'Validasi silang': '#2f6a44', 'Uji transfer': '#7f9a86', Pembanding: '#b9bfb6' };
+    const wk = { 'Validasi silang': '#047857', 'Uji transfer': '#6cc497', Pembanding: '#b9bfb6' };
     chart('c-akurasi', {
       type: 'bar',
       data: { labels: am.map((r) => r.skema), datasets: [{ data: am.map((r) => r.oa), backgroundColor: am.map((r) => wk[r.kelompok]) }] },
@@ -1218,8 +1218,8 @@
           {
             label: 'Luas Sawah (ha)',
             data: totalSawahThn,
-            borderColor: '#2d6533',
-            backgroundColor: '#2d6533',
+            borderColor: '#047857',
+            backgroundColor: '#047857',
             pointRadius: tahunUnik.map((y) => (y === state.thnProj ? 7 : 3)),
             pointBackgroundColor: tahunUnik.map((y) => (y === state.thnProj ? css('--padi') : css('--daun'))),
             yAxisID: 'y',

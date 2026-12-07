@@ -7,19 +7,19 @@
 :root {
   --bg: #ffffff;
   --panel: #ffffff;
-  --ground: #f4f7f3;
-  --ink: #102018;
+  --ground: #f5f8f7;
+  --ink: #0f1f1a;
   --ink-2: #4b5c51;
-  --rule: #d9e1da;
-  --rule-2: #e9eee9;
-  --daun: #1d5a37;
-  --daun-soft: #e4efe7;
-  --pita: #17432b;
-  --pita-ink: #f2f7f1;
-  --pita-2: #b9d3bf;
-  --padi: #c8900e;
-  --padi-soft: #fbf1d7;
-  --ok: #1d5a37; --warn: #a35f00; --bad: #b0412e;
+  --rule: #dfe7e3;
+  --rule-2: #edf2ef;
+  --daun: #047857;
+  --daun-soft: #e6f6ef;
+  --pita: #047857;
+  --pita-ink: #ffffff;
+  --pita-2: #c6f0de;
+  --padi: #f59e0b;
+  --padi-soft: #fef3c7;
+  --ok: #047857; --warn: #a35f00; --bad: #b0412e;
   --tile-filter: opacity(1);
   --font: 'Schibsted Grotesk', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --mono: var(--font);
@@ -28,16 +28,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0c1510; --panel: #0c1510; --ground: #142019; --ink: #e6ede7; --ink-2: #a7b6ab; --rule: #2a3a30; --rule-2: #1c2a22;
-    --daun: #86c79a; --daun-soft: #1a2e22; --pita: #0f2a1b; --pita-ink: #eef5ef; --pita-2: #9cbfa5;
-    --padi: #e7b84a; --padi-soft: #33290f; --ok: #86c79a; --warn: #f0a650; --bad: #ef8a7c;
+    --daun: #34d399; --daun-soft: #10291f; --pita: #064e3b; --pita-ink: #ecfdf5; --pita-2: #a7f3d0;
+    --padi: #fbbf24; --padi-soft: #33290f; --ok: #34d399; --warn: #f0a650; --bad: #ef8a7c;
     --tile-filter: grayscale(.4) invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0c1510; --panel: #0c1510; --ground: #142019; --ink: #e6ede7; --ink-2: #a7b6ab; --rule: #2a3a30; --rule-2: #1c2a22;
-  --daun: #86c79a; --daun-soft: #1a2e22; --pita: #0f2a1b; --pita-ink: #eef5ef; --pita-2: #9cbfa5;
-  --padi: #e7b84a; --padi-soft: #33290f; --ok: #86c79a; --warn: #f0a650; --bad: #ef8a7c;
+  --daun: #34d399; --daun-soft: #10291f; --pita: #064e3b; --pita-ink: #ecfdf5; --pita-2: #a7f3d0;
+  --padi: #fbbf24; --padi-soft: #33290f; --ok: #34d399; --warn: #f0a650; --bad: #ef8a7c;
   --tile-filter: grayscale(.4) invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9);
   color-scheme: dark;
 }
