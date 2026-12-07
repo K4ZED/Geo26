@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 <header class="mast">
@@ -631,6 +631,19 @@
       <div class="kpis kpis-4" id="data-kpi"></div>
       <div class="grid">
         <article class="card span-12">
+          <header class="card-head"><h3>Kode sumber dan data mentah</h3><a class="btn" href="https://drive.google.com/drive/folders/1AqaDXzadH7ERhvtFvlq-7VALb6gQa_Sy">Buka folder Google Drive</a></header>
+          <p class="note">Semua file sumber untuk penilaian ada di folder Google Drive <b>Pengumpulan Terbaru (1 Des 2026)</b>. Folder ini bisa dibuka siapa saja yang punya link.</p>
+          <div class="tbl-wrap bebas"><table class="tbl mini wrap">
+            <thead><tr><th class="l">File di Drive</th><th class="l">Isi</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://drive.google.com/file/d/1CfsRyMxtMNNCJZRhZoHdUn_0WZf6WGIk/view">Source Code Akuisisi Data</a> (.js)</td><td class="l">Skrip Google Earth Engine untuk mengambil dan mengekspor citra Sentinel-2 dan data pendukung</td></tr>
+              <tr><td><a href="https://drive.google.com/drive/folders/1kKyzwu_RzSLo-WgwxH_689WlcfgBjGcx">Source Code Analisis dan Modelling Data</a> (folder)</td><td class="l"><code>03_modeling_proyeksi_sawah.py</code> untuk model dan proyeksi 2026–2030, <code>enrich_bps_populasi.py</code> untuk menggabungkan data penduduk BPS</td></tr>
+              <tr><td><a href="https://drive.google.com/file/d/15T35X_W11Gl70pd_nOHnNGg3-mKzxgtJ/view">batas_kabupaten.zip</a> (±3,1 GB)</td><td class="l">Data spasial hasil ekspor per kabupaten</td></tr>
+            </tbody>
+          </table></div>
+        </article>
+
+        <article class="card span-12">
           <header class="card-head"><h3>Data citra dan spasial dari Google Earth Engine (8 dataset · 47 band)</h3><span class="tag">diambil lewat code.earthengine.google.com</span></header>
           <div class="tbl-wrap bebas"><table class="tbl mini wrap">
             <thead><tr><th>Data</th><th>ID di GEE</th><th>Penyedia</th><th>Resolusi</th><th>Periode dipakai</th><th>Dipakai untuk</th></tr></thead>
@@ -682,19 +695,19 @@
             <li><code>proyeksi_sawah_2026_2030.csv</code> 57 kecamatan × 8 tahun</li>
             <li><code>kualitas_s2_multitahun.csv</code>, <code>quality_gate_s2.csv</code></li>
           </ul>
-          <p class="note">Semua ada di folder <code>3_Output_Dashboard/data_dashboard/</code> beserta <code>KAMUS_DATA.md</code>.</p>
+          <p class="note">Tabel-tabel ini dihasilkan oleh kode di folder Google Drive di atas dan dipakai langsung oleh dashboard ini.</p>
         </article>
       </div>
     </section>
 
-    <footer class="foot"><p><b>Sawah Soloraya</b>: pemetaan sawah Boyolali, Klaten, dan Sukoharjo 2023–2030. Kode dan data hasil olahan ada di <a href="https://github.com/K4ZED/Geo26">github.com/K4ZED/Geo26</a>.</p><p>Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</p></footer>
+    <footer class="foot"><p><b>Sawah Soloraya</b>: pemetaan sawah Boyolali, Klaten, dan Sukoharjo 2023–2030. Semua kode sumber dan data ada di <a href="https://drive.google.com/drive/folders/1AqaDXzadH7ERhvtFvlq-7VALb6gQa_Sy">folder Google Drive pengumpulan (1 Des 2026)</a>.</p><p>Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</p></footer>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="data/data.js?v=36"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>
