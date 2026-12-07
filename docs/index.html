@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <header class="mast">
@@ -23,7 +23,7 @@
       <div><dt>Sawah tahun tanam 2025</dt><dd>71.403 ha</dd></div>
       <div><dt>Moran's I sawah (grid 1 km)</dt><dd>0,694</dd></div>
       <div><dt>Proyeksi susut 2025–2030</dt><dd>−204 ha</dd></div>
-      <div><dt>Akurasi model (uji spasial)</dt><dd>94%</dd></div>
+      <div><dt>Akurasi model (spatial CV)</dt><dd>94%</dd></div>
     </dl>
   </div>
 </header>
@@ -75,10 +75,10 @@
           <a class="btn" href="#spasial">Buka analisis spasial</a>
         </header>
         <div class="sorot-isi">
-          <div><p class="s-angka">0,694</p><p class="s-judul">Moran's I global</p><p class="s-ket">Autokorelasi spasial persen sawah pada 2.294 sel grid 1 km (p = 0,001, 999 permutasi). Nilai mendekati 1 berarti sangat mengelompok.</p></div>
-          <div><p class="s-angka">579 sel</p><p class="s-judul">Sentra sawah (LISA High-High)</p><p class="s-ket">Sekitar 57.900 ha: Klaten 287 sel, Sukoharjo 211 sel, Boyolali 81 sel. Inilah kawasan inti yang paling perlu dilindungi.</p></div>
-          <div><p class="s-angka">70 sel</p><p class="s-judul">Sentra lintas kabupaten</p><p class="s-ket">Sekitar 7.000 ha sentra sawah bersebelahan dengan kabupaten lain (Klaten 36, Sukoharjo 31, Boyolali 3), sehingga perlindungannya perlu dikoordinasikan antarkabupaten.</p></div>
-          <div><p class="s-angka">0,59 vs 0,10</p><p class="s-judul">Efek limpahan di Boyolali</p><p class="s-ket">Kecamatan perbatasan susut 0,59 ha per tahun, kecamatan bagian dalam 0,10 ha. Kepadatan penduduk tetangga (bobot spasial W) berkorelasi 0,49 dengan susut sawah.</p></div>
+          <div><p class="s-angka">0,694</p><p class="s-judul">Moran's I global</p><p class="s-ket">Spatial autocorrelation persen sawah pada 2.294 sel grid 1 km (p = 0,001, 999 permutations). Nilai mendekati 1 berarti sangat mengelompok.</p></div>
+          <div><p class="s-angka">579 sel</p><p class="s-judul">High-High cluster (LISA)</p><p class="s-ket">Sekitar 57.900 ha: Klaten 287 sel, Sukoharjo 211 sel, Boyolali 81 sel. Inilah kawasan inti yang paling perlu dilindungi.</p></div>
+          <div><p class="s-angka">70 sel</p><p class="s-judul">Cross-border cluster</p><p class="s-ket">Sekitar 7.000 ha High-High cluster bersebelahan dengan kabupaten lain (Klaten 36, Sukoharjo 31, Boyolali 3), sehingga perlindungannya perlu dikoordinasikan antarkabupaten.</p></div>
+          <div><p class="s-angka">0,59 vs 0,10</p><p class="s-judul">Spillover effect di Boyolali</p><p class="s-ket">Kecamatan perbatasan susut 0,59 ha per tahun, kecamatan bagian dalam 0,10 ha. Kepadatan penduduk tetangga (spatial weights W) berkorelasi 0,49 dengan susut sawah.</p></div>
         </div>
       </section>
 
@@ -88,7 +88,7 @@
             <h3>Peta luas sawah per kecamatan</h3>
             <div class="map-tools" role="radiogroup" aria-label="Lapisan peta">
               <label><input type="radio" name="layer" value="kec" checked><span>Luas sawah</span></label>
-              <label><input type="radio" name="layer" value="kls"><span>Kelas lahan 20 m</span></label>
+              <label><input type="radio" name="layer" value="kls"><span>Land cover 20 m</span></label>
               <label><input type="radio" name="layer" value="pdd"><span>Kepadatan</span></label>
               <label><input type="radio" name="layer" value="prj"><span>Proyeksi susut</span></label>
               <label><input type="radio" name="layer" value="none"><span>Tanpa warna</span></label>
@@ -100,7 +100,7 @@
             <output class="readout" id="readout" aria-live="off">Arahkan kursor ke peta</output>
           </footer>
           <div class="baca">
-            <p><b>Cara membaca.</b> Makin hijau tua, makin luas sawah di kecamatan itu. Tombol di kanan atas mengganti isi peta: kelas lahan tiap piksel 20 m, kepadatan penduduk, atau proyeksi susut sawah. Arahkan kursor untuk melihat angka, klik untuk memilih kecamatan.</p>
+            <p><b>Cara membaca.</b> Makin hijau tua, makin luas sawah di kecamatan itu. Tombol di kanan atas mengganti isi peta: kelas land cover tiap piksel 20 m, kepadatan penduduk, atau proyeksi susut sawah. Arahkan kursor untuk melihat angka, klik untuk memilih kecamatan.</p>
             <p><b>Artinya.</b> Sawah terkumpul di dataran rendah Klaten, Sukoharjo, dan Boyolali bagian utara dan timur. Bagian barat Boyolali (lereng Merapi dan Merbabu) lebih banyak berisi kebun, hutan, dan tegalan.</p>
           </div>
         </article>
@@ -113,7 +113,7 @@
               <label for="in-lon">Longitude<input id="in-lon" type="text" inputmode="decimal" placeholder="110.6900" autocomplete="off"></label>
               <button type="submit" class="btn">Cek</button>
             </form>
-            <p class="note">Coba <button type="button" class="link" id="contoh">-7.5500, 110.6900</button> atau klik langsung di peta. Hasilnya kelas lahan pada kotak 200 m di sekitar titik, beserta riwayat 2023–2025.</p>
+            <p class="note">Coba <button type="button" class="link" id="contoh">-7.5500, 110.6900</button> atau klik langsung di peta. Hasilnya kelas land cover pada kotak 200 m di sekitar titik, beserta riwayat 2023–2025.</p>
             <p class="error" id="lokasi-error" hidden></p>
             <div id="hasil-lokasi" class="hasil" hidden></div>
           </article>
@@ -125,11 +125,11 @@
           </article>
 
           <article class="card c-komposisi">
-            <header class="card-head"><h3>Tutupan lahan <span class="dim" id="note-komposisi"></span></h3></header>
-            <div class="stackbar" id="stackbar" role="img" aria-label="Komposisi tutupan lahan"></div>
+            <header class="card-head"><h3>Land cover <span class="dim" id="note-komposisi"></span></h3></header>
+            <div class="stackbar" id="stackbar" role="img" aria-label="Komposisi land cover"></div>
             <table class="tbl kelas-tbl" id="tbl-komposisi"></table>
             <div class="baca">
-              <p><b>Cara membaca.</b> Batang berwarna = seluruh wilayah (100%). Panjang tiap warna = porsi kelas lahan itu. Klik baris tabel untuk menyorot kelas itu di peta.</p>
+              <p><b>Cara membaca.</b> Batang berwarna = seluruh wilayah (100%). Panjang tiap warna = porsi kelas land cover itu. Klik baris tabel untuk menyorot kelas itu di peta.</p>
               <p><b>Artinya.</b> Sawah menempati sekitar sepertiga wilayah tiga kabupaten. Kelas terluas adalah vegetasi pohon: pekarangan, kebun campuran, dan hutan di lereng.</p>
             </div>
           </article>
@@ -161,7 +161,7 @@
             <div><dt>Piksel 20 m</dt><dd>Kotak terkecil di citra, 20 × 20 m = 0,04 ha. Luas sawah = jumlah piksel sawah × 0,04 ha.</dd></div>
             <div><dt>Sentinel-2</dt><dd>Satelit pengamat bumi milik ESA yang memotret wilayah yang sama kira-kira tiap 5 hari.</dd></div>
             <div><dt>Musim tanam (MT)</dt><dd>MT1 Nov–Feb (hujan), MT2 Mar–Jun, MT3 Jul–Okt (kemarau). Citra digabung per musim.</dd></div>
-            <div><dt>Random Forest</dt><dd>Model pembelajaran mesin yang menebak kelas lahan tiap piksel dari ratusan pohon keputusan.</dd></div>
+            <div><dt>Random Forest</dt><dd>Model machine learning yang menebak kelas land cover tiap piksel dari ratusan decision tree.</dd></div>
             <div><dt>Indeks pertanaman (IP)</dt><dd>Berapa kali sawah dipanen dalam setahun. IP 2 = rata-rata dua kali panen.</dd></div>
             <div><dt>OA dan Kappa</dt><dd>Ukuran ketepatan model. OA = persen piksel uji yang tertebak benar; Kappa = ketepatan setelah dikurangi peluang tebakan acak.</dd></div>
             <div><dt>Moran's I dan LISA</dt><dd>Ukuran apakah sawah mengumpul di satu tempat. Mendekati 1 = mengumpul; LISA menunjukkan di mana kumpulannya.</dd></div>
@@ -217,7 +217,7 @@
             <li><b>Selisih.</b> Selisih (ha) = sawah model − sawah BPS; selisih (%) = selisih ÷ sawah BPS × 100.</li>
             <li><b>Indeks pertanaman (IP) implisit.</b> IP = luas panen padi BPS tahun berjalan ÷ luas sawah model. Sawah irigasi Jawa ditanam 2–3 kali setahun, jadi IP wajar 1,5–3. Ini cek yang tidak bergantung pada angka sawah BPS lama.</li>
             <li><b>Quality gate.</b> Pemeriksaan terakhir dengan 4 syarat sebelum hasil dipakai di dashboard (dijelaskan di kartu di bawah).</li>
-            <li><b>Akurasi piksel.</b> Diuji terpisah dengan validasi silang blok spasial 5 km (halaman Akurasi Model).</li>
+            <li><b>Akurasi piksel.</b> Diuji terpisah dengan spatial block cross-validation 5 km (halaman Akurasi Model).</li>
           </ol>
           <div class="angka-row" id="val-ringkas"></div>
         </article>
@@ -264,7 +264,7 @@
             <p class="kpi-val"><span id="proj-ha">0</span><small>ha sawah</small></p>
             <p class="kpi-ket" id="proj-kalimat"></p>
           </div>
-          <p class="sr" id="lead-proyeksi">Faktor penyusutan, efek limpahan, dan proyeksi sawah sampai 2030.</p>
+          <p class="sr" id="lead-proyeksi">Faktor penyusutan, spillover effect, dan proyeksi sawah sampai 2030.</p>
         </article>
         <article class="card span-8">
           <header class="card-head"><h3 id="judul-proyeksi">Proyeksi luas sawah 2023–2030</h3></header>
@@ -284,10 +284,10 @@
           <header class="card-head"><h3>Cara proyeksi 2026–2030</h3></header>
           <div class="kolom">
             <ol class="langkah">
-              <li><b>Data dasar.</b> Untuk tiap kecamatan (57) dipakai luas sawah dan lahan terbangun hasil peta 2023–2025 serta jumlah penduduk dan kepadatan BPS 2023–2025.</li>
+              <li><b>Data dasar.</b> Untuk tiap kecamatan (57) dipakai luas sawah dan built-up area hasil peta 2023–2025 serta jumlah penduduk dan kepadatan BPS 2023–2025.</li>
               <li><b>Kepadatan penduduk.</b> Dilanjutkan secara linear dengan kenaikan tahunan rata-rata 2023–2025 kecamatan itu.</li>
               <li><b>Lahan terbangun baru.</b> Tambahan tiap tahun diperkirakan dari faktor pendorong (ekspansi bangunan, kepadatan, efek tetangga), dan naik perlahan dari tahun ke tahun.</li>
-              <li><b>Sawah yang hilang.</b> Mengikuti tambahan lahan terbangun: setiap 1 ha lahan terbangun baru mengurangi sekitar 1,18 ha sawah.</li>
+              <li><b>Sawah yang hilang.</b> Mengikuti tambahan built-up area: setiap 1 ha built-up area baru mengurangi sekitar 1,18 ha sawah.</li>
               <li><b>Agregasi.</b> Hasil per kecamatan dijumlah menjadi angka kabupaten dan tiga kabupaten.</li>
             </ol>
             <div>
@@ -301,13 +301,13 @@
           <div class="alih-ringkas" id="alih-ringkas"></div>
           <div class="chart alih"><canvas id="c-alih"></canvas></div>
           <div class="baca">
-            <p><b>Cara membaca.</b> Tiap batang = luas lahan yang pada 2023 berkelas tertentu dan pada 2025 sudah menjadi lahan terbangun. Klik batang untuk memilih kabupaten.</p>
+            <p><b>Cara membaca.</b> Tiap batang = luas lahan yang pada 2023 berkelas tertentu dan pada 2025 sudah menjadi built-up area. Klik batang untuk memilih kabupaten.</p>
             <p><b>Artinya.</b> Hanya perubahan yang bertahan sampai 2025 yang dihitung, jadi angka ini sengaja hati-hati dan cenderung di bawah kenyataan. Di tiga kabupaten, sekitar dua pertiga bangunan baru (76 ha) muncul di vegetasi pohon dan tegalan; sepertiganya (34 ha) berasal dari sawah.</p>
           </div>
         </article>
         <article class="card span-6">
           <header class="card-head"><h3>Faktor pendorong penyusutan</h3></header>
-          <p class="note">Kontribusi Random Forest; merah = signifikan pada regresi spasial (p &lt; 0,05). Data: luas sawah dan lahan terbangun dari peta klasifikasi + penduduk BPS per kecamatan.</p>
+          <p class="note">Kontribusi Random Forest; merah = signifikan pada spatial regression (p &lt; 0,05). Data: luas sawah dan built-up area dari peta klasifikasi + penduduk BPS per kecamatan.</p>
           <div class="chart faktor"><canvas id="c-faktor"></canvas></div>
           <div class="baca">
             <p><b>Cara membaca.</b> Panjang batang = seberapa besar faktor itu membantu model menebak susut sawah di suatu kecamatan. Batang merah = pengaruhnya signifikan secara statistik (p &lt; 0,05). Arahkan kursor untuk melihat koefisien β dan p-value.</p>
@@ -315,63 +315,63 @@
           </div>
         </article>
         <article class="card span-6">
-          <header class="card-head"><h3 id="judul-matriks">Matriks perubahan (ha)</h3></header>
+          <header class="card-head"><h3 id="judul-matriks">Change matrix (ha)</h3></header>
           <div class="tbl-wrap"><table class="tbl matrix" id="tbl-matriks"></table></div>
           <div class="baca">
-            <p><b>Cara membaca.</b> Baris = kelas lahan pada 2023, kolom = kelas pada 2025. Angka di diagonal = luas yang tidak berubah; angka di luar diagonal = luas yang berpindah kelas.</p>
-            <p><b>Artinya.</b> Hampir semua lahan tetap di kelasnya. Perubahan hanya diizinkan menuju lahan terbangun, karena bangunan jarang kembali menjadi sawah. Perubahan musiman (misalnya sawah yang sedang bera) tidak dihitung sebagai alih fungsi.</p>
+            <p><b>Cara membaca.</b> Baris = kelas land cover pada 2023, kolom = kelas pada 2025. Angka di diagonal = luas yang tidak berubah; angka di luar diagonal = luas yang berpindah kelas.</p>
+            <p><b>Artinya.</b> Hampir semua lahan tetap di kelasnya. Perubahan hanya diizinkan menuju built-up area, karena bangunan jarang kembali menjadi sawah. Perubahan musiman (misalnya sawah yang sedang bera) tidak dihitung sebagai alih fungsi.</p>
           </div>
         </article>
         <article class="card span-6">
-          <header class="card-head"><h3>Efek limpahan spasial antar kabupaten</h3></header>
-          <p class="note">Apakah kepadatan dan lahan terbangun di wilayah tetangga mempercepat susut sawah di kecamatan perbatasan.</p>
+          <header class="card-head"><h3>Spatial spillover effect antarkabupaten</h3></header>
+          <p class="note">Apakah kepadatan dan built-up area di wilayah tetangga mempercepat susut sawah di kecamatan perbatasan.</p>
           <div class="tbl-wrap"><table class="tbl" id="tbl-spillover"></table></div>
           <div class="baca">
             <p><b>Cara membaca.</b> Korelasi mendekati 1 = hubungan kuat. Dua kolom terakhir membandingkan rata-rata susut sawah per tahun di kecamatan yang berbatasan dengan kabupaten lain dan di kecamatan bagian dalam.</p>
-            <p><b>Artinya.</b> Efek limpahan paling jelas di Boyolali: kecamatan perbatasan menyusut sekitar 0,59 ha per tahun, sedangkan kecamatan bagian dalam hanya 0,10 ha. Di Sukoharjo angkanya hampir sama (0,66 dan 0,64 ha), jadi tekanannya merata di seluruh kabupaten, tidak hanya di perbatasan.</p>
+            <p><b>Artinya.</b> Spillover effect paling jelas di Boyolali: kecamatan perbatasan menyusut sekitar 0,59 ha per tahun, sedangkan kecamatan bagian dalam hanya 0,10 ha. Di Sukoharjo angkanya hampir sama (0,66 dan 0,64 ha), jadi tekanannya merata di seluruh kabupaten, tidak hanya di perbatasan.</p>
           </div>
         </article>
       </div>
     </section>
 
     <!-- ===================== ANALISIS SPASIAL ===================== -->
-    <section class="view" id="hal-spasial" data-judul="Analisis spasial: pola dan klaster sawah">
-      <h2 class="sek-judul">Analisis spasial: pola dan klaster sawah</h2>
-      <div class="pengantar"><p><b>Apakah sawah mengumpul di tempat tertentu, dan di mana pusatnya?</b> Wilayah dibagi menjadi kotak 1 × 1 km (100 ha). Untuk setiap kotak dihitung persen sawahnya, lalu dibandingkan dengan kotak-kotak di sekitarnya.</p><p class="cara">Peta pertama memakai kotak 1 km; peta kedua memakai batas kecamatan. Ganti variabel di peta kedua untuk melihat pola kepadatan penduduk, lahan terbangun baru, atau proyeksi susut.</p></div>
+    <section class="view" id="hal-spasial" data-judul="Analisis spasial: pola dan cluster sawah">
+      <h2 class="sek-judul">Analisis spasial: pola dan cluster sawah</h2>
+      <div class="pengantar"><p><b>Apakah sawah mengumpul di tempat tertentu, dan di mana pusatnya?</b> Wilayah dibagi menjadi kotak 1 × 1 km (100 ha). Untuk setiap kotak dihitung persen sawahnya, lalu dibandingkan dengan kotak-kotak di sekitarnya.</p><p class="cara">Peta pertama memakai kotak 1 km; peta kedua memakai batas kecamatan. Ganti variabel di peta kedua untuk melihat pola kepadatan penduduk, built-up area baru, atau proyeksi susut.</p></div>
       <div class="kpis kpis-4" id="spasial-kpi"></div>
       <div class="grid">
         <article class="card span-8 c-maplisa">
           <header class="card-head">
-            <h3 id="judul-lisa">Peta klaster LISA, grid 1 km</h3>
+            <h3 id="judul-lisa">Peta LISA cluster, grid 1 km</h3>
             <div class="map-tools" role="radiogroup" aria-label="Lapisan peta spasial">
-              <label><input type="radio" name="lapis-lisa" value="lisa" checked><span>Klaster LISA</span></label>
+              <label><input type="radio" name="lapis-lisa" value="lisa" checked><span>LISA cluster</span></label>
               <label><input type="radio" name="lapis-lisa" value="gi"><span>Hotspot Gi*</span></label>
               <label><input type="radio" name="lapis-lisa" value="pct"><span>% sawah per sel</span></label>
             </div>
           </header>
-          <div id="map-lisa" aria-label="Peta klaster LISA sawah grid 1 km"></div>
+          <div id="map-lisa" aria-label="Peta LISA cluster sawah grid 1 km"></div>
           <footer class="map-foot"><div class="map-legend" id="legend-lisa"></div><span class="readout">1 sel = 1 km × 1 km = 100 ha</span></footer>
           <div class="baca">
-            <p><b>Cara membaca.</b> Merah (HH) = kotak bersawah banyak yang dikelilingi kotak bersawah banyak: sentra sawah. Biru tua (LL) = kawasan non-sawah. Abu-abu = polanya tidak berbeda dari acak.</p>
-            <p><b>Artinya.</b> Sentra sawah membentang dari Klaten ke Sukoharjo dan melewati batas kabupaten. Melindungi sawah karena itu perlu kerja sama antar kabupaten, bukan hanya per kabupaten.</p>
+            <p><b>Cara membaca.</b> Merah (HH) = kotak bersawah banyak yang dikelilingi kotak bersawah banyak: High-High cluster. Biru tua (LL) = kawasan non-sawah. Abu-abu = not significant (tidak berbeda dari acak).</p>
+            <p><b>Artinya.</b> High-High cluster membentang dari Klaten ke Sukoharjo dan melewati batas kabupaten. Melindungi sawah karena itu perlu kerja sama antar kabupaten, bukan hanya per kabupaten.</p>
           </div>
         </article>
         <article class="card span-4">
-          <header class="card-head"><h3>Arti tiap klaster</h3></header>
+          <header class="card-head"><h3>Arti tiap cluster</h3></header>
           <ul class="klaster" id="arti-klaster"></ul>
         </article>
 
         <article class="card span-6">
-          <header class="card-head"><h3>Diagram sebar Moran</h3></header>
+          <header class="card-head"><h3>Moran scatterplot</h3></header>
           <p class="note"><b>Cara membaca.</b> Tiap titik = satu kotak 1 km. Makin ke kanan, makin banyak sawahnya; makin ke atas, makin banyak sawah di kotak tetangganya. Garis yang miring naik berarti sawah cenderung bertetangga dengan sawah.</p>
           <p class="note" id="ket-moran"></p>
           <div class="chart tinggi-moran"><canvas id="c-moran"></canvas></div>
         </article>
         <article class="card span-6">
-          <header class="card-head"><h3>Luas tiap klaster per kabupaten (ha)</h3></header>
+          <header class="card-head"><h3>Luas tiap cluster per kabupaten (ha)</h3></header>
           <div class="chart tinggi-moran"><canvas id="c-lisa-kab"></canvas></div>
           <div class="tbl-wrap"><table class="tbl mini" id="tbl-lisa-kab"></table></div>
-          <p class="note"><b>Artinya.</b> Klaten dan Sukoharjo memiliki sentra sawah (HH) paling luas. Boyolali didominasi kawasan non-sawah (LL) di lereng gunung di bagian barat.</p>
+          <p class="note"><b>Artinya.</b> Klaten dan Sukoharjo memiliki High-High cluster (HH) paling luas. Boyolali didominasi kawasan non-sawah (LL) di lereng gunung di bagian barat.</p>
         </article>
 
         <article class="card span-12">
@@ -381,7 +381,7 @@
               <select id="sel-var-kec" class="pilih-kecil"></select>
               <div class="map-tools" role="radiogroup" aria-label="Tampilan peta kecamatan">
                 <label><input type="radio" name="mode-kec" value="nilai" checked><span>Nilai</span></label>
-                <label><input type="radio" name="mode-kec" value="lisa"><span>Klaster LISA</span></label>
+                <label><input type="radio" name="mode-kec" value="lisa"><span>LISA cluster</span></label>
               </div>
             </div>
           </header>
@@ -391,7 +391,7 @@
               <div class="map-legend" id="legend-kec-spasial"></div>
             </div>
             <div class="kec-info">
-              <p class="note">Bobot Queen antar 57 kecamatan (rata-rata <span id="rata-tetangga">5</span> tetangga), 999 permutasi. Klik baris untuk menampilkan variabelnya di peta.</p>
+              <p class="note">Queen contiguity weights antar 57 kecamatan (rata-rata <span id="rata-tetangga">5</span> tetangga), 999 permutations. Klik baris untuk menampilkan variabelnya di peta.</p>
               <div class="tbl-wrap bebas"><table class="tbl mini" id="tbl-moran-var"></table></div>
               <h4 class="sub">Moran bivariat: apakah faktor di satu kecamatan berkaitan dengan susut sawah di tetangganya?</h4>
               <div class="tbl-wrap bebas"><table class="tbl mini wrap" id="tbl-bivariat"></table></div>
@@ -416,20 +416,20 @@
           <div class="kolom">
             <ol class="langkah">
               <li><b>Grid 1 km.</b> Peta klasifikasi 20 m dibagi menjadi sel 1 km × 1 km (2.500 piksel per sel). Nilai tiap sel = persen piksel sawah. Sel dipakai bila minimal separuh pikselnya berisi data, sehingga diperoleh 2.294 sel.</li>
-              <li><b>Bobot ketetanggaan.</b> Queen contiguity: sel bertetangga bila bersinggungan sisi atau sudut (maksimal 8 tetangga). Bobot dinormalisasi per baris sehingga lag spasial = rata-rata persen sawah sel tetangga.</li>
-              <li><b>Moran's I global.</b> Mengukur apakah sel yang banyak sawahnya cenderung berdekatan. Nilai mendekati +1 = mengelompok, 0 = acak, −1 = berselang-seling. Signifikansi diuji dengan 999 permutasi acak.</li>
-              <li><b>LISA (Local Moran).</b> Dihitung untuk tiap sel, juga dengan 999 permutasi. Sel dengan p &lt; 0,05 diberi kelas HH, LL, LH, atau HL; sisanya tidak signifikan.</li>
-              <li><b>Lintas kabupaten.</b> Sel HH yang tetangganya berada di kabupaten lain dihitung terpisah untuk melihat sentra sawah yang melewati batas administrasi.</li>
+              <li><b>Spatial weights.</b> Queen contiguity: sel bertetangga bila bersinggungan sisi atau sudut (maksimal 8 tetangga). Weights di-row-standardize sehingga lag spasial = rata-rata persen sawah sel tetangga.</li>
+              <li><b>Moran's I global.</b> Mengukur apakah sel yang banyak sawahnya cenderung berdekatan. Nilai mendekati +1 = mengelompok, 0 = acak, −1 = berselang-seling. Signifikansi diuji dengan 999 random permutations.</li>
+              <li><b>LISA (Local Moran).</b> Dihitung untuk tiap sel, juga dengan 999 permutations. Sel dengan p &lt; 0,05 diberi kelas HH, LL, LH, atau HL; sisanya tidak signifikan.</li>
+              <li><b>Lintas kabupaten.</b> Sel HH yang tetangganya berada di kabupaten lain dihitung terpisah untuk melihat High-High cluster yang melewati batas administrasi.</li>
               <li><b>Hotspot Getis-Ord Gi*.</b> Membandingkan jumlah persen sawah sel dan tetangganya dengan rata-rata seluruh wilayah. Z positif signifikan = hotspot (konsentrasi sawah), negatif = coldspot. Diberi tingkat kepercayaan 90/95/99%.</li>
-              <li><b>Tingkat kecamatan.</b> Moran's I dan LISA dihitung untuk persen sawah, kepadatan penduduk, tambahan lahan terbangun, dan proyeksi susut, dengan bobot Queen antar kecamatan. Moran bivariat menguji hubungan suatu faktor dengan susut sawah di kecamatan tetangga.</li>
+              <li><b>Tingkat kecamatan.</b> Moran's I dan LISA dihitung untuk persen sawah, kepadatan penduduk, tambahan built-up area, dan proyeksi susut, dengan Queen contiguity weights antar kecamatan. Moran bivariat menguji hubungan suatu faktor dengan susut sawah di kecamatan tetangga.</li>
               <li><b>Korelogram dan gradien jarak.</b> Moran's I dihitung ulang untuk cincin jarak 1–15 km antar pusat sel, dan persen sawah dirata-rata per jarak 2 km dari pusat Kota Surakarta.</li>
             </ol>
             <div>
               <h4 class="sub">Kaitan dengan analisis lain</h4>
               <ul class="plain">
-                <li>Klaster HH menunjukkan sentra sawah yang perlu dijaga dari alih fungsi.</li>
+                <li>Cluster HH menunjukkan konsentrasi sawah yang perlu dijaga dari alih fungsi.</li>
                 <li>Sel LH (sawah sedikit di tengah sawah banyak) adalah titik di mana lahan non-sawah sudah masuk ke kawasan sawah.</li>
-                <li>Analisis faktor (halaman Perubahan &amp; Proyeksi) memakai pendekatan spasial yang sama di tingkat kecamatan: bobot tetangga untuk menghitung efek limpahan kepadatan dan lahan terbangun.</li>
+                <li>Analisis faktor (halaman Perubahan &amp; Proyeksi) memakai pendekatan spasial yang sama di tingkat kecamatan: spatial weights untuk menghitung spillover effect kepadatan dan built-up area.</li>
               </ul>
               <div class="angka-row" id="spasial-angka"></div>
             </div>
@@ -441,16 +441,16 @@
     <!-- ===================== MODEL ===================== -->
     <section class="view" id="hal-model" data-judul="Akurasi model">
       <h2 class="sek-judul">Akurasi model</h2>
-      <div class="pengantar"><p><b>Seberapa sering model menebak kelas lahan dengan benar?</b> Model diuji pada titik yang tidak dipakai saat melatih, dan titik uji dijauhkan minimal satu blok 5 km dari titik latih supaya tidak sekadar menghafal lokasi.</p><p class="cara">Catatan penting: akurasi diukur terhadap label yang dibuat dari ESA WorldCover dan aturan fenologi padi, belum terhadap survei lapangan.</p></div>
+      <div class="pengantar"><p><b>Seberapa sering model menebak kelas land cover dengan benar?</b> Model diuji pada titik yang tidak dipakai saat melatih, dan titik uji dijauhkan minimal satu blok 5 km dari training points supaya tidak sekadar menghafal lokasi.</p><p class="cara">Catatan penting: akurasi diukur terhadap label yang dibuat dari ESA WorldCover dan aturan fenologi padi, belum terhadap survei lapangan.</p></div>
       <div class="grid">
         <article class="card span-12 terpilih">
           <div class="terpilih-isi">
             <div>
               <span class="kpi-lbl">Model terpilih untuk klasifikasi lahan</span>
               <h3 class="terpilih-nama">Random Forest</h3>
-              <p class="kpi-ket">300 pohon · 38 fitur citra Sentinel-2 · <code>class_weight='balanced'</code> · scikit-learn</p>
+              <p class="kpi-ket">300 trees · 38 feature citra Sentinel-2 · <code>class_weight='balanced'</code> · scikit-learn</p>
               <ul class="alasan">
-                <li>Akurasi tertinggi: OA <b id="mt-oa">0,945</b> dan Kappa <b id="mt-kappa">0,931</b> pada validasi silang blok spasial 5 km.</li>
+                <li>Akurasi tertinggi: OA <b id="mt-oa">0,945</b> dan Kappa <b id="mt-kappa">0,931</b> pada spatial block cross-validation 5 km.</li>
                 <li>Jauh di atas model pembanding yang hanya memakai koordinat (kNN <b id="mt-knn">0,537</b>, indicator kriging <b id="mt-krig">0,511</b>), jadi informasi citra yang membuat peta akurat.</li>
                 <li>Stabil saat diuji di kabupaten dan tahun yang tidak ikut dilatih (OA <b id="mt-transfer">0,89–0,95</b>).</li>
                 <li>Memberi probabilitas per kelas, yang dipakai untuk peta konsisten tiga tahun dan nilai keyakinan.</li>
@@ -462,10 +462,10 @@
         <article class="card span-12">
           <header class="card-head"><h3>Metrik evaluasi yang dipilih dan alasannya</h3></header>
           <div class="tbl-wrap bebas"><table class="tbl mini wrap metrik" id="tbl-metrik"></table></div>
-          <p class="note">Akurasi piksel dihitung dengan spatial block CV 5 km. CV acak memberi OA <span id="m-acak">0,951</span>, sedikit lebih tinggi karena titik latih dan uji bisa bertetangga, jadi angka spatial CV yang dilaporkan sebagai akurasi utama.</p>
+          <p class="note">Akurasi piksel dihitung dengan spatial block CV 5 km. CV acak memberi OA <span id="m-acak">0,951</span>, sedikit lebih tinggi karena training points dan test points bisa bertetangga, jadi angka spatial CV yang dilaporkan sebagai akurasi utama.</p>
         </article>
         <article class="card span-6">
-          <header class="card-head"><h3>Akurasi keseluruhan (OA) per skema uji</h3></header>
+          <header class="card-head"><h3>Overall Accuracy (OA) per skema uji</h3></header>
           <div class="chart tall"><canvas id="c-akurasi"></canvas></div>
           <div class="baca">
             <p><b>Cara membaca.</b> OA = persen titik uji yang tertebak benar (1 = semuanya benar). Tiap batang adalah satu cara menguji model.</p>
@@ -485,10 +485,10 @@
         <article class="card span-6 prose">
           <header class="card-head"><h3>Alur pengolahan</h3></header>
           <ol class="steps">
-            <li><b>Google Earth Engine.</b> Sentinel-2 L2A, awan dimasking Cloud Score+. Komposit median tiga musim (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, label WorldCover, ditambah 5 band faktor urbanisasi &amp; penduduk: 47 band per kabupaten per tahun.</li>
-            <li><b>Preprocessing.</b> Pembersihan, label sawah dari fenologi padi tiga tahun yang dikalibrasi ke luas sawah BPS, lalu 13.500 titik latih.</li>
+            <li><b>Google Earth Engine.</b> Sentinel-2 L2A, cloud di-masking Cloud Score+. Komposit median tiga musim (MT1 Nov–Feb, MT2 Mar–Jun, MT3 Jul–Okt), frekuensi genangan, persentil NDVI/LSWI, DEM, label WorldCover, ditambah 5 band faktor urbanisasi &amp; penduduk: 47 band per kabupaten per tahun.</li>
+            <li><b>Preprocessing.</b> Pembersihan, label sawah dari fenologi padi tiga tahun yang dikalibrasi ke luas sawah BPS, lalu 13.500 training points.</li>
             <li><b>Model.</b> Random Forest; CV acak, spatial block CV, uji antar kabupaten dan antar tahun, pembanding kNN dan kriging.</li>
-            <li><b>Peta akhir.</b> Rata-rata probabilitas tiga tahun; perubahan hanya ke lahan terbangun. Luas = jumlah piksel × 0,04 ha.</li>
+            <li><b>Peta akhir.</b> Rata-rata probabilitas tiga tahun; perubahan hanya ke built-up area. Luas = jumlah piksel × 0,04 ha.</li>
           </ol>
         </article>
         <article class="card span-6 prose">
@@ -527,7 +527,7 @@
             <dl class="spek">
               <dt>Citra</dt><dd>Sentinel-2 Level-2A (<code>COPERNICUS/S2_SR_HARMONIZED</code>), resolusi diekspor 20 m</dd>
               <dt>Periode</dt><dd>Tahun tanam 2023, 2024, 2025; satu tahun tanam = 1 November tahun sebelumnya sampai 31 Oktober</dd>
-              <dt>Masking awan</dt><dd>Cloud Score+ (<code>cs_cdf</code> ≥ 0,6): piksel berawan dan bayangan dibuang</dd>
+              <dt>Cloud masking</dt><dd>Cloud Score+ (<code>cs_cdf</code> ≥ 0,6): piksel berawan dan bayangan dibuang</dd>
               <dt>Komposit musim</dt><dd>Median per musim tanam: MT1 Nov–Feb (hujan), MT2 Mar–Jun, MT3 Jul–Okt (kemarau); celah diisi median setahun</dd>
               <dt>Wilayah</dt><dd>Batas kabupaten geoBoundaries ADM2: Boyolali, Klaten, Sukoharjo</dd>
               <dt>Ekspor</dt><dd>9 GeoTIFF 47-band (3 kabupaten × 3 tahun), EPSG:32749 (UTM 49S), nodata −9999, plus <code>batas_kabupaten.geojson</code></dd>
@@ -537,12 +537,12 @@
               <table class="tbl mini">
                 <thead><tr><th>Kelompok</th><th>Band</th><th>Jumlah</th></tr></thead>
                 <tbody>
-                  <tr><td>Reflektan per musim</td><td class="l">B2, B3, B4, B8, B11, B12 × MT1–MT3</td><td>18</td></tr>
+                  <tr><td>Reflectance per musim</td><td class="l">B2, B3, B4, B8, B11, B12 × MT1–MT3</td><td>18</td></tr>
                   <tr><td>Indeks per musim</td><td class="l">NDVI, LSWI, NDWI, NDBI × MT1–MT3</td><td>12</td></tr>
                   <tr><td>Jumlah pengamatan</td><td class="l">nobs MT1–MT3, nobs setahun</td><td>4</td></tr>
                   <tr><td>Frekuensi genangan</td><td class="l">flood_n: jumlah citra dengan LSWI + 0,05 ≥ NDVI</td><td>1</td></tr>
                   <tr><td>Persentil setahun</td><td class="l">NDVI p10, p90; LSWI p10, p90</td><td>4</td></tr>
-                  <tr><td>Topografi</td><td class="l">ketinggian, lereng (Copernicus DEM GLO-30)</td><td>2</td></tr>
+                  <tr><td>Topografi</td><td class="l">elevation, slope (Copernicus DEM GLO-30)</td><td>2</td></tr>
                   <tr><td>Label awal</td><td class="l">ESA WorldCover 2021 (v200) dikelompokkan ke 5 kelas</td><td>1</td></tr>
                   <tr><td>Faktor urbanisasi &amp; penduduk</td><td class="l">pop_dens (WorldPop), ghsl_built (GHSL), dist_built, ntl (VIIRS), ndbi_year</td><td>5</td></tr>
                 </tbody>
@@ -553,13 +553,13 @@
         </article>
 
         <article class="card span-6 tahap" id="tahap-2">
-          <header class="card-head"><h3>2 · Preprocessing dan pelabelan</h3><span class="tag">01_preprocessing_s2.ipynb</span></header>
+          <header class="card-head"><h3>2 · Preprocessing dan labeling</h3><span class="tag">01_preprocessing_s2.ipynb</span></header>
           <dl class="spek">
-            <dt>Pembersihan</dt><dd>Nilai −9999 jadi kosong, cek jumlah band dan kesamaan grid antar tahun, buang piksel di luar batas dan reflektan tidak wajar</dd>
-            <dt>Label WorldCover</dt><dd>80 → Air · 40, 90 → lahan pertanian · 10, 20, 30 → vegetasi · 50, 60 → lahan terbangun</dd>
+            <dt>Pembersihan</dt><dd>Nilai −9999 jadi kosong, cek jumlah band dan kesamaan grid antar tahun, buang piksel di luar batas dan reflectance tidak wajar</dd>
+            <dt>Label WorldCover</dt><dd>80 → Air · 40, 90 → lahan pertanian · 10, 20, 30 → vegetasi · 50, 60 → built-up area</dd>
             <dt>Aturan sawah</dt><dd>Fenologi padi 3 tahun digabung: lereng &lt; 5°, NDVI p90 &gt; 0,6 (pernah hijau lebat), NDVI p10 &lt; 0,35 (pernah terbuka/tergenang), amplitudo NDVI &gt; 0,2 (lahan pertanian) atau &gt; 0,45 (vegetasi); atau tergenang ≥ 2 kali dan NDVI p90 &gt; 0,6</dd>
             <dt>Tegalan</dt><dd>Lahan pertanian non-sawah, atau vegetasi musiman (amplitudo &gt; 0,4 dan NDVI p10 &lt; 0,4)</dd>
-            <dt>Kalibrasi</dt><dd>27 kombinasi ambang (lereng 3/5/8°, p10 0,30/0,35/0,40, amplitudo 0,40/0,45/0,50) diuji terhadap luas sawah BPS; terpilih MAPE 8,6%, dicek leave-one-kabupaten-out</dd>
+            <dt>Kalibrasi</dt><dd>27 kombinasi threshold (slope 3/5/8°, p10 0,30/0,35/0,40, amplitudo 0,40/0,45/0,50) diuji terhadap luas sawah BPS; terpilih MAPE 8,6%, dicek leave-one-kabupaten-out</dd>
             <dt>Sampel latih</dt><dd>300 titik per kelas per kabupaten per tahun = <b>13.500 titik</b> (2.700 per kelas)</dd>
           </dl>
         </article>
@@ -567,9 +567,9 @@
         <article class="card span-6 tahap" id="tahap-3">
           <header class="card-head"><h3>3 · Variabel x dan y</h3></header>
           <dl class="spek">
-            <dt>y (target)</dt><dd><b>Kelas tutupan lahan per piksel 20 m</b>: Air, Sawah, Tegalan/ladang, Vegetasi pohon, Lahan terbangun. Luas sawah bukan diprediksi langsung, melainkan dihitung dari jumlah piksel Sawah × 0,04 ha.</dd>
-            <dt>x (prediktor)</dt><dd><b>38 fitur</b>: 18 reflektan musiman, 12 indeks musiman, LSWI p10 dan p90, NDVI maks, NDVI min, amplitudo NDVI, NDVI maks tetangga 5×5, ketinggian, lereng</dd>
-            <dt>Sengaja dibuang</dt><dd>4 band jumlah pengamatan (ukuran kualitas data) dan 6 fitur pembentuk label (flood_n, frekuensi genangan, genangan tetangga, NDVI p10, NDVI p90, rentang NDVI) supaya model tidak menyalin aturan label</dd>
+            <dt>y (target)</dt><dd><b>Kelas land cover per piksel 20 m</b>: Air, Sawah, Tegalan/ladang, Vegetasi pohon, Lahan terbangun. Luas sawah bukan diprediksi langsung, melainkan dihitung dari jumlah piksel Sawah × 0,04 ha.</dd>
+            <dt>x (prediktor)</dt><dd><b>38 feature</b>: 18 seasonal reflectance, 12 indeks musiman, LSWI p10 dan p90, NDVI maks, NDVI min, amplitudo NDVI, NDVI maks tetangga 5×5, elevation, slope</dd>
+            <dt>Sengaja dibuang</dt><dd>4 band jumlah pengamatan (ukuran kualitas data) dan 6 feature pembentuk label (flood_n, frekuensi genangan, genangan tetangga, NDVI p10, NDVI p90, rentang NDVI) supaya model tidak menyalin aturan label</dd>
           </dl>
           <h4 class="sub">10 variabel x paling berpengaruh (MDI Random Forest)</h4>
           <ul class="bars" id="alur-importance"></ul>
@@ -579,7 +579,7 @@
           <header class="card-head"><h3>4 · Model Random Forest</h3><span class="tag">02_processing_s2.ipynb</span></header>
           <dl class="spek">
             <dt>Model terpilih</dt><dd><b>Random Forest</b> (RandomForestClassifier, 300 pohon, <code>class_weight='balanced'</code>): OA 0,945 pada spatial CV, jauh di atas pembanding kNN (0,537) dan indicator kriging (0,511) yang hanya memakai koordinat</dd>
-            <dt>Uji utama</dt><dd>Spatial block CV 5 km (blok kotak 5 km sebagai grup, supaya titik latih dan uji tidak bertetangga)</dd>
+            <dt>Uji utama</dt><dd>Spatial block CV 5 km (blok kotak 5 km sebagai grup, supaya training points dan test points tidak bertetangga)</dd>
             <dt>Metrik</dt><dd>Overall Accuracy, Cohen's Kappa, F1 makro, serta precision dan recall per kelas; luas divalidasi dengan selisih ha dan MAPE terhadap BPS</dd>
             <dt>Uji lain</dt><dd>CV acak, leave-one-kabupaten-out, uji antar tahun, pembanding berbasis koordinat saja (kNN, indicator kriging)</dd>
           </dl>
@@ -590,7 +590,7 @@
           <header class="card-head"><h3>5 · Peta akhir dan perhitungan luas</h3></header>
           <dl class="spek">
             <dt>Prediksi</dt><dd>Probabilitas 5 kelas per piksel untuk tiap tahun</dd>
-            <dt>Konsisten antar tahun</dt><dd>Kelas dasar = probabilitas rata-rata 3 tahun (cuaca seperti kemarau basah 2025 tidak dianggap perubahan); perubahan hanya ke lahan terbangun bila P(terbangun) ≥ 0,5 dan tetap ≥ 0,7 sampai 2025</dd>
+            <dt>Konsisten antar tahun</dt><dd>Kelas dasar = probabilitas rata-rata 3 tahun (cuaca seperti kemarau basah 2025 tidak dianggap perubahan); perubahan hanya ke built-up area bila P(terbangun) ≥ 0,5 dan tetap ≥ 0,7 sampai 2025</dd>
             <dt>Luas</dt><dd>Jumlah piksel × 0,04 ha, dijumlah per kabupaten dan per kecamatan (57 kecamatan, batas OCHA/BPS 2019)</dd>
             <dt>Quality gate</dt><dd>Cakupan ≥ 97%, selisih dengan BPS ≤ 25% dengan IP 1–3,5, keyakinan rata-rata ≥ 0,6, perubahan ≤ 5% per tahun; hanya data lolos yang tampil di dashboard</dd>
             <dt>Cari titik</dt><dd>Grid 200 m (100 piksel) berisi kelas terbanyak dan persen sawah tiap sel</dd>
@@ -610,21 +610,21 @@
         <article class="card span-6 tahap" id="tahap-7">
           <header class="card-head"><h3>7 · Analisis spasial</h3></header>
           <dl class="spek">
-            <dt>Moran's I global</dt><dd>Autokorelasi spasial persen sawah pada grid 1 km</dd>
-            <dt>LISA</dt><dd>Klaster lokal High-High (sentra sawah) dan Low-Low per kabupaten</dd>
+            <dt>Moran's I global</dt><dd>Spatial autocorrelation persen sawah pada grid 1 km</dd>
+            <dt>LISA</dt><dd>Local cluster High-High dan Low-Low per kabupaten</dd>
           </dl>
           <div class="tbl-wrap"><table class="tbl mini" id="alur-moran"></table></div>
         </article>
 
         <article class="card span-6 tahap" id="tahap-8">
-          <header class="card-head"><h3>8 · Faktor pendorong dan efek limpahan</h3><span class="tag">03_modeling_proyeksi_sawah.py</span></header>
+          <header class="card-head"><h3>8 · Faktor pendorong dan spillover effect</h3><span class="tag">03_modeling_proyeksi_sawah.py</span></header>
           <dl class="spek">
-            <dt>Data lahan</dt><dd>Luas sawah dan lahan terbangun per kecamatan 2023–2025 dari peta klasifikasi Random Forest (<code>luas_kecamatan.csv</code>: jumlah piksel × 0,04 ha).</dd>
+            <dt>Data lahan</dt><dd>Luas sawah dan built-up area per kecamatan 2023–2025 dari peta klasifikasi Random Forest (<code>luas_kecamatan.csv</code>: jumlah piksel × 0,04 ha).</dd>
             <dt>Data penduduk</dt><dd>Jumlah penduduk dan luas wilayah BPS per kecamatan 2023–2025 (171 baris) → kepadatan jiwa/km²</dd>
             <dt>Variabel y</dt><dd>Penyusutan sawah per kecamatan per tahun (ha), dari peta akhir</dd>
-            <dt>Variabel x</dt><dd>Tambahan lahan terbangun, luas terbangun, kepadatan dan pertumbuhannya, serta lag spasial (rata-rata tetangga) kepadatan dan lahan terbangun</dd>
-            <dt>Bobot spasial W</dt><dd>Kecamatan bertetangga bila batasnya bersinggungan (buffer 250 m), dinormalisasi per baris</dd>
-            <dt>Model terpilih</dt><dd>Regresi OLS terstandar (R² 0,593) untuk arah pengaruh dan signifikansi (β, p-value), dilengkapi Random Forest Regressor untuk besar kontribusi tiap faktor (%)</dd>
+            <dt>Variabel x</dt><dd>Tambahan built-up area, luas terbangun, kepadatan dan pertumbuhannya, serta lag spasial (rata-rata tetangga) kepadatan dan built-up area</dd>
+            <dt>Spatial weights W</dt><dd>Kecamatan bertetangga bila batasnya bersinggungan (buffer 250 m), dinormalisasi per baris</dd>
+            <dt>Model terpilih</dt><dd>Standardized OLS regression (R² 0,593) untuk arah pengaruh dan signifikansi (β, p-value), dilengkapi Random Forest Regressor untuk besar kontribusi tiap faktor (%)</dd>
           </dl>
           <div class="tbl-wrap"><table class="tbl mini" id="alur-faktor"></table></div>
         </article>
@@ -633,8 +633,8 @@
           <header class="card-head"><h3>9 · Proyeksi luas sawah 2026–2030</h3></header>
           <dl class="spek">
             <dt>Dasar</dt><dd>Seri hasil pemetaan 2023–2025 per kecamatan</dd>
-            <dt>Cara</dt><dd>Kepadatan dilanjutkan linear dari tren 2023–2025; tambahan lahan terbangun diperkirakan dari faktor pendorong tahap 8; sawah berkurang sekitar 1,18 ha untuk setiap 1 ha lahan terbangun baru</dd>
-            <dt>Keluaran</dt><dd>Luas sawah, lahan terbangun, dan kepadatan proyeksi per kecamatan per tahun (57 × 5 tahun)</dd>
+            <dt>Cara</dt><dd>Kepadatan dilanjutkan linear dari tren 2023–2025; tambahan built-up area diperkirakan dari faktor pendorong tahap 8; sawah berkurang sekitar 1,18 ha untuk setiap 1 ha built-up area baru</dd>
+            <dt>Keluaran</dt><dd>Luas sawah, built-up area, dan kepadatan proyeksi per kecamatan per tahun (57 × 5 tahun)</dd>
           </dl>
           <div class="angka-row" id="alur-proj"></div>
         </article>
@@ -665,22 +665,22 @@
           <div class="tbl-wrap bebas"><table class="tbl mini wrap">
             <thead><tr><th>Data</th><th>ID di GEE</th><th>Penyedia</th><th>Resolusi</th><th>Periode dipakai</th><th>Dipakai untuk</th></tr></thead>
             <tbody>
-              <tr><td>Sentinel-2 Level-2A (reflektan permukaan)</td><td class="l"><code>COPERNICUS/S2_SR_HARMONIZED</code></td><td class="l">ESA / Copernicus</td><td>10–20 m, diekspor 20 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Semua fitur citra: 6 band, 4 indeks, komposit 3 musim, genangan, persentil, NDBI tahunan</td></tr>
-              <tr><td>Cloud Score+</td><td class="l"><code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code></td><td class="l">Google</td><td>10 m</td><td class="l">sama dengan Sentinel-2</td><td class="l">Membuang awan dan bayangan (piksel dipakai bila cs_cdf ≥ 0,6)</td></tr>
+              <tr><td>Sentinel-2 Level-2A (surface reflectance)</td><td class="l"><code>COPERNICUS/S2_SR_HARMONIZED</code></td><td class="l">ESA / Copernicus</td><td>10–20 m, diekspor 20 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Semua feature citra: 6 band, 4 indeks, komposit 3 musim, genangan, persentil, NDBI tahunan</td></tr>
+              <tr><td>Cloud Score+</td><td class="l"><code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code></td><td class="l">Google</td><td>10 m</td><td class="l">sama dengan Sentinel-2</td><td class="l">Membuang cloud dan shadow (piksel dipakai bila cs_cdf ≥ 0,6)</td></tr>
               <tr><td>ESA WorldCover v200</td><td class="l"><code>ESA/WorldCover/v200</code></td><td class="l">ESA</td><td>10 m</td><td class="l">2021</td><td class="l">Label awal 5 kelas &amp; perhitungan jarak ke area terbangun (<code>dist_built</code>)</td></tr>
-              <tr><td>Copernicus DEM GLO-30</td><td class="l"><code>COPERNICUS/DEM/GLO30</code></td><td class="l">ESA / Airbus</td><td>30 m</td><td class="l">statis</td><td class="l">Ketinggian dan kemiringan lereng (syarat sawah lereng &lt; 5°)</td></tr>
+              <tr><td>Copernicus DEM GLO-30</td><td class="l"><code>COPERNICUS/DEM/GLO30</code></td><td class="l">ESA / Airbus</td><td>30 m</td><td class="l">statis</td><td class="l">Elevation dan slope (syarat sawah slope &lt; 5°)</td></tr>
               <tr><td>WorldPop Global Project</td><td class="l"><code>WorldPop/GP/100m/pop</code></td><td class="l">WorldPop / Univ. of Southampton</td><td>100 m</td><td class="l">2020 (baseline)</td><td class="l">Distribusi spasial kepadatan penduduk mikro (jiwa/km²) sebagai faktor tekanan demografis</td></tr>
               <tr><td>GHSL Built-up Surface</td><td class="l"><code>JRC/GHSL/P2023A/GHS_BUILT_S</code></td><td class="l">European Commission (JRC)</td><td>100 m</td><td class="l">2020 (baseline)</td><td class="l">Kepadatan permukaan bangunan historis &amp; aglomerasi permukiman eksisting</td></tr>
               <tr><td>VIIRS Nighttime Lights</td><td class="l"><code>NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG</code></td><td class="l">NOAA / NASA</td><td>~463 m</td><td class="l">1 Nov 2022 – 31 Okt 2025</td><td class="l">Proksi intensitas aktivitas ekonomi &amp; laju ekspansi perkotaan tahunan</td></tr>
               <tr><td>geoBoundaries ADM2</td><td class="l"><code>WM/geoLab/geoBoundaries/600/ADM2</code></td><td class="l">William &amp; Mary geoLab</td><td>vektor</td><td class="l">versi 6.0</td><td class="l">Batas 3 kabupaten untuk memotong citra dan menghitung luas</td></tr>
             </tbody>
           </table></div>
-          <p class="note">Batas kecamatan (57 kecamatan) dari geoBoundaries gbHumanitarian IDN ADM3 (OCHA/BPS 2019), dipotong ke tiga kabupaten. Variabel jarak ke area terbangun (<code>dist_built</code>) dan indeks bangunan tahunan (<code>ndbi_year</code>) diturunkan dari ESA WorldCover &amp; Sentinel-2, sedangkan 171 baris data penduduk &amp; kepadatan tingkat kecamatan (2023–2025) bersumber dari publikasi resmi BPS Kabupaten Dalam Angka. Peta dasar dari OpenStreetMap.</p>
+          <p class="note">Batas kecamatan (57 kecamatan) dari geoBoundaries gbHumanitarian IDN ADM3 (OCHA/BPS 2019), dipotong ke tiga kabupaten. Variabel jarak ke area terbangun (<code>dist_built</code>) dan indeks bangunan tahunan (<code>ndbi_year</code>) diturunkan dari ESA WorldCover &amp; Sentinel-2, sedangkan 171 baris data penduduk &amp; kepadatan tingkat kecamatan (2023–2025) bersumber dari publikasi resmi BPS Kabupaten Dalam Angka. Basemap dari OpenStreetMap.</p>
         </article>
 
         <article class="card span-12">
           <header class="card-head"><h3>Kualitas citra per kabupaten dan tahun</h3></header>
-          <p class="note">Jumlah pengamatan bebas awan per piksel (rata-rata). Musim hujan (MT1) paling sedikit pengamatan bersihnya; celah diisi median setahun.</p>
+          <p class="note">Jumlah pengamatan cloud-free per piksel (rata-rata). Musim hujan (MT1) paling sedikit pengamatan bersihnya; celah diisi median setahun.</p>
           <div class="tbl-wrap"><table class="tbl mini" id="tbl-kualitas"></table></div>
         </article>
 
@@ -689,7 +689,7 @@
             <div class="chips" id="chip-bps" role="group" aria-label="Saring variabel BPS"></div>
           </header>
           <div class="tbl-wrap tinggi"><table class="tbl mini wrap" id="tbl-ref-bps"></table></div>
-          <p class="note">Luas lahan sawah dipakai untuk kalibrasi ambang label dan validasi; luas panen dan produksi padi untuk indeks pertanaman; penduduk dan kepadatan untuk analisis faktor dan proyeksi.</p>
+          <p class="note">Luas lahan sawah dipakai untuk kalibrasi threshold label dan validasi; luas panen dan produksi padi untuk indeks pertanaman; penduduk dan kepadatan untuk analisis faktor dan proyeksi.</p>
         </article>
 
         <article class="card span-7">
@@ -704,10 +704,10 @@
             <li><code>luas_kelas.csv</code> luas 5 kelas per kabupaten per tahun</li>
             <li><code>luas_kecamatan.csv</code> luas 5 kelas per kecamatan (855 baris)</li>
             <li><code>validasi_bps.csv</code> model vs BPS, IP, status</li>
-            <li><code>perubahan_lahan.csv</code> matriks perubahan 2023→2025</li>
+            <li><code>perubahan_lahan.csv</code> change matrix 2023→2025</li>
             <li><code>akurasi_model.csv</code>, <code>confusion_matrix.csv</code></li>
-            <li><code>moran_lisa.csv</code> autokorelasi spasial</li>
-            <li><code>fokus_sawah_terbangun.csv</code> panel sawah, terbangun, penduduk, lag tetangga</li>
+            <li><code>moran_lisa.csv</code> spatial autocorrelation</li>
+            <li><code>fokus_sawah_terbangun.csv</code> panel sawah, terbangun, penduduk, spatial lag</li>
             <li><code>faktor_penyusutan.csv</code>, <code>spillover_spasial.csv</code></li>
             <li><code>proyeksi_sawah_2026_2030.csv</code> 57 kecamatan × 8 tahun</li>
             <li><code>kualitas_s2_multitahun.csv</code>, <code>quality_gate_s2.csv</code></li>
@@ -717,14 +717,14 @@
       </div>
     </section>
 
-    <footer class="foot"><p><b>Sawah Soloraya</b>: pemetaan sawah Boyolali, Klaten, dan Sukoharjo 2023–2030. Semua kode sumber dan data ada di <a href="https://drive.google.com/drive/folders/1AqaDXzadH7ERhvtFvlq-7VALb6gQa_Sy">folder Google Drive pengumpulan (1 Des 2026)</a>.</p><p>Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, BPS, geoBoundaries. Peta dasar © OpenStreetMap contributors.</p></footer>
+    <footer class="foot"><p><b>Sawah Soloraya</b>: pemetaan sawah Boyolali, Klaten, dan Sukoharjo 2023–2030. Semua kode sumber dan data ada di <a href="https://drive.google.com/drive/folders/1AqaDXzadH7ERhvtFvlq-7VALb6gQa_Sy">folder Google Drive pengumpulan (1 Des 2026)</a>.</p><p>Data: Copernicus Sentinel-2, ESA WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, BPS, geoBoundaries. Basemap © OpenStreetMap contributors.</p></footer>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="data/data.js?v=41"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>

@@ -238,7 +238,7 @@
 
   // ---------- halaman Alur & Metode: angka diambil dari data
   function renderAlur() {
-    const IMP = [['B12 musim tanam 2 (SWIR)', 8.2], ['LSWI persentil 90', 7.5], ['B11 musim tanam 2 (SWIR)', 6.7], ['Kemiringan lereng', 6.6], ['NDWI musim tanam 2', 5.3],
+    const IMP = [['B12 musim tanam 2 (SWIR)', 8.2], ['LSWI persentil 90', 7.5], ['B11 musim tanam 2 (SWIR)', 6.7], ['Slope', 6.6], ['NDWI musim tanam 2', 5.3],
       ['NDWI musim tanam 3', 4.8], ['B8 musim tanam 2 (NIR)', 4.1], ['B11 musim tanam 3', 4.1], ['NDVI maks tetangga 5×5', 3.4], ['NDVI minimum', 3.3]];
     $('#alur-importance').replaceChildren(...IMP.map(([n, v]) => el('li', {}, el('span', {}, n), el('span', { class: 'batang' }, el('span', { style: `width:${v / 8.2 * 100}%` })), el('b', {}, nf1.format(v) + '%'))));
     const am = D.akurasi_model || [];
@@ -272,11 +272,11 @@
   const GL = D.grid_lisa;
   const WARNA_LISA = ['#d6dbd2', '#c8553d', '#3d7fb8', '#9cc7e6', '#f0a650'];
   const ARTI_LISA = [
-    ['Tidak signifikan', 'Pola di sel ini tidak berbeda nyata dari acak (p ≥ 0,05).'],
-    ['HH · sentra sawah', 'Sawah banyak dan dikelilingi sel yang juga banyak sawahnya. Kawasan inti yang paling perlu dilindungi.'],
-    ['LL · kawasan non-sawah', 'Sawah sedikit dan dikelilingi sel yang juga sedikit sawahnya: kota, hutan, lereng gunung, tegalan.'],
-    ['LH · kantong non-sawah', 'Sawah sedikit tetapi dikelilingi sentra sawah. Biasanya permukiman atau bangunan yang sudah masuk ke kawasan sawah.'],
-    ['HL · sawah terpencil', 'Sawah banyak tetapi dikelilingi sel yang sedikit sawahnya. Petak sawah yang terisolasi dan rentan beralih fungsi.'],
+    ['Not significant', 'Pola di sel ini tidak berbeda nyata dari acak (p ≥ 0,05).'],
+    ['HH · High-High cluster', 'Sawah banyak dan dikelilingi sel yang juga banyak sawahnya. Kawasan inti yang paling perlu dilindungi.'],
+    ['LL · Low-Low cluster', 'Sawah sedikit dan dikelilingi sel yang juga sedikit sawahnya: kota, hutan, lereng gunung, tegalan.'],
+    ['LH · Low-High outlier', 'Sawah sedikit tetapi dikelilingi High-High cluster. Biasanya permukiman atau bangunan yang sudah masuk ke kawasan sawah.'],
+    ['HL · High-Low outlier', 'Sawah banyak tetapi dikelilingi sel yang sedikit sawahnya. Petak sawah yang terisolasi dan rentan beralih fungsi.'],
   ];
   let mapLisa = null, lyrLisa = null, lapisLisa = 'lisa';
   const selLisa = [];
@@ -294,7 +294,7 @@
       onEachFeature: (f, l) => {
         l.bindTooltip(() => {
           const r = byKey[f.properties.kab + '|' + f.properties.nama]; const v = SP.variabel.find((x) => x.kode === varKec);
-          return r ? `<b>${r.kec}</b> · ${r.kab}<br>${v.nama}: ${fmtVar(r[varKec], v.satuan)}<br>Klaster LISA: ${r['lisa_' + varKec]}` : f.properties.nama;
+          return r ? `<b>${r.kec}</b> · ${r.kab}<br>${v.nama}: ${fmtVar(r[varKec], v.satuan)}<br>LISA cluster: ${r['lisa_' + varKec]}` : f.properties.nama;
         }, { sticky: true });
         l.on('click', () => pilih(f.properties.kab, f.properties.nama));
       },
@@ -324,7 +324,7 @@
       return { fillColor: isi, color: dipilih ? css('--padi') : '#ffffff', weight: dipilih ? 3 : 0.8, fillOpacity: !state.kab || f.properties.kab === state.kab ? 0.88 : 0.35 };
     });
     const lg = $('#legend-kec-spasial');
-    if (modeKec === 'lisa') lg.replaceChildren(el('span', {}, `Klaster LISA ${v.nama.toLowerCase()}:`), ...Object.entries(WARNA_LISA_KEC).map(([k, c]) => el('span', {}, el('i', { style: `background:${c}` }), k)));
+    if (modeKec === 'lisa') lg.replaceChildren(el('span', {}, `LISA cluster ${v.nama.toLowerCase()}:`), ...Object.entries(WARNA_LISA_KEC).map(([k, c]) => el('span', {}, el('i', { style: `background:${c}` }), k)));
     else {
       const bt = [nilai[0], ...q, nilai[nilai.length - 1]];
       lg.replaceChildren(el('span', {}, `${v.nama} (kuintil):`), ...PAL.map((c, i) => el('span', {}, el('i', { style: `background:${c}` }), `${fmtVar(bt[i], v.satuan)} – ${fmtVar(bt[i + 1], v.satuan)}`)));
@@ -410,7 +410,7 @@
     GL.gx.forEach((gx, i) => {
       const x = gx * GL.sel_m, y = GL.gy[i] * GL.sel_m, s = GL.sel_m;
       const poly = L.polygon([toLL(x, y), toLL(x + s, y), toLL(x + s, y + s), toLL(x, y + s)], { renderer: ren, weight: 0.3, color: '#ffffff', fillOpacity: 0.85 });
-      poly.bindTooltip(() => { const d = lisaTahun(); return `<b>${GL.kabupaten[GL.kab[i]]}</b>${GL.lintas[i] ? ' · berbatasan kabupaten lain' : ''}<br>Sawah ${nf1.format(d.pct[i])}% (${nf0.format(d.pct[i])} ha dari 100 ha)<br>Klaster LISA: ${GL.kode_lisa[+d.kode[i]]}${SP ? '<br>Gi*: ' + SP.kode_gi[+SP.gi[String(state.tahun)][i]] : ''}`; }, { sticky: true });
+      poly.bindTooltip(() => { const d = lisaTahun(); return `<b>${GL.kabupaten[GL.kab[i]]}</b>${GL.lintas[i] ? ' · berbatasan kabupaten lain' : ''}<br>Sawah ${nf1.format(d.pct[i])}% (${nf0.format(d.pct[i])} ha dari 100 ha)<br>LISA cluster: ${GL.kode_lisa[+d.kode[i]]}${SP ? '<br>Gi*: ' + SP.kode_gi[+SP.gi[String(state.tahun)][i]] : ''}`; }, { sticky: true });
       poly.addTo(lyrLisa); selLisa.push(poly);
     });
     L.geoJSON(D.geo_kab, { style: () => ({ color: css('--ink'), weight: 2, fill: false }), interactive: false }).addTo(mapLisa);
@@ -428,7 +428,7 @@
       const isi = lapisLisa === 'lisa' ? WARNA_LISA[k] : lapisLisa === 'gi' ? WARNA_GI[gi] : warnaPctSel(d.pct[i]);
       p.setStyle({ fillColor: isi, fillOpacity: diKab ? 0.88 : 0.25 });
     });
-    $('#judul-lisa').textContent = lapisLisa === 'lisa' ? `Peta klaster LISA, grid 1 km (${state.tahun})` : lapisLisa === 'gi' ? `Hotspot Getis-Ord Gi* sawah, grid 1 km (${state.tahun})` : `Persen sawah per sel 1 km (${state.tahun})`;
+    $('#judul-lisa').textContent = lapisLisa === 'lisa' ? `Peta LISA cluster, grid 1 km (${state.tahun})` : lapisLisa === 'gi' ? `Hotspot Getis-Ord Gi* sawah, grid 1 km (${state.tahun})` : `Persen sawah per sel 1 km (${state.tahun})`;
     const lg = $('#legend-lisa');
     if (lapisLisa === 'lisa') lg.replaceChildren(...GL.kode_lisa.map((n, k) => el('span', {}, el('i', { style: `background:${WARNA_LISA[k]}` }), n)));
     else if (lapisLisa === 'gi') {
@@ -444,7 +444,7 @@
     const idx = GL.gx.map((_, i) => i).filter((i) => !state.kab || GL.kabupaten[GL.kab[i]] === state.kab);
     const hit = [0, 0, 0, 0, 0]; idx.forEach((i) => { hit[+d.kode[i]] += 1; });
     const hhLintas = idx.filter((i) => +d.kode[i] === 1 && GL.lintas[i]).length;
-    // Moran's I dihitung ulang dari grid: z = nilai baku, lag = rata-rata z tetangga Queen (bobot baris)
+    // Moran's I dihitung ulang dari grid: z = z-score, lag = rata-rata z tetangga Queen (bobot baris)
     const pos = new Map(GL.gx.map((gx, i) => [gx + ',' + GL.gy[i], i]));
     const v = d.pct, mean = v.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / n);
     const z = v.map((x) => (x - mean) / sd);
@@ -460,13 +460,13 @@
     const I = z.reduce((a, zi, i) => a + zi * lag[i], 0) / z.reduce((a, zi) => a + zi * zi, 0);
     const kart = (lbl, val, ket) => el('div', { class: 'kpi' }, el('span', { class: 'kpi-lbl' }, lbl), el('span', { class: 'kpi-val' }, val), el('span', { class: 'kpi-ket' }, ket));
     $('#spasial-kpi').replaceChildren(
-      kart("Moran's I global", nf3.format(ml.moran_i_global ?? I), `p = ${nf3.format(ml.p_value ?? 0.001)} (999 permutasi): sawah sangat mengelompok`),
+      kart("Moran's I global", nf3.format(ml.moran_i_global ?? I), `p = ${nf3.format(ml.p_value ?? 0.001)} (999 permutations): sawah sangat mengelompok`),
       kart('Sel dianalisis', `${nf0.format(idx.length)} sel`, `${nf0.format(idx.length * 100)} ha, grid 1 km${state.kab ? ', ' + state.kab : ''}`),
-      kart('Sentra sawah (HH)', `${nf0.format(hit[1] * 100)} ha`, `${nf0.format(hit[1])} sel`),
-      kart('Sentra lintas kabupaten', `${nf0.format(hhLintas * 100)} ha`, `${nf0.format(hhLintas)} sel HH yang bertetangga dengan kabupaten lain`));
+      kart('High-High cluster (HH)', `${nf0.format(hit[1] * 100)} ha`, `${nf0.format(hit[1])} sel`),
+      kart('Cross-border cluster', `${nf0.format(hhLintas * 100)} ha`, `${nf0.format(hhLintas)} sel HH yang bertetangga dengan kabupaten lain`));
     $('#arti-klaster').replaceChildren(...[1, 3, 4, 2, 0].map((k) => el('li', {}, el('i', { style: `background:${WARNA_LISA[k]}` }), el('b', {}, ARTI_LISA[k][0]),
       el('span', { class: 'luas' }, `${nf0.format(hit[k] * 100)} ha`), el('p', {}, ARTI_LISA[k][1]))));
-    $('#ket-moran').textContent = `Sumbu x: persen sawah sel (nilai baku). Sumbu y: rata-rata sel tetangga. Kemiringan garis = Moran's I = ${nf3.format(I)} (dihitung ulang di sini dari ${nf0.format(n)} sel; hasil notebook ${nf3.format(ml.moran_i_global ?? I)}). Titik di kanan atas = HH, kiri bawah = LL.`;
+    $('#ket-moran').textContent = `Sumbu x: persen sawah sel (z-score). Sumbu y: rata-rata sel tetangga. Slope garis = Moran's I = ${nf3.format(I)} (dihitung ulang di sini dari ${nf0.format(n)} sel; hasil notebook ${nf3.format(ml.moran_i_global ?? I)}). Titik di kanan atas = HH, kiri bawah = LL.`;
     const ds = [1, 2, 3, 4, 0].map((k) => ({ label: GL.kode_lisa[k], backgroundColor: WARNA_LISA[k], pointRadius: k ? 2.4 : 1.6, pointHoverRadius: 5,
       data: idx.filter((i) => +d.kode[i] === k).map((i) => ({ x: z[i], y: lag[i], i })) }));
     const xs = [Math.min(...z), Math.max(...z)];
@@ -509,7 +509,7 @@
     const obs = kua.length ? kua.reduce((a, r) => a + r['obs bebas awan/tahun'], 0) / kua.length : 0;
     $('#data-kpi').replaceChildren(
       kartu('Data GEE', '8 dataset', 'Sentinel-2, Cloud Score+, WorldCover, Copernicus DEM, WorldPop, GHSL, VIIRS, geoBoundaries'),
-      kartu('Citra bersih per piksel', `${nf0.format(obs)} / tahun`, 'rata-rata pengamatan bebas awan, 9 kabupaten-tahun'),
+      kartu('Citra bersih per piksel', `${nf0.format(obs)} / tahun`, 'rata-rata observasi cloud-free, 9 kabupaten-tahun'),
       kartu('Data BPS kabupaten', `${ref.length} angka`, `${new Set(ref.map((r) => r.variabel)).size} variabel, ${Math.min(...ref.map((r) => r.tahun))}–${Math.max(...ref.map((r) => r.tahun))}`),
       kartu('Data BPS kecamatan', `${nf0.format(fk.length)} baris`, '57 kecamatan × 2023–2025: penduduk, luas, kepadatan'));
     $('#tbl-kualitas').replaceChildren(
@@ -1014,7 +1014,7 @@
       plugins: [labelAlih],
     });
     const kabs = state.kab ? [state.kab] : KAB;
-    $('#judul-matriks').textContent = `Matriks perubahan (ha): ${state.kab ? 'Kabupaten ' + state.kab : 'tiga kabupaten'}` + (state.kec ? ' (tersedia per kabupaten)' : '');
+    $('#judul-matriks').textContent = `Change matrix (ha): ${state.kab ? 'Kabupaten ' + state.kab : 'tiga kabupaten'}` + (state.kec ? ' (tersedia per kabupaten)' : '');
     const m = KELAS.map(() => KELAS.map(() => 0));
     D.perubahan_lahan.filter((r) => kabs.includes(r.kabupaten)).forEach((r) => { m[KELAS.indexOf(r.dari_kelas)][KELAS.indexOf(r.ke_kelas)] += r.luas_ha; });
     $('#tbl-matriks').replaceChildren(
@@ -1106,7 +1106,7 @@
     const fk = D.faktor_penyusutan || [];
     const baris = [
       ['grup', 'Akurasi klasifikasi piksel (Random Forest)'],
-      ['Overall Accuracy (OA)', 'Jumlah titik uji yang kelasnya benar ÷ seluruh titik uji', 'Ukuran paling mudah dipahami dan standar untuk peta tutupan lahan; menjawab "berapa persen piksel yang benar"', nf3.format(sp.oa)],
+      ['Overall Accuracy (OA)', 'Jumlah titik uji yang kelasnya benar ÷ seluruh titik uji', 'Ukuran paling mudah dipahami dan standar untuk peta land cover; menjawab "berapa persen piksel yang benar"', nf3.format(sp.oa)],
       ["Cohen's Kappa", '(OA − peluang benar secara kebetulan) ÷ (1 − peluang kebetulan)', 'Dengan 5 kelas, sebagian tebakan bisa benar karena kebetulan; Kappa mengoreksinya dan lazim dilaporkan di penginderaan jauh', nf3.format(sp.kappa)],
       ['F1 makro', 'Rata-rata F1 kelima kelas; F1 = 2 × precision × recall ÷ (precision + recall)', 'Memberi bobot sama ke tiap kelas sehingga kelas kecil seperti air tidak tertutup oleh kelas besar', nf3.format(sp.f1_makro)],
       ['Precision dan recall per kelas', 'Precision: dari yang diprediksi sawah, berapa yang benar sawah. Recall: dari sawah sebenarnya, berapa yang tertangkap', 'Menunjukkan jenis kesalahan, terutama sawah tertukar dengan tegalan; penting karena tujuan utama adalah luas sawah', `sawah ${nf3.format(saw.precision || 0)} / ${nf3.format(saw.recall || 0)}`],
@@ -1136,11 +1136,11 @@
     if (tr.length) $('#mt-transfer').textContent = `${nf2.format(Math.min(...tr))}–${nf2.format(Math.max(...tr))}`;
     const banding = am.filter((r) => r.kelompok === 'Pembanding').sort((a, b) => b.oa - a.oa);
     $('#tbl-pilih').replaceChildren(
-      el('caption', {}, 'Perbandingan model pada data uji yang sama'),
+      el('caption', {}, 'Perbandingan model pada test set yang sama'),
       el('thead', {}, el('tr', {}, el('th', {}, 'Model'), el('th', {}, 'Masukan'), el('th', {}, 'OA'), el('th', {}, 'Kappa'), el('th', {}, 'F1 makro'))),
       el('tbody', {}, ...banding.map((r, i) => el('tr', { class: i === 0 ? 'terbaik' : '' },
         el('td', { class: 'l' }, r.skema.replace(/ \(.*\)/, '') + (i === 0 ? ' (terpilih)' : '')),
-        el('td', { class: 'l' }, /koordinat/.test(r.skema) ? 'lintang & bujur' : '38 fitur citra'),
+        el('td', { class: 'l' }, /koordinat/.test(r.skema) ? 'lintang & bujur' : '38 feature citra'),
         el('td', {}, nf3.format(r.oa)), el('td', {}, nf3.format(r.kappa)), el('td', {}, nf3.format(r.f1_makro))))));
     const fk = D.faktor_penyusutan || [];
     if (fk.length) $('#r2-faktor').textContent = nf3.format(fk[0].r_squared_model);
