@@ -89,9 +89,11 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 /* ---------- kerangka isi */
 .app { padding: 0 max(4vw, 16px, env(safe-area-inset-left, 0px)) 0; }
 .main { max-width: 1320px; margin: 0 auto; }
-.view { display: block; padding: clamp(36px, 5vw, 64px) 0 clamp(20px, 3vw, 36px); scroll-margin-top: 58px; }
-.view:nth-of-type(even) { background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
-.view:nth-of-type(even) .tbl thead th { background: var(--ground); }
+.hal-dalam .mast { padding-top: 18px; padding-bottom: 16px; }
+.hal-dalam .mast-angka, .hal-dalam .mast-lead, .hal-dalam .crumb { display: none; }
+.hal-dalam .mast h1 { font-size: clamp(22px, 2.2vw, 28px); max-width: none; margin: 4px 0 0; }
+.view { display: none; padding: clamp(28px, 4vw, 48px) 0 24px; }
+.view.aktif { display: block; }
 .sek-judul { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin-bottom: 18px; max-width: 24ch; }
 .tahap { scroll-margin-top: 64px; }
 .pengantar { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px 40px; padding-bottom: 22px; margin-bottom: 4px; border-bottom: 1px solid var(--rule); }

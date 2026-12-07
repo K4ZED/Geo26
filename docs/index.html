@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sawah Soloraya</title>
-<meta name="claude:search" content="Website satu halaman tentang pemetaan sawah dari citra satelit. Pembaca menggulir bagian ringkasan, kecamatan, validasi, perubahan, analisis spasial, akurasi model, metode, dan sumber data, serta memilih tahun dan wilayah. Tampilan bersih dengan pita hijau, peta interaktif, grafik, dan catatan cara membaca.">
+<meta name="claude:search" content="Dashboard pemetaan sawah dari citra satelit dengan halaman terpisah per tab. Pembaca membuka halaman ringkasan, kecamatan, validasi, perubahan, analisis spasial, akurasi model, metode, dan sumber data, serta memilih tahun dan wilayah. Tampilan bersih dengan pita hijau, peta interaktif, grafik, dan catatan cara membaca.">
 <meta name="description" content="Dashboard luas sawah Kabupaten Boyolali, Klaten, dan Sukoharjo 2023-2030 dari citra Sentinel-2: per kabupaten, per kecamatan, per titik koordinat, dan proyeksi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <header class="mast">
@@ -26,7 +26,7 @@
     </dl>
   </div>
 </header>
-<nav class="nav" aria-label="Bagian website">
+<nav class="nav" aria-label="Halaman dashboard">
   <div class="nav-in">
     <div class="nav-links">
       <a href="#ringkasan">Ringkasan</a>
@@ -52,8 +52,8 @@
     <section class="view" id="hal-ringkasan" data-judul="Ringkasan">
       <h2 class="sek-judul">Ringkasan</h2>
       <div class="pengantar">
-        <p><b>Website ini menjawab tiga pertanyaan:</b> berapa luas sawah di Boyolali, Klaten, dan Sukoharjo menurut citra satelit, seberapa cocok angka itu dengan data BPS, dan berapa yang diperkirakan hilang sampai 2030.</p>
-        <p class="cara"><b>Cara pakai.</b> Pilih tahun, kabupaten, atau kecamatan di bagian atas; semua angka, peta, dan grafik di setiap bagian ikut menyesuaikan. Klik kecamatan di peta atau di grafik untuk langsung memilihnya. Di bawah setiap grafik ada catatan <i>cara membaca</i> dan <i>artinya</i>.</p>
+        <p><b>Dashboard ini menjawab tiga pertanyaan:</b> berapa luas sawah di Boyolali, Klaten, dan Sukoharjo menurut citra satelit, seberapa cocok angka itu dengan data BPS, dan berapa yang diperkirakan hilang sampai 2030.</p>
+        <p class="cara"><b>Cara pakai.</b> Pilih tahun, kabupaten, atau kecamatan di bagian atas; semua angka, peta, dan grafik di setiap halaman ikut menyesuaikan. Klik kecamatan di peta atau di grafik untuk langsung memilihnya. Di bawah setiap grafik ada catatan <i>cara membaca</i> dan <i>artinya</i>.</p>
       </div>
 
       <div class="temuan">
@@ -133,12 +133,12 @@
           <div class="chart short"><canvas id="c-mini"></canvas></div>
           <div class="baca">
             <p><b>Cara membaca.</b> Garis penuh = hasil peta 2023–2025, garis putus-putus = proyeksi 2026–2030. Sumbu tegak sengaja tidak dimulai dari nol supaya perubahan kecil tetap terlihat.</p>
-            <p><b>Artinya.</b> Perubahannya sangat kecil: total sawah turun sekitar 0,05% dalam tiga tahun dan diperkirakan sekitar 0,3% sampai 2030. Totalnya stabil; tekanan alih fungsi terkumpul di kecamatan tertentu (lihat bagian Perubahan &amp; proyeksi).</p>
+            <p><b>Artinya.</b> Perubahannya sangat kecil: total sawah turun sekitar 0,05% dalam tiga tahun dan diperkirakan sekitar 0,3% sampai 2030. Totalnya stabil; tekanan alih fungsi terkumpul di kecamatan tertentu (lihat halaman Perubahan &amp; proyeksi).</p>
           </div>
         </article>
 
         <article class="card span-12 istilah">
-          <header class="card-head"><h3>Istilah yang dipakai di website ini</h3></header>
+          <header class="card-head"><h3>Istilah yang dipakai di dashboard ini</h3></header>
           <dl>
             <div><dt>Tahun tanam</dt><dd>1 November tahun sebelumnya sampai 31 Oktober. Tahun tanam 2025 = Nov 2024 sampai Okt 2025, mengikuti musim tanam padi.</dd></div>
             <div><dt>Piksel 20 m</dt><dd>Kotak terkecil di citra, 20 × 20 m = 0,04 ha. Luas sawah = jumlah piksel sawah × 0,04 ha.</dd></div>
@@ -156,7 +156,7 @@
     <!-- ===================== KECAMATAN ===================== -->
     <section class="view" id="hal-kecamatan" data-judul="Per kecamatan">
       <h2 class="sek-judul">Per kecamatan</h2>
-      <div class="pengantar"><p><b>Bagian ini membandingkan 57 kecamatan.</b> Pilih satu kabupaten di bagian atas untuk mempersempit daftar, lalu klik kecamatan untuk melihat profilnya di bagian Ringkasan.</p><p class="cara" id="lead-kec"></p></div>
+      <div class="pengantar"><p><b>Halaman ini membandingkan 57 kecamatan.</b> Pilih satu kabupaten di bagian atas untuk mempersempit daftar, lalu klik kecamatan untuk melihat profilnya di halaman Ringkasan.</p><p class="cara" id="lead-kec"></p></div>
       <div class="grid">
         <article class="card span-5">
           <header class="card-head"><h3 id="judul-rank">Luas sawah per kecamatan</h3></header>
@@ -183,7 +183,7 @@
     <!-- ===================== VALIDASI ===================== -->
     <section class="view" id="hal-validasi" data-judul="Validasi dengan BPS">
       <h2 class="sek-judul">Validasi dengan BPS</h2>
-      <div class="pengantar"><p><b>Apakah angka dari citra satelit bisa dipercaya?</b> Bagian ini membandingkan luas sawah hasil model dengan angka resmi BPS, lalu mengecek apakah luas itu masuk akal terhadap luas panen padi.</p><p class="cara">BPS menerbitkan luas lahan sawah per kabupaten tidak setiap tahun; angka terbaru yang tersedia dari 2019–2022.</p></div>
+      <div class="pengantar"><p><b>Apakah angka dari citra satelit bisa dipercaya?</b> Halaman ini membandingkan luas sawah hasil model dengan angka resmi BPS, lalu mengecek apakah luas itu masuk akal terhadap luas panen padi.</p><p class="cara">BPS menerbitkan luas lahan sawah per kabupaten tidak setiap tahun; angka terbaru yang tersedia dari 2019–2022.</p></div>
       <div class="grid">
         <article class="card span-12">
           <header class="card-head"><h3>Perbandingan dengan BPS per kabupaten</h3></header>
@@ -200,7 +200,7 @@
             <li><b>Selisih.</b> Selisih (ha) = sawah model − sawah BPS; selisih (%) = selisih ÷ sawah BPS × 100.</li>
             <li><b>Indeks pertanaman (IP) implisit.</b> IP = luas panen padi BPS tahun berjalan ÷ luas sawah model. Sawah irigasi Jawa ditanam 2–3 kali setahun, jadi IP wajar 1,5–3. Ini cek yang tidak bergantung pada angka sawah BPS lama.</li>
             <li><b>Quality gate.</b> Pemeriksaan terakhir dengan 4 syarat sebelum hasil dipakai di dashboard (dijelaskan di kartu di bawah).</li>
-            <li><b>Akurasi piksel.</b> Diuji terpisah dengan validasi silang blok spasial 5 km (bagian Akurasi Model).</li>
+            <li><b>Akurasi piksel.</b> Diuji terpisah dengan validasi silang blok spasial 5 km (halaman Akurasi Model).</li>
           </ol>
           <div class="angka-row" id="val-ringkas"></div>
         </article>
@@ -234,7 +234,7 @@
     <!-- ===================== PERUBAHAN & PROYEKSI ===================== -->
     <section class="view" id="hal-perubahan" data-judul="Perubahan &amp; proyeksi">
       <h2 class="sek-judul">Perubahan &amp; proyeksi</h2>
-      <div class="pengantar"><p><b>Berapa sawah yang hilang, dan apa penyebabnya?</b> Bagian atas menunjukkan proyeksi luas sawah sampai 2030. Bagian bawah menunjukkan lahan yang sudah berubah menjadi bangunan pada 2023–2025 dan faktor yang mendorongnya.</p><p class="cara">Geser slider atau tekan <i>Putar</i> untuk melihat proyeksi tiap tahun. Peta di bagian Ringkasan ikut berganti ke lapisan proyeksi.</p></div>
+      <div class="pengantar"><p><b>Berapa sawah yang hilang, dan apa penyebabnya?</b> Bagian atas menunjukkan proyeksi luas sawah sampai 2030. Bagian bawah menunjukkan lahan yang sudah berubah menjadi bangunan pada 2023–2025 dan faktor yang mendorongnya.</p><p class="cara">Geser slider atau tekan <i>Putar</i> untuk melihat proyeksi tiap tahun. Peta di halaman Ringkasan ikut berganti ke lapisan proyeksi.</p></div>
       <div class="grid">
         <article class="card span-12 c-waktu" id="proyeksi" hidden>
           <div class="waktu">
@@ -412,7 +412,7 @@
               <ul class="plain">
                 <li>Klaster HH menunjukkan sentra sawah yang perlu dijaga dari alih fungsi.</li>
                 <li>Sel LH (sawah sedikit di tengah sawah banyak) adalah titik di mana lahan non-sawah sudah masuk ke kawasan sawah.</li>
-                <li>Analisis faktor (bagian Perubahan &amp; Proyeksi) memakai pendekatan spasial yang sama di tingkat kecamatan: bobot tetangga untuk menghitung efek limpahan kepadatan dan lahan terbangun.</li>
+                <li>Analisis faktor (halaman Perubahan &amp; Proyeksi) memakai pendekatan spasial yang sama di tingkat kecamatan: bobot tetangga untuk menghitung efek limpahan kepadatan dan lahan terbangun.</li>
               </ul>
               <div class="angka-row" id="spasial-angka"></div>
             </div>
@@ -694,7 +694,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.min.js"></script>
-<script src="data/data.js?v=33"></script>
-<script src="app.js?v=33"></script>
+<script src="data/data.js?v=34"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>

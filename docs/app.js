@@ -1049,23 +1049,25 @@
 
   // ---------- navigasi aktif
   function initNav() {
-    // Website satu halaman: semua bagian tampil, menu melompat ke bagian dan menandai bagian yang sedang dibaca
+    // Tiap tab punya halamannya sendiri; alamat #nama-tab bisa dibagikan
     const views = [...document.querySelectorAll('.view')], links = [...document.querySelectorAll('.nav a')];
     const alias = { lokasi: 'ringkasan', peta: 'ringkasan', proyeksi: 'perubahan' };
-    const tandai = (id) => links.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
-    const pergi = () => {
-      const h = (location.hash || '').slice(1);
-      if (!h) return;
-      const tujuan = document.getElementById(h.startsWith('tahap-') ? h : 'hal-' + (alias[h] || h)) || document.getElementById(h);
-      if (tujuan) tujuan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const tampil = () => {
+      let id = (location.hash || '#ringkasan').slice(1);
+      if (id.startsWith('tahap-')) { id = 'alur'; } else id = alias[id] || id;
+      if (!views.some((v) => v.id === 'hal-' + id)) id = 'ringkasan';
+      views.forEach((v) => v.classList.toggle('aktif', v.id === 'hal-' + id));
+      links.forEach((a) => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
+      document.body.classList.toggle('hal-dalam', id !== 'ringkasan');
+      document.title = views.find((v) => v.id === 'hal-' + id).dataset.judul.replace(/&amp;/g, '&') + ' · Sawah Soloraya';
+      if (id === 'ringkasan' && map) setTimeout(() => map.invalidateSize(), 30);
+      if (id === 'spasial') setTimeout(() => { initMapLisa(); initMapKecSp(); mapLisa && mapLisa.invalidateSize(); mapKecSp && mapKecSp.invalidateSize(); }, 30);
+      requestAnimationFrame(() => Object.values(charts).forEach((c) => c.resize()));
+      const h = location.hash.slice(1);
+      setTimeout(() => { if (h.startsWith('tahap-')) document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'instant' }); }, 60);
     };
-    window.addEventListener('hashchange', pergi);
-    if (window.IntersectionObserver) {
-      const ioBagian = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tandai(e.target.id.slice(4)); }), { rootMargin: '-40% 0px -55% 0px' });
-      views.forEach((v) => ioBagian.observe(v));
-    }
-    tandai('ringkasan');
-    setTimeout(() => { initMapLisa(); initMapKecSp(); pergi(); }, 60);
+    window.addEventListener('hashchange', tampil);
+    tampil();
   }
 
   function render(fit) {
